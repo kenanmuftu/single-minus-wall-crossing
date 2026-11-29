@@ -14,4 +14,17 @@ jobs:
         run: python tools/check_formula.py examples/candidate_vbar.py --region one-incoming --n 4 5 --points 20
       - name: Reference values reproduce
         run: python tools/make_reference_values.py --check
-  # A Lean job is added by task T-04 once the formalization builds (see lean/README.md).
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build (fails on errors or on any sorry)
+        working-directory: lean
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.log
+          if grep -q "declaration uses 'sorry'" build.log; then echo "sorry found"; exit 1; fi

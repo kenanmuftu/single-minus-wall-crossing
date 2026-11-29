@@ -1,1 +1,1 @@
-import SingleMinus.AverageLemma
+import SingleMinus.Lemma1
