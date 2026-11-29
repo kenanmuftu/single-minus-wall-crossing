@@ -82,6 +82,8 @@ Choose generic offsets c_a and set θ_a(x) = [l_a x] + c_a for x ∈ ℝ².
 - **Same jumps.** Moving along +m_S, θ(B₁) changes at rate [m_{B₁} m_S] = [m_{B₁} m_{B₂}]. Lemma 2 then gives a jump of +|[m_{B₁} m_{B₂}]| · F(B₁) · F(B₂) whichever way θ(B₁) crosses zero. By the induction hypothesis at x* (which lies on ℓ_{B₁} and ℓ_{B₂}), this is the tropical jump.
 - **Same starting value.** Far toward −m_S, θ(x)(B) has the sign of [m_B, −m_S] = θ₋^S(B) for every B ⊂ S. So F = F(S; θ₋^S) = 0 (Lemma 1.2) = Ω. ∎
 
+Every generic stability θ for S arises as some θ(x): take x = 0 and c_a = θ_a. So Proposition 4 is Theorem 2.
+
 **Corollary (Theorem 1, first half).** Far toward +m_S, θ(x) lies in the chamber of θ₊^S, so N^trop(S) = F(S; θ₊^S). For S = L, Lemma 1.2 gives M_n = N^trop. As a by-product the tropical count does not depend on the offsets.
 
 ## Step 5. From tropical curves to the wall-crossing coefficient
@@ -105,7 +107,7 @@ Choose generic offsets c_a and set θ_a(x) = [l_a x] + c_a for x ∈ ℝ².
   - invariants at θ = Σ over decompositions into constituents of (an abelian index of the constituents at θ) × (θ-independent constituent invariants);
   - here the abelian index is the potential-free one, and the constituent invariants A(B) are fixed by vanishing at the attractor point;
   - A(B) ≠ 0 requires B to be a surrounding block. This is where several incoming gravitons differ from one.
-- **Cluster scattering diagram.** The deformed diagrams of Step 3 are the 2D affine slices of the rank-(n−1) consistent scattering diagram whose initial walls are the hyperplanes θ_a = 0, with Lie bracket ⟨e_a, e_b⟩ = det(l_a, l_b). This is the Gross–Hacking–Keel–Kontsevich cluster scattering diagram of the bracket form (multilinear part), and F gives its thin wall functions.
+- **Cluster scattering diagram.** The deformed diagrams of Step 3 are the 2D affine slices of the rank-(n−1) consistent scattering diagram whose initial walls are the hyperplanes θ_a = 0, with Lie bracket ⟨e_a, e_b⟩ = det(l_a, l_b). This is the Gross–Hacking–Keel–Kontsevich cluster scattering diagram of the bracket form (multilinear part), and F gives its thin wall functions. (This reading is standard but not needed for Theorems 1–2.)
   - Bridgeland and Mou relate cluster scattering diagrams to DT invariants of quivers with potential under genteelness / nondegeneracy hypotheses. Whether the amplitude is such a DT invariant in surrounding configurations is **not claimed** here.
 - **Physics remark (speculative).** The curves of Step 3 resemble classical "Landau-type" diagrams: massless particles travel along lines fixed by impact parameters c_a and merge with momentum conservation. GLMS asked whether a Landau-type diagram could give a simpler way to compute their index. Theorem 1 suggests it could in every chamber, if their index obeys the standard wall-crossing formula (open problem O2).
 
