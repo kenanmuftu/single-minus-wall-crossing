@@ -5,7 +5,8 @@ minus leg n (lt_n = -P):   ( [s i],  configuration without s and with lt_i -> lt
   ward_halves(vecs, s)  -> (sum over [s i] > 0 of |[s i]| M(shifted),  same over [s i] < 0)
 Claim T11: if scaling lt_s to 0 crosses no wall (soft_adjacent), each half equals M; GLSSW's eq. 22 is their average.
   soft_adjacent(vecs, s): no bracket of disjoint subset sums changes sign as lt_s is scaled from 1 to 0+.
-  soft_reachable(vecs, s): along that straight path, M is one polynomial (GLSSW's bootstrap can reach the point).
+  soft_reachable(vecs, s): along that straight path, M is ONE polynomial on all of (0, 1] (GLSSW's bootstrap can reach
+      the point along that path).
 Exact integer / Fraction arithmetic.  M defaults to smwc.scattering.ks_all_directions (= B11 by claim T7).
 """
 from fractions import Fraction as F
@@ -96,7 +97,8 @@ def _interp(xs, ys):
 
 
 def soft_reachable(vecs, s):
-    """True iff M(vecs with leg s scaled by t) is a single polynomial in t on (0, 1] (degree <= n-2 in t)."""
+    """True iff M(vecs with leg s scaled by t) is ONE polynomial in t on the whole path (0, 1]: on every interval between
+    consecutive walls it agrees with the polynomial of the interval next to t = 1 at deg + 1 points (deg <= n - 2)."""
     hard = [x for i, x in enumerate(vecs) if i != s]
     ls = vecs[s]
     sums = _sums(hard)
@@ -110,13 +112,20 @@ def soft_reachable(vecs, s):
                 t = F(-br(sums[S], sums[T]), d)
                 if 0 < t < 1:
                     walls.add(t)
-    walls = sorted(walls)
+    pts = [F(0)] + sorted(walls) + [F(1)]
     deg = len(vecs) - 1
 
-    def poly(lo, hi):
-        xs = [lo + (hi - lo) * F(j + 1, deg + 2) for j in range(deg + 1)]
-        return _interp(xs, [_M_scaled(vecs, s, x) for x in xs])
+    def nodes(lo, hi):
+        return [lo + (hi - lo) * F(j + 1, deg + 2) for j in range(deg + 1)]
 
-    if not walls:
-        return True
-    return poly(walls[-1], F(1)) == poly(F(0), walls[0])
+    xs = nodes(pts[-2], pts[-1])
+    top = _interp(xs, [_M_scaled(vecs, s, x) for x in xs])
+
+    def ev(c, x):
+        return sum(ci * x ** i for i, ci in enumerate(c))
+
+    for lo, hi in zip(pts[:-2], pts[1:-1]):          # every other interval, from t = 0 upwards
+        for x in nodes(lo, hi):
+            if _M_scaled(vecs, s, x) != ev(top, x):
+                return False
+    return True
