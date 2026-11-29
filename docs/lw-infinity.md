@@ -10,6 +10,9 @@
 GLSSW (arXiv:2603.04330, §II and App. C) rebuild the amplitude in the decay region from an Lw₁₊∞ Ward identity. They had to **assume** that identity for single-minus amplitudes, and they could use it only in the decay region (footnote 1: "We do not know if this is possible outside of the decay region").
 1. **Same algebra.** In half-collinear kinematics, the part of Lw₁₊∞ that acts on the gravitons is the Lie algebra of the Kontsevich–Soibelman / tropical vertex group. That is the algebra in which Theorem 1 computes the amplitude (§1).
 2. **The Ward identity is true everywhere (T11).** For the actual amplitude (B11), their identity holds in every generic configuration, whenever the inserted leg is soft enough not to cross a wall. More strongly, it splits into **two halves, each separately true**; their eq. (22) is the average of the two (§2–3).
+   - **Credit (added 29 Nov, late).** The two-halves form is **not new**. GLSSW's own decay-region proof shows that each sign sector equals M (their App. C, eqs. C12 and C18–C19). GLMS (arXiv:2608.25239, §7, eqs. 7.4–7.8) derive both halves for their matrix-theory index in any chamber, by sweeping the soft string across the string web, and note in their footnote 8 that it is implicit in GLSSW.
+   - What T11 adds is a proof for the **amplitude itself** in every chamber, through Theorem 1. GLMS's argument is for the index, which is matched to the amplitude only in the decay chamber.
+   - Our proof (§3) is the tropical counterpart of GLMS's string-web sweep: string webs are tropical curves.
 3. **Their bootstrap does not extend by itself (O5).** Soft recursion plus analyticity inside chambers fails to reach many chambers from n = 6 on, especially surrounding ones. What determines the amplitude there is the full consistency of the same algebra, i.e. Theorem 1 (§4).
 
 ## 1. The algebra (claim T12; an interpretation)

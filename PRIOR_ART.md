@@ -61,3 +61,18 @@ Each entry gives the date, what was searched, and what was found. Add a new entr
 **Not found anywhere.** The Ward identity in all kinematics, or its two-halves form (T11); the identification T12 applied to amplitudes.
 
 **Not searched.** INSPIRE citation lists of Adamo–Mason–Sharma or of Strominger's w₁₊∞ paper; talks.
+
+## 2026-11-29 (night) — correction for T11, found while starting the gluon thread (Claude)
+**Searched**
+- **Read.** GLMS (arXiv:2608.25239) §6–7 and footnotes 7–8, via alphaXiv. GLSSW (arXiv:2603.04330) App. C, eqs. C12 and C17–C20.
+- **Web.** Single-minus double copy; free-Lie-algebra / colour-ordered scattering diagrams (for the gluon thread).
+
+**Found**
+- **The two-halves form of the Ward identity is not new.**
+  - GLSSW's decay-region proof (App. C) shows that each sign sector of the Ward sum equals M: eq. C12 for the right part, eqs. C18–C19 for the left part.
+  - GLMS §7 derive both halves for their matrix-theory index **in any chamber**, by sweeping the soft string across the string web (eqs. 7.4–7.6). They also derive the difference identity 0 = Σ_j [sj] M(…, j+s, …) (eq. 7.8). Their footnote 8 notes that the relation is implicit in GLSSW.
+  - So T11's novelty is narrower than first stated: it is a proof for the **amplitude itself** in every chamber. GLMS's derivation is for the index, which is matched to the amplitude only in the decay chamber. Our tropical proof is the counterpart of their string-web sweep.
+- **GLMS §6** say that one expects the gravity wall crossings to represent Lw₁₊∞ and that "this has not been shown". Their footnote 7 asks whether the loop group can cross walls between chambers. T12 bears on this.
+- **Gluons, first pass.** No paper found that treats colour-ordered single-minus amplitudes as scattering-diagram coefficients in a free or current Lie algebra. None was found that states the gluon-to-graviton double copy for single-minus amplitudes outside the one-incoming region. The search is not yet complete; see the next entry.
+
+**Corrected.** The expert note (PR #3), README, CLAIMS.md (T11) and docs/lw-infinity.md now credit GLSSW App. C and GLMS §7.

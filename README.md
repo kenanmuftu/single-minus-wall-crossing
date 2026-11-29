@@ -23,7 +23,7 @@ Second, **several incoming gravitons** (any signs of ω, every chamber):
 
 Third, **the Lw₁₊∞ connection** ([docs/lw-infinity.md](docs/lw-infinity.md)):
 - the Lie algebra of our wall-crossing formula is the Poisson algebra of plane waves on one twistor fibre, which we read as the half-collinear restriction of Lw₁₊∞ (an interpretation);
-- GLSSW's Lw₁₊∞ Ward identity, which they assumed and used only in the decay region, holds for a soft leg in every chamber, in a sharper two-sided form;
+- GLSSW's Lw₁₊∞ Ward identity, which they assumed and checked in the decay region, holds for the amplitude itself, for a soft leg, in every chamber. Its two-halves form was already implicit in GLSSW's decay-region proof and was derived by GLMS for their matrix-theory index (their §7); our proof is the tropical version of their string-web argument;
 - along straight soft paths, their soft bootstrap does not reach every chamber (numerically), but wall-crossing consistency determines the amplitude everywhere.
 
 **Expert note.** An 8-page LaTeX summary with statements, proofs (some sketched) and the verification record: [docs/note/single-minus-note.pdf](docs/note/single-minus-note.pdf), source alongside. It has not been reviewed by a human expert.
