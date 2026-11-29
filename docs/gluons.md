@@ -105,6 +105,7 @@ with F(B_i) = F(B_i; θ|_{B_i}).
 - **Moyal remark (not checked independently).** The Moyal bracket of plane waves is (2/ℏ) sin(ℏ det/2) = (2/ℏ) sin(ℏ/2) · [det]_q with q = e^{iℏ}. Serrani–Skvortsov's DDM reduction applies to any self-dual theory with a kinematic Lie algebra.
   - Applied to Moyal-deformed self-dual gravity (Bu–Heuveline–Skinner), it would give single-minus amplitudes ((2/ℏ) sin(ℏ/2))^{n−2} × (refined amplitude at q = e^{iℏ}).
   - This bears on the note's open question about Moyal deformations. It has not been checked against a direct Moyal computation.
+  - The refinement is local at **tropical vertices**, not at the Cayley-tree edges of B11. Replacing each edge weight |[uv]| in B11 by the quantum integer [|[uv]|]_q does **not** give the refined amplitude: 0 of 24 points agree at n = 4, 5 (t = 2), in all three configuration types (`tools/edge_substitution.py`). So a Moyal version of GLSSW's tree formula cannot be obtained edge by edge. This is expected: the DDM ladder ∏_j [P_j λ̃_{σ_j}] expands into a sum over trees with one bracket per edge because each bracket is linear in P_j, and quantum brackets are not linear.
 
 **Ordered tropical count (T-07).** Expand C_L = Ω(L; far) tree by tree. Each tropical curve Γ (a binary tree with charges) contributes the nested commutator in which every vertex brackets [clockwise child, counterclockwise child].
 - The coefficient of a word w is ±1 if w reads Γ as a planar tree (each vertex's two subtrees occupy adjacent intervals). Its sign is (−1)^{number of vertices read counterclockwise-first}. Otherwise the coefficient is 0.
@@ -132,6 +133,6 @@ Scripts: `tools/check_gluons.py --seed 11 --plan 3:40,4:40,5:30 --refined-max 5`
 
 ## 8. Open
 - Positivity-type statements for gluons, and the Catalan counts in Guevara's star kinematics, read through the ordered tropical count.
-- The Moyal remark above, checked against an independent Moyal self-dual gravity computation.
+- The Moyal remark above, checked against a direct half-collinear computation in Moyal-deformed self-dual gravity.
 - A loop-level or form-factor version: is the half-collinear BG current itself a wall-crossing object off shell?
 - Lean: Lemma G2 is finite combinatorics on paths, a natural target next to T-04's.
