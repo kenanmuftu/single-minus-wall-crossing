@@ -42,7 +42,7 @@ Pick a task, read [CONTRIBUTING.md](CONTRIBUTING.md), and open an issue to claim
 | [T-01](TASKS/T-01-independent-audit.md) | Re-implement the claims from the definitions only | audit |
 | [T-02](TASKS/T-02-several-incoming.md) | Several incoming gravitons: find the structure | research |
 | [T-03](TASKS/T-03-q-double-copy.md) | Prove the q-deformed double copy equals the Poincaré polynomial | proof |
-| [T-04](TASKS/T-04-lean.md) | Lean formalization of the lemma and the tree-stability step | formal |
+| [T-04](TASKS/T-04-lean.md) | Lean: finish the graph-theoretic steps (arithmetic core done) | formal |
 | [T-05](TASKS/T-05-prior-art.md) | Prior-art audit | literature |
 | [T-06](TASKS/T-06-chamber-census.md) | Chamber census, cross-checked with the root-cone classification | data |
 | [T-07](TASKS/T-07-gluons.md) | Gluon analogue | research |
@@ -60,7 +60,7 @@ Pick a task, read [CONTRIBUTING.md](CONTRIBUTING.md), and open an issue to claim
 - `tools/check_formula.py` — tests any candidate formula against the amplitude.
 - `tools/make_reference_values.py` and `data/reference_values.json` — exact reference values for independent implementations.
 - `docs/` — write-up and glossary.
-- `lean/` — Lean stub (task T-04).
+- `lean/` — Lean proofs of the arithmetic core of the lemma and of the stability criterion, built in CI with no `sorry` (task T-04 continues).
 - `TASKS/` — task cards.
 
 ## Credits and prior art

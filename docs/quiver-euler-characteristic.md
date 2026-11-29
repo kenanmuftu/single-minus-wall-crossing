@@ -40,6 +40,7 @@ Consequences:
 - Proof. Let ℓ be the block with the lowest z̃. In a Cayley tree T, let D₁…D_p be the components of T∖{ℓ}, joined to ℓ by edges (u_j, ℓ).
 - Since [u_j ℓ] > 0, the retarded factor of edge (u_j, ℓ) is nonzero only if [D_j, P] < 0, i.e. z̃_{D_j} < z̃_P.
 - But z̃_P is a positive-weight average of z̃_ℓ and the z̃_{D_j}, and z̃_ℓ < z̃_P too. An average cannot exceed all of its terms, so some factor vanishes. ∎
+- Lean: the arithmetic core of this proof, and the sign rule for the step function, are machine-checked in `lean/` (`lemma_L1`, `retarded_edge_iff`). The tree decomposition at ℓ is not yet formalized.
 - GLSSW prove this only inside R_{n,n−1} (eq. 40), via a "tree weighted-variance identity" they do not derive. Their argument uses only ω > 0, so the extension to all chambers is essentially implicit in their paper; we state and prove it.
 
 **Corollary 1.** In one-incoming kinematics, M_n = V̄(λ̃₁,…,λ̃ₙ₋₁) in every chamber.

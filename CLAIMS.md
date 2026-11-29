@@ -17,9 +17,9 @@ Every statement this project makes lives here. A status may be raised only throu
 ## One incoming graviton (all n−1 plus legs outgoing, ω > 0)
 | ID | Claim | Status | Prior art | Evidence |
 |---|---|---|---|---|
-| L1 | The retarded GLSSW vertex V vanishes whenever all blocks have ω > 0, in every chamber | C3, C2, C1 | P1: implicit in GLSSW eqs. 40–42 (stated there for one chamber) | docs, Lemma; `test_L1`; independent agent: m = 2–8, entries up to 10⁹ |
+| L1 | The retarded GLSSW vertex V vanishes whenever all blocks have ω > 0, in every chamber | C3, C2, C1; arithmetic core C4 (`lean/`) | P1: implicit in GLSSW eqs. 40–42 (stated there for one chamber) | docs, Lemma; `test_L1`; independent agent: m = 2–8, entries up to 10⁹ |
 | T1 | M_n = V̄, a single spanning-tree sum, in every chamber | C3, C2, C1 | P1: GLSSW eq. 44, one chamber only | `test_T1`; independent agent: 274/274 with GLSSW eqs. 28–33 coded literally |
-| T2 | V̄ = Euler characteristic of the moduli space of thin stable representations of the bracket quiver, θ_i = [i, P] | C3 (two proofs), C2, C1 | P1: Kehoe's root cones give the tree/flow form; the quiver identification is P0 | `test_T2`; independent agent: 4 methods, about 6,300 samples, k = 2–8 |
+| T2 | V̄ = Euler characteristic of the moduli space of thin stable representations of the bracket quiver, θ_i = [i, P] | C3 (two proofs), C2, C1; arithmetic of the stability criterion C4 | P1: Kehoe's root cones give the tree/flow form; the quiver identification is P0 | `test_T2`; independent agent: 4 methods, about 6,300 samples, k = 2–8 |
 | T3 | M_n = Kontsevich–Soibelman / tropical-vertex coefficient = tropical count, in every chamber | C3 (via Reineke, GPS), C1; tropical side C2 | P0 | `test_T3`; earlier project runs |
 | T4 | M_n > 0 in every chamber (≥ 1 for integer kinematics) | C3, C1 | P0 | `test_T4`; 3,360-point scan |
 | T5 | In GLMS's decay chamber, χ = ∏ m_a (their eq. 5.12) and P(q) = ∏ [m_a]_q | C3, C1 | χ: P2 (GLMS). Refined product: P0 | `test_T5` |
@@ -30,5 +30,7 @@ Every statement this project makes lives here. A status may be raised only throu
 |---|---|---|---|
 | O1 | Several incoming gravitons: M_n = tropical count | C1 (46/46 points, n = 4–6, plus earlier project runs) | The naive quiver Euler characteristic fails here. Task T-02 |
 | O2 | GLMS's physical index equals the quiver Euler characteristic in every one-incoming chamber | C0 | This is the physics step. It holds if their index follows the standard wall-crossing formula. GLMS conjecture it |
+
+C4 entries cover only the arithmetic steps. The graph-theoretic steps are still informal (task T-04); see `lean/README.md`.
 
 "Independent agent" means a separate Claude instance that wrote its own code from the definitions. It is an AI check, not a human one.
