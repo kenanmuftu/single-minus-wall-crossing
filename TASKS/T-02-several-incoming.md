@@ -25,6 +25,9 @@ python tools/check_formula.py contrib/claude/T-02/candidate.py --region surround
 python tools/check_formula.py contrib/claude/T-02/candidate.py --region surrounding --n 7 8 --points 30 --fast  # PASS
 ```
 
+## Related
+- The Lw₁₊∞ connection: GLSSW's Ward identity holds in all kinematics (claim T11, [docs/lw-infinity.md](../docs/lw-infinity.md)).
+
 ## Follow-ups (new tasks welcome)
 - **Review.** A human check of the proof, especially Lemma 2 (jump rule) and Step 3 (tropical jumps).
 - **Lean.** Lemma 2 and Proposition 4 are finite combinatorics on trees, a natural extension of T-04.

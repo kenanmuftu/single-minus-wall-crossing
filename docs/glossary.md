@@ -16,6 +16,9 @@ Plain-language meanings of the words used in this project. For precise definitio
 - **BPS index.** A protected count of special states in a quantum theory. GLMS relate the amplitude to one such count in matrix theory.
 - **Wall-crossing.** The rule for how such counts jump across walls. The Kontsevich–Soibelman (KS) formula is the general version.
 
+- **w₁₊∞ / Lw₁₊∞.** The symmetry algebra of self-dual gravity: area-preserving transformations of a plane ("w₁₊∞"), varying over the celestial sphere ("L", loop). Its generators are the infinite tower of soft graviton theorems.
+- **Ward identity (soft).** An equation that builds an amplitude with one extra very low-energy ("soft") graviton from amplitudes without it.
+
 ## Mathematics
 - **Quiver.** A set of dots joined by arrows. Here there is one dot per outgoing graviton, with |[ij]| arrows between dots i and j.
 - **Thin representation.** A number attached to every arrow. Rescaling at the dots counts as the same representation.

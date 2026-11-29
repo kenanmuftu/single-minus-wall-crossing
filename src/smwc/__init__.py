@@ -10,6 +10,7 @@ Modules
   glms        GLMS decay-chamber closed forms
   scattering  scattering diagrams with lines in all directions; local tropical wall functions
   flow        the flow / Coulomb-branch-type structure of B11 (several incoming gravitons)
+  ward        GLSSW's Lw_{1+infinity} Ward identity in all kinematics (two halves), soft reachability
 """
 from .kinematics import (br, det, generic, momenta, chamber_label, in_decay_chamber, sample_one_incoming, sample_general,
                          sample_surrounding)
@@ -21,8 +22,9 @@ from .gluon import gluon_amplitude, ddm_q
 from .glms import glms_index, decay_poincare_polynomial
 from .scattering import ks_all_directions, local_wall_function, half_plane
 from .flow import stable_tree_index, vertex_dp, corrections, flow_function, amplitude_resummed
+from .ward import ward_terms, ward_halves, soft_adjacent, soft_reachable
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 
 def symmetrized(P, t):
