@@ -1,0 +1,17 @@
+name: verify
+on: [push, pull_request]
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Claims (unit checks)
+        run: python -m unittest discover -s tests -v
+      - name: Harness self-test
+        run: python tools/check_formula.py examples/candidate_vbar.py --region one-incoming --n 4 5 --points 20
+      - name: Reference values reproduce
+        run: python tools/make_reference_values.py --check
+  # A Lean job is added by task T-04 once the formalization builds (see lean/README.md).
