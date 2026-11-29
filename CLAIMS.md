@@ -25,11 +25,23 @@ Every statement this project makes lives here. A status may be raised only throu
 | T5 | In GLMS's decay chamber, χ = ∏ m_a (their eq. 5.12) and P(q) = ∏ [m_a]_q | C3, C1 | χ: P2 (GLMS). Refined product: P0 | `test_T5` |
 | T6 | Symmetrized Poincaré polynomial = Block–Göttsche refined tropical count = q-deformed double copy | C1 (n ≤ 6, three values of t) | P1: polynomial = refined tropical count is known mathematics. Double-copy part: P0 | `test_T6`; task T-03 |
 
+## Any number of incoming gravitons (any signs of ω)
+Proofs: [docs/several-incoming.md](docs/several-incoming.md).
+
+| ID | Claim | Status | Prior art | Evidence |
+|---|---|---|---|---|
+| T7 | M_n = tropical count = Kontsevich–Soibelman coefficient of the ray of P for the n−1 lines ℝ·λ̃_a pointing in **all** directions, in every generic configuration. Hence M_n ≥ 0 everywhere | C3 (proof; independent review: see the doc), C1 | Amplitude statement: P0 (searched 29 Nov; see PRIOR_ART.md). Tropical count = coefficient: P2 (Gross–Pandharipande–Siebert, Thm 2.8) | `test_T7`; `tools/check_formula.py contrib/claude/T-02/candidate.py`: PASS in all three regions, n = 4–6 (100 points each) and n = 7–8 (surrounding, 30 each); scratch runs n = 4–9 |
+| T8 | Half-plane reduction: if the plus legs lie in an open half-plane, whatever the signs of ω, then M_n = V̄ and every one-incoming result holds | C3, C1 | P0 (B11 is SL₂(ℝ)-invariant; a short observation) | `test_T8`; 468/468 half-plane points |
+| T9 | Flow decomposition: F(S; θ) = Σ_{π⊢S} χ_θ(Q_π) ∏_B A(B) is the wall function of class S at **every** stability θ; B11 is F(L; θ₊), and the nested retarded vertices make F vanish at the attractor point θ₋ | C3, C1 | P1: the shape of the Manschot–Pioline–Sen Coulomb branch formula, here with the potential-free abelian index | `test_T9`; about 2,000 random (S, offsets, x), n = 4–7 |
+| T10 | Refined version: replacing V̄, V in the resummed B11 by symmetrized potential-free Poincaré polynomials (same recursion for A) gives the Block–Göttsche refined tropical count, in every configuration | C1; proof sketch in the doc | P1: refined tropical count = refined scattering coefficient is known (Filippini–Stoppa; Bousseau) | `test_T10`; 118/118 points, n = 4–6, two values of t |
+
 ## Open
 | ID | Claim | Status | Notes |
 |---|---|---|---|
-| O1 | Several incoming gravitons: M_n = tropical count | C1 (46/46 points, n = 4–6, plus earlier project runs) | The naive quiver Euler characteristic fails here. Task T-02 |
-| O2 | GLMS's physical index equals the quiver Euler characteristic in every one-incoming chamber | C0 | This is the physics step. It holds if their index follows the standard wall-crossing formula. GLMS conjecture it |
+| O1 | Several incoming gravitons: M_n = tropical count | **Resolved by T7** (29 Nov) | Kept for the record. The naive quiver Euler characteristic V̄ fails exactly in the surrounding configurations (0/342 sampled) |
+| O2 | GLMS's physical index equals the quiver Euler characteristic in every one-incoming chamber | C0 | This is the physics step. It holds if their index follows the standard wall-crossing formula. GLMS conjecture it. In surrounding configurations the natural target is T7's wall-crossing coefficient |
+| O3 | M_n ≥ 1 in surrounding configurations (some tropical curve always exists) | C1 (every sampled point, n = 4–9) | Proved in half-plane configurations (T4 with T8) |
+| O4 | Refined version in all kinematics | **Resolved by T10** (C1 + sketch) | The q-deformed double copy (T6) is **not** extended: the gluon formula used there is one-incoming only, and it fails at surrounding points (12/36) |
 
 C4 entries cover only the arithmetic steps. The graph-theoretic steps are still informal (task T-04); see `lean/README.md`.
 
