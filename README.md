@@ -22,9 +22,11 @@ Second, **several incoming gravitons** (any signs of ω, every chamber):
 - whenever the plus-helicity momenta lie in a half-plane, everything reduces to the one-incoming case.
 
 Third, **the Lw₁₊∞ connection** ([docs/lw-infinity.md](docs/lw-infinity.md)):
-- the algebra in our wall-crossing formula is the half-collinear restriction of Lw₁₊∞;
-- GLSSW's Lw₁₊∞ Ward identity, which they assumed and used only in the decay region, holds in all kinematics, in a sharper two-sided form;
-- their soft bootstrap alone does not reach every chamber, but wall-crossing consistency does.
+- the Lie algebra of our wall-crossing formula is the Poisson algebra of plane waves on one twistor fibre, which we read as the half-collinear restriction of Lw₁₊∞ (an interpretation);
+- GLSSW's Lw₁₊∞ Ward identity, which they assumed and used only in the decay region, holds for a soft leg in every chamber, in a sharper two-sided form;
+- along straight soft paths, their soft bootstrap does not reach every chamber (numerically), but wall-crossing consistency determines the amplitude everywhere.
+
+**Expert note.** An 8-page LaTeX summary with statements, proofs (some sketched) and the verification record: [docs/note/single-minus-note.pdf](docs/note/single-minus-note.pdf), source alongside. It has not been reviewed by a human expert.
 
 **Open.** Positivity M ≥ 1 in "surrounding" configurations; the refined / double-copy statements; formal proofs; the physics (GLMS's index beyond their region). Write-ups: [docs/quiver-euler-characteristic.md](docs/quiver-euler-characteristic.md) (one incoming) and [docs/several-incoming.md](docs/several-incoming.md) (all kinematics). New to the area? Start with [docs/glossary.md](docs/glossary.md).
 
@@ -73,7 +75,7 @@ Pick a task, read [CONTRIBUTING.md](CONTRIBUTING.md), and open an issue to claim
 - `tests/` — one check per claim in CLAIMS.md.
 - `tools/check_formula.py` — tests any candidate formula against the amplitude.
 - `tools/make_reference_values.py` and `data/reference_values.json` — exact reference values for independent implementations.
-- `docs/` — write-ups and glossary.
+- `docs/` — write-ups, glossary, and `docs/note/` (the LaTeX expert note).
 - `contrib/` — task deliverables (e.g. `contrib/claude/T-02/`).
 - `lean/` — Lean proofs of the arithmetic core of the lemma and of the stability criterion, built in CI with no `sorry` (task T-04 continues).
 - `TASKS/` — task cards.
