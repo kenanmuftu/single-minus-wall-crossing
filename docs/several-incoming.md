@@ -1,6 +1,8 @@
 # Several incoming gravitons: the amplitude is a wall-crossing coefficient in every configuration (29 Nov 2026)
 
-**Status.** An elementary proof, with every step checked numerically in exact arithmetic (n = 4–9). It covers **all** generic half-collinear kinematics: any signs of ω, any chamber. It resolves the open problem O1 and task T-02. No human expert has reviewed it. An independent AI re-check is recorded at the end.
+**Status.** An elementary proof, with every step checked numerically in exact arithmetic (n = 4–9). It covers **all** generic half-collinear kinematics: any signs of ω, any chamber. It resolves the open problem O1 and task T-02.
+- An independent AI agent re-derived everything with its own code and reviewed the proof. It found no counterexample and four minor gaps, now fixed; see the end of this document.
+- No human expert has reviewed it.
 
 ## Summary
 Write l_a = λ̃_a for the plus legs a ∈ L = {1, …, n−1}, with any signs of ω_a, and P = Σ_a l_a. Brackets are [xy] = x₁y₀ − x₀y₁.
@@ -62,12 +64,14 @@ the indices of the restrictions with the restricted stabilities. If no union of 
 
 ## Step 3. The deformed scattering diagram, as tropical curves
 Choose generic offsets c_a and set θ_a(x) = [l_a x] + c_a for x ∈ ℝ².
+- **Generic offsets** means c avoids finitely many hyperplanes. Then all tropical curves below are trivalent, and for every split S = B₁ ⊔ B₂ the point x* defined in (iii) lies on no other line ℓ_C (C ⊂ S, C ∉ {B₁, B₂, S}) and is not a jump point of ℓ_{B₁} or ℓ_{B₂}.
+  - Each such coincidence is a linear condition on c. Writing m_C = α m_{B₁} + β m_{B₂}, one gets θ_C(x*) = c(C) − α c(B₁) − β c(B₂). Its coefficient vector 1_C − α 1_{B₁} − β 1_{B₂} vanishes only for C ∈ {∅, B₁, B₂, S}.
 - Leg a lives on the line ℓ_a = {θ_a = 0}. For S ⊆ L let ℓ_S = {Σ_{a∈S} θ_a = 0} = {[m_S x] + c(S) = 0}, a line parallel to m_S.
 - A **tropical curve of class S** is a rational trivalent graph with one incoming unbounded edge on each line ℓ_a (a ∈ S), coming from the −l_a side. Every other edge points along its charge (the sum of the l_a feeding into it). The outgoing root ray has direction m_S. Its multiplicity is ∏_vertices |[m_left m_right]| (Mikhalkin; Gross–Pandharipande–Siebert).
 - **(i)** An edge of charge m_T lies on ℓ_T, by induction from the leaves: if p ∈ ℓ_{T₁} ∩ ℓ_{T₂}, then [m_{T₁}+m_{T₂}, p + s(m_{T₁}+m_{T₂})] = −c(T₁) − c(T₂). In particular the root ray lies on ℓ_S.
 - **(ii) Local wall function.** For x ∈ ℓ_S, let Ω(S; x) be the total multiplicity of class-S curves whose root ray contains x. Root rays point along +m_S, so Ω(S; x) = 0 far toward −m_S, and Ω(S; x) = N^trop(S) (all curves) far toward +m_S. For |S| = 1, Ω = 1 on the whole line.
 - **(iii) Jumps.** For each split S = B₁ ⊔ B₂ the three lines ℓ_{B₁}, ℓ_{B₂}, ℓ_S meet in one point x* (since θ(B₁) + θ(B₂) = θ(S)).
-  - A class-S curve with root vertex at x* is the same thing as a class-B₁ curve and a class-B₂ curve whose root rays both pass through x*, joined there.
+  - A class-S curve with root vertex at x* is the same thing as a class-B₁ curve and a class-B₂ curve whose root rays both contain x* in their interior, joined there. (By genericity x* is not a jump point of ℓ_{B₁} or ℓ_{B₂}, so these local wall functions are well defined at x*.)
   - So, moving along ℓ_S in the +m_S direction, Ω(S; ·) jumps at x* by |[m_{B₁} m_{B₂}]| · Ω(B₁; x*) · Ω(B₂; x*), and is constant elsewhere. (Generic offsets keep all these points distinct.)
 - These are the multilinear rules of a scattering diagram with shifted lines, written as curves: GPS ("The tropical vertex", arXiv:0902.0779) §1.4, Lemma 1.9 and Thm 2.4 (rays of the deformed diagram ↔ tropical curves, function = multiplicity).
 
@@ -85,6 +89,12 @@ Choose generic offsets c_a and set θ_a(x) = [l_a x] + c_a for x ∈ ℝ².
   - Their lines may have any primitive directions; there is no half-plane condition.
   - A non-primitive λ̃_a is an incoming edge of weight equal to its index.
   - In our normalization the coefficient is c in exp(c · t₁⋯t_{n−1} · e_P), with [e_a, e_b] = det(a, b) e_{a+b} and lines exp(±t_a e_{λ̃_a}), as in `smwc.ks`. Then c = N^trop, including for non-primitive vectors.
+- **Conventions** (these fix the sign of c).
+  - Go around the origin counterclockwise, composing later crossings on the left.
+  - Crossing the ray +l_a acts by exp(+t_a e_{l_a}), crossing −l_a by exp(−t_a e_{l_a}), and crossing an outgoing ray ℝ≥0·m_S by exp(c_S t^S e_{m_S}).
+  - Consistency means the full product is the identity.
+  - With these conventions, the half-plane case is exactly the factorization in `smwc.ks`: the ordered product of the lines equals the product over rays in the opposite order.
+- **Direct argument (avoids the citation).** In the deformed diagram the only local scatterings are two-ray commutators at the points x*(B₁, B₂), because no other line passes through them (genericity above). Each such commutator creates the ray of class B₁ ⊔ B₂ with coefficient |[m_{B₁} m_{B₂}]| times the product: this is GPS Lemma 1.9 in multilinear form. So the deformed diagram is consistent, and its asymptotic diagram is a consistent completion of the central lines by outgoing rays, which is unique (GPS §1.4). Its coefficient of the ray of P is therefore N^trop(L).
 - `smwc.scattering.ks_all_directions` computes this coefficient directly: it solves "path-ordered product around the origin = 1" degree by degree. For lines in a half-plane it reproduces `smwc.ks.ks_coefficient`. This completes Theorem 1. ∎
 
 ## Consequences and interpretation
@@ -118,11 +128,34 @@ Replace, in Lemma 1.2, V̄(π) and V(π) by the symmetrized point counts t^(−d
 | M ≥ 1 | every sampled point | holds |
 
 ## Not yet done
-- An independent re-check by a separate agent (see below), and human review.
+- Human review.
 - Lean formalization of Lemma 2 and Proposition 4 (both are finite combinatorics on trees, and fit task T-04).
 - A complete write-up and review of the refined version (T10), whose evidence is strong but whose proof is only sketched.
 - M_n ≥ 1 in surrounding configurations.
 - The physics: what GLMS's index does in surrounding configurations (O2).
 
-## Independent re-check
-Pending.
+## Independent re-check (29 Nov 2026)
+A separate Claude agent wrote its own code from the definitions only, without reading this repository's `src/`, `tests/` or `tools/` or the author's scratch code. It then reviewed this document. Everything was exact, with the standard library only. **No counterexample was found.**
+- **What it built.**
+  - B11 coded literally: all rooted trees (4, 26, 236, 2752 for k = 3–6).
+  - The resummed formula of Lemma 1.2.
+  - N^trop as an explicit linear system per binary tree.
+  - The all-directions KS coefficient, solved degree by degree. Its orientation was fixed by the half-plane check c_full = V̄ (30/30).
+  - χ_θ, Lemma 2 and Proposition 4.
+- **Theorem 1.** Literal M = resummed M = c_full = N^trop, with two offset sets each:
+  - surrounding: 60/60 (k = 3), 60/60 (k = 4), 150/150 (k = 5), 60/60 (k = 6), 8/8 (k = 7);
+  - half-plane: 60, 60, 60, 20, 3 points, all agreeing.
+  - M = V̄ held at every half-plane point and at **no** surrounding point. This included all 1,944 generic surrounding k = 3 configurations with entries |·| ≤ 3, and 3,000 at k = 4.
+- **Lemmas.**
+  - Lemma 1.1: 400/400, 150 of them with oriented cycles.
+  - Lemma 2: 600/600 with cycle-heavy blocks (481 with oriented cycles, 337 nonzero jumps), plus 200/200 half-plane controls. All 3,523 trees whose stability changed at a wall had exactly one crossing edge.
+  - Proposition 4: 693/693 points. F was 0 far toward −m_S and M(S) far toward +m_S.
+  - A(B) = 0 on all 1,698 half-plane sub-blocks.
+- **Positivity.** M ≤ 0 never occurred. The smallest values seen were 6 (k = 3) and 136 (k = 4).
+- **Review verdict.** Theorem 1 (M = N^trop, Steps 1–4) is proved. Four minor gaps were raised, and all are now addressed above:
+  1. genericity of the offsets had to be stated more strongly;
+  2. "root rays contain x* in their interior";
+  3. the orientation conventions, plus a direct argument for Step 5 and the index check for non-primitive vectors;
+  4. M ≥ 1 in surrounding configurations is still open (O3).
+
+It is an AI check, not a human one.

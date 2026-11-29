@@ -80,7 +80,7 @@ Pick a task, read [CONTRIBUTING.md](CONTRIBUTING.md), and open an issue to claim
 Details are in [PRIOR_ART.md](PRIOR_ART.md).
 
 ## AI disclosure
-The initial code and write-up were produced by Claude (Anthropic) at the direction of [kenanmuftu](https://github.com/kenanmuftu). A separate Claude agent then re-derived the main claims with its own code. No AI system is listed as an author.
+The initial code and write-up were produced by Claude (Anthropic) at the direction of [kenanmuftu](https://github.com/kenanmuftu). A separate Claude agent then re-derived the main claims with its own code. The same was done for the several-incoming results (T7–T9), and that agent also reviewed the proof. No AI system is listed as an author.
 
 ## License
 MIT for code ([LICENSE](LICENSE)) and CC BY 4.0 for text ([LICENSE-DOCS.md](LICENSE-DOCS.md)).

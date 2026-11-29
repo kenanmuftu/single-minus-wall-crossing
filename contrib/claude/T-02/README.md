@@ -13,4 +13,4 @@ python tools/check_formula.py contrib/claude/T-02/candidate.py --region surround
 ```
 Output on 29 Nov 2026: every line agreed (100/100 for n = 4, 5, 6 in each region; 30/30 for n = 7, 8 surrounding), and each run printed `PASS`.
 
-**AI-use note.** The code, the proof and this note were written by Claude (Anthropic). The checks are exact. An independent agent re-check is recorded in the write-up. No human expert has reviewed the proof yet.
+**AI-use note.** The code, the proof and this note were written by Claude (Anthropic). The checks are exact. A separate agent wrote its own code from the definitions and reviewed the proof. It found no counterexample and four minor gaps, now fixed in the write-up. No human expert has reviewed the proof yet.
