@@ -27,3 +27,22 @@ Each entry gives the date, what was searched, and what was found. Add a new entr
 **Not found anywhere.** The identification with quiver Euler characteristics (T2), the KS / tropical statements for amplitudes (T3), positivity in every chamber (T4), the refined product ∏[m_a]_q (T5), and the q-deformed double copy (T6).
 
 **Not searched or not accessible.** X/Twitter; video recordings; full conference programmes; line-by-line arXiv listings in math.AG, math.RT and math.CO. Semantic Scholar may lag by weeks.
+
+## 2026-11-29 (evening) — several incoming gravitons (Claude, for T-02)
+**Searched**
+- **Web searches.** Single-minus amplitudes combined with tropical curves, scattering diagrams, wall-crossing, Kontsevich–Soibelman, quivers, "several incoming" and "all chambers".
+- **alphaXiv.** Literature discovery for single-minus / half-collinear amplitudes beyond the decay region, ranked by recency.
+- **GitHub.** Repository search for "single-minus amplitude", "half-collinear graviton" and "single-minus graviton".
+- **Background reading.** Manschot–Pioline–Sen on the Coulomb and Higgs branch formulae (arXiv:1302.5498), for the shape of T9.
+
+**Found**
+- Nothing on single-minus amplitudes outside one-incoming kinematics beyond what the morning entry lists: GLSSW's general formula, Kehoe's chamber classification and five-point formula, and GLMS (decay chamber only; they expect all chambers to work and ask whether a "Landau-type diagram" picture could simplify the index).
+- The only related repositories are Kehoe's (already credited) and an explainer of the gluon paper.
+- Background, not about amplitudes:
+  - Gross–Pandharipande–Siebert (arXiv:0902.0779, Thm 2.8): tropical count = scattering-diagram coefficient for lines in any directions. T7's second equality is theirs.
+  - Manschot–Pioline–Sen (arXiv:1302.5498): Coulomb branch formulae express quiver invariants via abelian indices and single-centred invariants. T9 has this shape.
+  - Gross–Hacking–Keel–Kontsevich cluster scattering diagrams; Bridgeland and Mou on their relation to quivers with potential.
+
+**Not found anywhere.** That the single-minus amplitude equals a tropical count / wall-crossing coefficient with several incoming gravitons (T7); the half-plane reduction (T8); the flow decomposition of B11 (T9).
+
+**Not searched.** INSPIRE citation lists were not re-checked since the morning entry; VibeMathed; talks.

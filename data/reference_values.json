@@ -4197,6 +4197,250 @@
    "tropical_count": "649467",
    "Vbar": "649467",
    "V": "0"
+  },
+  {
+   "region": "surrounding",
+   "n": 4,
+   "plus_legs": [
+    [
+     5,
+     -7
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     -5,
+     0
+    ]
+   ],
+   "amplitude": "1960",
+   "ks_all_directions": "1960",
+   "tropical_count": "1960",
+   "Vbar": "2310",
+   "V": "350",
+   "correction_A_all_legs": "-350"
+  },
+  {
+   "region": "surrounding",
+   "n": 4,
+   "plus_legs": [
+    [
+     -2,
+     8
+    ],
+    [
+     -4,
+     -3
+    ],
+    [
+     7,
+     -2
+    ]
+   ],
+   "amplitude": "874",
+   "ks_all_directions": "874",
+   "tropical_count": "874",
+   "Vbar": "1976",
+   "V": "1102",
+   "correction_A_all_legs": "-1102"
+  },
+  {
+   "region": "surrounding",
+   "n": 4,
+   "plus_legs": [
+    [
+     -2,
+     -2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "amplitude": "128",
+   "ks_all_directions": "128",
+   "tropical_count": "128",
+   "Vbar": "160",
+   "V": "32",
+   "correction_A_all_legs": "-32"
+  },
+  {
+   "region": "surrounding",
+   "n": 4,
+   "plus_legs": [
+    [
+     -9,
+     1
+    ],
+    [
+     7,
+     -2
+    ],
+    [
+     9,
+     2
+    ]
+   ],
+   "amplitude": "567",
+   "ks_all_directions": "567",
+   "tropical_count": "567",
+   "Vbar": "864",
+   "V": "297",
+   "correction_A_all_legs": "-297"
+  },
+  {
+   "region": "surrounding",
+   "n": 5,
+   "plus_legs": [
+    [
+     7,
+     -6
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     -6,
+     3
+    ]
+   ],
+   "amplitude": "394887",
+   "ks_all_directions": "394887",
+   "tropical_count": "394887",
+   "Vbar": "460992",
+   "V": "41310",
+   "correction_A_all_legs": "-41310"
+  },
+  {
+   "region": "surrounding",
+   "n": 5,
+   "plus_legs": [
+    [
+     -6,
+     4
+    ],
+    [
+     1,
+     -9
+    ],
+    [
+     9,
+     8
+    ],
+    [
+     -2,
+     1
+    ]
+   ],
+   "amplitude": "67576",
+   "ks_all_directions": "67576",
+   "tropical_count": "67576",
+   "Vbar": "201852",
+   "V": "78676",
+   "correction_A_all_legs": "-78676"
+  },
+  {
+   "region": "surrounding",
+   "n": 5,
+   "plus_legs": [
+    [
+     2,
+     -8
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     -7,
+     7
+    ],
+    [
+     6,
+     4
+    ]
+   ],
+   "amplitude": "530068",
+   "ks_all_directions": "530068",
+   "tropical_count": "530068",
+   "Vbar": "809956",
+   "V": "194040",
+   "correction_A_all_legs": "-194040"
+  },
+  {
+   "region": "surrounding",
+   "n": 6,
+   "plus_legs": [
+    [
+     4,
+     -2
+    ],
+    [
+     6,
+     -5
+    ],
+    [
+     -1,
+     6
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     -9,
+     7
+    ]
+   ],
+   "amplitude": "89450976",
+   "ks_all_directions": "89450976",
+   "tropical_count": "89450976",
+   "Vbar": "91594080",
+   "V": "130848",
+   "correction_A_all_legs": "-130848"
+  },
+  {
+   "region": "surrounding",
+   "n": 6,
+   "plus_legs": [
+    [
+     8,
+     -4
+    ],
+    [
+     7,
+     -9
+    ],
+    [
+     -5,
+     -9
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     -5,
+     -7
+    ]
+   ],
+   "amplitude": "255752928",
+   "ks_all_directions": "255752928",
+   "tropical_count": "255752928",
+   "Vbar": "421999008",
+   "V": "10028436",
+   "correction_A_all_legs": "-10028436"
   }
  ]
 }

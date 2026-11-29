@@ -14,7 +14,7 @@ from itertools import combinations
 from math import gcd
 
 __all__ = ["br", "det", "add", "subset_sums", "generic", "momenta", "chamber_label",
-           "in_decay_chamber", "sample_one_incoming", "sample_general"]
+           "in_decay_chamber", "sample_one_incoming", "sample_general", "sample_surrounding"]
 
 
 def br(a, b):
@@ -85,4 +85,16 @@ def sample_general(k, rng, hi=9):
         if all(x[0] > 0 for x in v) or sum(x[0] for x in v) <= 0:
             continue
         if generic(v):
+            return v
+
+
+def sample_surrounding(k, rng, hi=9):
+    """k >= 3 plus legs that do NOT lie in any open half-plane (0 inside their convex hull), total N > 0, generic.
+    These are the genuinely several-incoming configurations; half-plane ones are one-incoming up to SL2(R)."""
+    from .scattering import half_plane
+    if k < 3:
+        raise ValueError("a surrounding configuration needs at least 3 plus legs")
+    while True:
+        v = sample_general(k, rng, hi)
+        if not half_plane(v):
             return v

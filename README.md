@@ -9,14 +9,19 @@ Single-minus graviton tree amplitudes have one negative-helicity graviton and th
 - Guevara, Lupsasca, Skinner, Strominger and Weil ("GLSSW", [arXiv:2603.04330](https://arxiv.org/abs/2603.04330)) showed they are nonzero in half-collinear (Klein-space) kinematics and gave an explicit formula.
 - Guevara, Lupsasca, Maldacena and Strominger ("GLMS", [arXiv:2608.25239](https://arxiv.org/abs/2608.25239)) matched them to a BPS index from matrix theory in one region of kinematic space and expect the match to hold everywhere.
 
-**What this repository adds.** The setting is one incoming graviton, every chamber, any number of gravitons:
+**What this repository adds.** First, one incoming graviton, every chamber, any number of gravitons:
 - the amplitude is a single sum over spanning trees;
 - that sum is the Euler characteristic of a moduli space of quiver representations, with one node per positive-helicity graviton and |[ij]| arrows between nodes i and j;
 - so, by known theorems (Reineke; Gross–Pandharipande–Siebert), it is a Kontsevich–Soibelman wall-crossing coefficient and a tropical curve count;
 - it is strictly positive;
 - in GLMS's region it reproduces their index, and we prove a refined version of it.
 
-**Open.** Several incoming gravitons; the refined / double-copy statement; formal proofs. The full write-up is [docs/quiver-euler-characteristic.md](docs/quiver-euler-characteristic.md). New to the area? Start with [docs/glossary.md](docs/glossary.md).
+Second, **several incoming gravitons** (any signs of ω, every chamber):
+- the amplitude is still a tropical count, and a wall-crossing coefficient, now for lines pointing in all directions;
+- GLSSW's nested formula is a flow / Coulomb-branch-type decomposition, valid at every stability;
+- whenever the plus-helicity momenta lie in a half-plane, everything reduces to the one-incoming case.
+
+**Open.** Positivity M ≥ 1 in "surrounding" configurations; the refined / double-copy statements; formal proofs; the physics (GLMS's index beyond their region). Write-ups: [docs/quiver-euler-characteristic.md](docs/quiver-euler-characteristic.md) (one incoming) and [docs/several-incoming.md](docs/several-incoming.md) (all kinematics). New to the area? Start with [docs/glossary.md](docs/glossary.md).
 
 ## Ground rules: why "verification-first"
 Generating claims with AI is cheap; checking that they are true and new is the hard part. So:
@@ -31,7 +36,8 @@ Python 3.10 or newer, standard library only.
 ```bash
 python -m unittest discover -s tests -v          # checks every numerical claim (about 1 s)
 python tools/check_formula.py examples/candidate_vbar.py --region one-incoming
-python tools/check_formula.py examples/candidate_vbar.py --region general --n 5   # fails: open problem T-02
+python tools/check_formula.py examples/candidate_vbar.py --region surrounding --n 5   # fails: V̄ is not the answer there
+python tools/check_formula.py contrib/claude/T-02/candidate.py --region surrounding --n 4 5 6   # passes (T-02)
 ```
 
 ## Contribute
@@ -40,7 +46,7 @@ Pick a task, read [CONTRIBUTING.md](CONTRIBUTING.md), and open an issue to claim
 | Task | What | Kind |
 |---|---|---|
 | [T-01](TASKS/T-01-independent-audit.md) | Re-implement the claims from the definitions only | audit |
-| [T-02](TASKS/T-02-several-incoming.md) | Several incoming gravitons: find the structure | research |
+| [T-02](TASKS/T-02-several-incoming.md) | Several incoming gravitons: find the structure (**solved**; review wanted) | research |
 | [T-03](TASKS/T-03-q-double-copy.md) | Prove the q-deformed double copy equals the Poincaré polynomial | proof |
 | [T-04](TASKS/T-04-lean.md) | Lean: finish the graph-theoretic steps (arithmetic core done) | formal |
 | [T-05](TASKS/T-05-prior-art.md) | Prior-art audit | literature |
@@ -55,23 +61,26 @@ Pick a task, read [CONTRIBUTING.md](CONTRIBUTING.md), and open an issue to claim
   - `quiver` — quiver moduli invariants;
   - `tropical` — tropical counts;
   - `gluon` — gluon amplitude and q-deformed double copy;
-  - `glms` — GLMS closed forms.
+  - `glms` — GLMS closed forms;
+  - `scattering` — scattering diagrams with lines in all directions, local tropical wall functions;
+  - `flow` — the flow / Coulomb-branch structure of the amplitude, and a fast resummed amplitude.
 - `tests/` — one check per claim in CLAIMS.md.
 - `tools/check_formula.py` — tests any candidate formula against the amplitude.
 - `tools/make_reference_values.py` and `data/reference_values.json` — exact reference values for independent implementations.
-- `docs/` — write-up and glossary.
+- `docs/` — write-ups and glossary.
+- `contrib/` — task deliverables (e.g. `contrib/claude/T-02/`).
 - `lean/` — Lean proofs of the arithmetic core of the lemma and of the stability criterion, built in CI with no `sorry` (task T-04 continues).
 - `TASKS/` — task cards.
 
 ## Credits and prior art
 - **Amplitude and conjecture.** The amplitude formula is from GLSSW, and the index conjecture from GLMS.
 - **Root cones.** J. Kehoe's root-cone paper ([github.com/jimpeebles/graviton-root-cones](https://github.com/jimpeebles/graviton-root-cones)) already writes the vertices as spanning-tree sums with a positive-flow condition.
-- **Mathematics.** Reineke, Weist, Gross–Pandharipande–Siebert, Kontsevich–Soibelman, Block–Göttsche, Bousseau, Filippini–Stoppa.
+- **Mathematics.** Reineke, Weist, Gross–Pandharipande–Siebert, Kontsevich–Soibelman, Block–Göttsche, Bousseau, Filippini–Stoppa, Manschot–Pioline–Sen, Gross–Hacking–Keel–Kontsevich.
 
 Details are in [PRIOR_ART.md](PRIOR_ART.md).
 
 ## AI disclosure
-The initial code and write-up were produced by Claude (Anthropic) at the direction of [kenanmuftu](https://github.com/kenanmuftu). A separate Claude agent then re-derived the main claims with its own code. No AI system is listed as an author.
+The initial code and write-up were produced by Claude (Anthropic) at the direction of [kenanmuftu](https://github.com/kenanmuftu). A separate Claude agent then re-derived the main claims with its own code. The same was done for the several-incoming results (T7–T9), and that agent also reviewed the proof. No AI system is listed as an author.
 
 ## License
 MIT for code ([LICENSE](LICENSE)) and CC BY 4.0 for text ([LICENSE-DOCS.md](LICENSE-DOCS.md)).

@@ -14,6 +14,8 @@ See `lean/README.md` for the full list.
 2. **Complement components.** For a successor-closed set S in a tree module, the complement splits into components whose boundary edges all point out of them. Combined with `pos_of_negs` and `neg_of_poss`, this completes the stability criterion.
 3. **The q = 1 pattern count.** Stable support patterns are connected, so they have at least n−2 edges, and at q = 1 only spanning trees survive.
 4. **Statement audit.** A second person checks each Lean statement against `docs/`.
+5. **Jump rule (several incoming).** Lemma 2 of `docs/several-incoming.md`: as θ crosses θ(B₁) = 0, the stable-spanning-tree count jumps by [m_{B₁} m_{B₂}] times the counts of the two restrictions. Finite combinatorics on trees.
+6. **Induction (several incoming).** Proposition 4 of `docs/several-incoming.md`, in its combinatorial form (two step functions with equal jumps and equal start agree).
 
 Targets 1–2 may be easier with Mathlib's `SimpleGraph`, or with J. Kehoe's MIT-licensed [graviton-root-cones](https://github.com/jimpeebles/graviton-root-cones) cut-system library (credit it). If you add Mathlib, keep the core files Mathlib-free, or move them deliberately.
 
