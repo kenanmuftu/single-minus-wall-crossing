@@ -21,6 +21,11 @@ Second, **several incoming gravitons** (any signs of ω, every chamber):
 - GLSSW's nested formula is a flow / Coulomb-branch-type decomposition, valid at every stability;
 - whenever the plus-helicity momenta lie in a half-plane, everything reduces to the one-incoming case.
 
+Third, **the Lw₁₊∞ connection** ([docs/lw-infinity.md](docs/lw-infinity.md)):
+- the algebra in our wall-crossing formula is the half-collinear restriction of Lw₁₊∞;
+- GLSSW's Lw₁₊∞ Ward identity, which they assumed and used only in the decay region, holds in all kinematics, in a sharper two-sided form;
+- their soft bootstrap alone does not reach every chamber, but wall-crossing consistency does.
+
 **Open.** Positivity M ≥ 1 in "surrounding" configurations; the refined / double-copy statements; formal proofs; the physics (GLMS's index beyond their region). Write-ups: [docs/quiver-euler-characteristic.md](docs/quiver-euler-characteristic.md) (one incoming) and [docs/several-incoming.md](docs/several-incoming.md) (all kinematics). New to the area? Start with [docs/glossary.md](docs/glossary.md).
 
 ## Ground rules: why "verification-first"
@@ -63,7 +68,8 @@ Pick a task, read [CONTRIBUTING.md](CONTRIBUTING.md), and open an issue to claim
   - `gluon` — gluon amplitude and q-deformed double copy;
   - `glms` — GLMS closed forms;
   - `scattering` — scattering diagrams with lines in all directions, local tropical wall functions;
-  - `flow` — the flow / Coulomb-branch structure of the amplitude, and a fast resummed amplitude.
+  - `flow` — the flow / Coulomb-branch structure of the amplitude, and a fast resummed amplitude;
+  - `ward` — GLSSW's Lw₁₊∞ Ward identity in all kinematics, and soft reachability.
 - `tests/` — one check per claim in CLAIMS.md.
 - `tools/check_formula.py` — tests any candidate formula against the amplitude.
 - `tools/make_reference_values.py` and `data/reference_values.json` — exact reference values for independent implementations.

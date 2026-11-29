@@ -46,3 +46,18 @@ Each entry gives the date, what was searched, and what was found. Add a new entr
 **Not found anywhere.** That the single-minus amplitude equals a tropical count / wall-crossing coefficient with several incoming gravitons (T7); the half-plane reduction (T8); the flow decomposition of B11 (T9).
 
 **Not searched.** INSPIRE citation lists were not re-checked since the morning entry; VibeMathed; talks.
+
+## 2026-11-29 (late evening) — the Lw₁₊∞ connection (Claude)
+**Searched**
+- **Web.** w₁₊∞ / Lw₁₊∞ / celestial holography combined with Kontsevich–Soibelman, wall-crossing, the tropical vertex group and scattering diagrams.
+- **alphaXiv.** Discovery for papers connecting w₁₊∞ with wall-crossing, scattering diagrams, the tropical vertex or the quantum torus.
+- **Read.** GLSSW §II and App. C (the Ward identity and its decay-region proof). Adamo–Mason–Sharma (arXiv:2110.06066) §2, §4 (twistor realization of Lw₁₊∞; graviton Hamiltonians e^{iω[μ z̃]}; soft modes).
+
+**Found**
+- w₁₊∞ is the algebra of area-preserving diffeomorphisms of the plane (standard; Adamo–Mason–Sharma). The tropical vertex group consists of symplectomorphisms of the 2-torus (standard; Gross–Pandharipande–Siebert).
+- Bu–Heuveline–Skinner (arXiv:2208.13750) relate Moyal deformations of self-dual gravity to W₁₊∞. This is possibly relevant to the refined claim T10; not checked.
+- No paper connecting single-minus (or any) graviton amplitudes to the tropical vertex group or to Kontsevich–Soibelman scattering diagrams through w₁₊∞.
+
+**Not found anywhere.** The Ward identity in all kinematics, or its two-halves form (T11); the identification T12 applied to amplitudes.
+
+**Not searched.** INSPIRE citation lists of Adamo–Mason–Sharma or of Strominger's w₁₊∞ paper; talks.

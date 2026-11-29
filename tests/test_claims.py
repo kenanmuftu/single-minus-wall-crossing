@@ -12,6 +12,8 @@ from smwc.tropical import trop_count, refined_trop_count
 from smwc.gluon import ddm_q
 from smwc.glms import glms_index, decay_poincare_polynomial
 from smwc.scattering import ks_all_directions, local_wall_function, half_plane
+from smwc.ward import ward_halves, soft_adjacent
+from smwc.kinematics import generic
 from smwc.flow import (amplitude_resummed, corrections, flow_function, stable_tree_index, vertex_dp,
                        refined_amplitude, potential_free_poincare)
 
@@ -165,6 +167,29 @@ class Claims(unittest.TestCase):
         c, dim = potential_free_poincare(v, [br(x, P) for x in v])
         self.assertEqual(c, poincare_polynomial(v), v)
         self.assertEqual(refined_amplitude(v, F(2)), smwc.symmetrized(c, F(2)), v)
+
+    def test_T11_lw_ward_identity_all_kinematics(self):
+        """GLSSW's Lw_{1+inf} Ward identity (their eq. 22) for a soft leg, in every region: each half
+        (sum over [s i] > 0, resp. < 0, of |[s i]| M(shifted)) equals M; checked against the resummed B11."""
+        rng = random.Random(12)
+        K = 10 ** 6
+        seen = set()
+        for k in (3, 4, 5):
+            got = 0
+            while got < 8:
+                hard = [(rng.choice([-1, 1]) * rng.randint(1, 30) * K + rng.randint(-999, 999),
+                         rng.randint(-30, 30) * K + rng.randint(-999, 999)) for _ in range(k - 1)]
+                s = (rng.randint(-9, 9), rng.randint(-9, 9))
+                v = hard + [s]
+                if s == (0, 0) or sum(x[0] for x in v) <= 0 or not generic(v) or not soft_adjacent(v, k - 1):
+                    continue
+                got += 1
+                seen.add(half_plane(v))
+                pos, neg = ward_halves(v, k - 1)
+                M = amplitude_resummed(v)
+                self.assertEqual(pos, M, v)
+                self.assertEqual(neg, M, v)
+        self.assertEqual(seen, {True, False})          # both half-plane and surrounding configurations occurred
 
 
 if __name__ == "__main__":

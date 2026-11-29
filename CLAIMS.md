@@ -35,12 +35,21 @@ Proofs: [docs/several-incoming.md](docs/several-incoming.md).
 | T9 | Flow decomposition: F(S; θ) = Σ_{π⊢S} χ_θ(Q_π) ∏_B A(B) is the wall function of class S at **every** stability θ; B11 is F(L; θ₊), and the nested retarded vertices make F vanish at the attractor point θ₋ | C3, C2, C1 | P1: the shape of the Manschot–Pioline–Sen Coulomb branch formula, here with the potential-free abelian index | `test_T9`; about 2,000 random (S, offsets, x), n = 4–7; independent agent: Lemma 2 600/600, Prop. 4 693/693 |
 | T10 | Refined version: replacing V̄, V in the resummed B11 by symmetrized potential-free Poincaré polynomials (same recursion for A) gives the Block–Göttsche refined tropical count, in every configuration | C1; proof sketch in the doc | P1: refined tropical count = refined scattering coefficient is known (Filippini–Stoppa; Bousseau) | `test_T10`; 118/118 points, n = 4–6, two values of t |
 
+## The Lw₁₊∞ connection
+Write-up: [docs/lw-infinity.md](docs/lw-infinity.md).
+
+| ID | Claim | Status | Prior art | Evidence |
+|---|---|---|---|---|
+| T11 | GLSSW's Lw₁₊∞ Ward identity (their eq. 22, which they assumed) holds for the amplitude in **every** generic configuration whenever scaling the inserted leg to zero crosses no wall. Each half (the sum over [s i] > 0, resp. < 0) equals M separately; eq. 22 is their average | C3 (proof sketch from T7; review pending), C1 | P1: eq. 22 is GLSSW's (assumed, decay region). All-kinematics validity and the two-halves form: P0 (searched 29 Nov) | `test_T11`; 264 + 185 + 75 soft points, n = 4–7, every region type |
+| T12 | In half-collinear kinematics the plane-wave Hamiltonians e^{i[μλ̃]} on the single twistor fibre satisfy {e_a, e_b} ∝ [ab] e_{a+b}: the Lie algebra of the tropical vertex group, so T7's coefficient lives in (the half-collinear restriction of) Lw₁₊∞ | C3 (elementary; an interpretation) | P1: both algebras are standard (Adamo–Mason–Sharma; Gross–Pandharipande–Siebert). The identification for these amplitudes: P0 | docs §1 |
+
 ## Open
 | ID | Claim | Status | Notes |
 |---|---|---|---|
 | O1 | Several incoming gravitons: M_n = tropical count | **Resolved by T7** (29 Nov) | Kept for the record. The naive quiver Euler characteristic V̄ fails exactly in the surrounding configurations (0/342 sampled) |
 | O2 | GLMS's physical index equals the quiver Euler characteristic in every one-incoming chamber | C0 | This is the physics step. It holds if their index follows the standard wall-crossing formula. GLMS conjecture it. In surrounding configurations the natural target is T7's wall-crossing coefficient |
 | O3 | M_n ≥ 1 in surrounding configurations (some tropical curve always exists) | C1 (every sampled point, n = 4–9) | Proved in half-plane configurations (T4 with T8) |
+| O5 | GLSSW's soft bootstrap (Ward identity + analyticity in chambers) does not reach every chamber | C1 (straight single-leg soft paths; `tools/soft_reachability.py`): from n = 6, most surrounding points are unreachable | Open: can some other soft path reach them? Either way, T7 determines M there |
 | O4 | Refined version in all kinematics | **Resolved by T10** (C1 + sketch) | The q-deformed double copy (T6) is **not** extended: the gluon formula used there is one-incoming only, and it fails at surrounding points (12/36) |
 
 C4 entries cover only the arithmetic steps. The graph-theoretic steps are still informal (task T-04); see `lean/README.md`.
