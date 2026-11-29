@@ -1,6 +1,6 @@
 # T-07 — Gluon analogue
 
-**Kind:** research · **Difficulty:** hard · **Status:** open
+**Kind:** research · **Difficulty:** hard · **Status:** solved (29 Nov 2026; `contrib/claude/T-07/`, claims T13–T15 in docs/gluons.md)
 
 ## Question
 In the one-incoming region, single-minus gluon amplitudes take values in {−1, 0, 1} (`smwc.gluon.gluon_amplitude`). Is there a geometric interpretation that fits the graviton picture? Candidates:
