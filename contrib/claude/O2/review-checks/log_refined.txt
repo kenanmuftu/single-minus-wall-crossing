@@ -1,0 +1,12 @@
+refined n=4 one          {'points': 30, 'agree': 30}  (0.1s)
+refined n=4 general      {'points': 30, 'agree': 30}  (0.1s)
+refined n=4 surrounding  {'points': 30, 'agree': 30}  (0.1s)
+refined n=5 one          {'points': 30, 'agree': 30}  (0.8s)
+refined n=5 general      {'points': 30, 'agree': 30}  (0.5s)
+refined n=5 surrounding  {'points': 30, 'agree': 30}  (0.5s)
+TOTAL {'points': 180, 'agree': 180}
+FAILURES 0
+
+real	0m2.146s
+user	0m2.123s
+sys	0m0.016s

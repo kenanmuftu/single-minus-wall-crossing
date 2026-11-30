@@ -1,0 +1,9 @@
+t9 n=7 one          {'configs': 2, 'positions': 64, 'agree': 64, 'zero_far_up': 2, 'M_far_down': 2}  (8.1s)
+t9 n=7 general      {'configs': 2, 'positions': 64, 'agree': 64, 'zero_far_up': 2, 'M_far_down': 2}  (11.9s)
+t9 n=7 surrounding  {'configs': 2, 'positions': 64, 'agree': 64, 'zero_far_up': 2, 'M_far_down': 2}  (25.6s)
+TOTAL {'configs': 6, 'positions': 192, 'agree': 192, 'zero_far_up': 6, 'M_far_down': 6}
+FAILURES 0
+
+real	0m45.621s
+user	0m45.174s
+sys	0m0.004s

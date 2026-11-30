@@ -1,0 +1,15 @@
+exact n=4 one          {'points': 6, 'walls': 20, 'charges_tested': 400, 'webs_found_ray': 0, 'webs_found_opposite': 0, 'pos_cone_with_webs': 48}
+exact n=4 general      {'points': 6, 'walls': 20, 'charges_tested': 400, 'webs_found_ray': 0, 'webs_found_opposite': 0, 'pos_cone_with_webs': 48}
+exact n=4 surrounding  {'points': 6, 'walls': 18, 'charges_tested': 360, 'webs_found_ray': 0, 'webs_found_opposite': 0, 'pos_cone_with_webs': 44}
+exact n=5 one          {'points': 6, 'walls': 51, 'charges_tested': 1020, 'webs_found_ray': 0, 'webs_found_opposite': 0, 'pos_cone_with_webs': 123}
+exact n=5 general      {'points': 6, 'walls': 58, 'charges_tested': 1160, 'webs_found_ray': 0, 'webs_found_opposite': 0, 'pos_cone_with_webs': 142}
+exact n=5 surrounding  {'points': 6, 'walls': 48, 'charges_tested': 960, 'webs_found_ray': 0, 'webs_found_opposite': 0, 'pos_cone_with_webs': 117}
+exact n=6 one          {'points': 6, 'walls': 175, 'charges_tested': 3500, 'webs_found_ray': 0, 'webs_found_opposite': 0, 'pos_cone_with_webs': 424}
+exact n=6 general      {'points': 6, 'walls': 169, 'charges_tested': 3380, 'webs_found_ray': 0, 'webs_found_opposite': 0, 'pos_cone_with_webs': 413}
+exact n=6 surrounding  {'points': 6, 'walls': 219, 'charges_tested': 4380, 'webs_found_ray': 0, 'webs_found_opposite': 0, 'pos_cone_with_webs': 515}
+TOTAL {'points': 54, 'walls': 778, 'charges_tested': 15560, 'webs_found_ray': 0, 'webs_found_opposite': 0, 'pos_cone_with_webs': 1874}
+FAILURES 0
+
+real	0m18.413s
+user	0m18.157s
+sys	0m0.016s

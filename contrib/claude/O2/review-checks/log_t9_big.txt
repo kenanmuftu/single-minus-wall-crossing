@@ -1,0 +1,15 @@
+t9 n=4 one          {'configs': 20, 'positions': 80, 'agree': 80, 'zero_far_up': 20, 'M_far_down': 20}  (0.1s)
+t9 n=4 general      {'configs': 20, 'positions': 80, 'agree': 80, 'zero_far_up': 20, 'M_far_down': 20}  (0.1s)
+t9 n=4 surrounding  {'configs': 20, 'positions': 80, 'agree': 80, 'zero_far_up': 20, 'M_far_down': 20}  (0.2s)
+t9 n=5 one          {'configs': 20, 'positions': 160, 'agree': 160, 'zero_far_up': 20, 'M_far_down': 20}  (0.7s)
+t9 n=5 general      {'configs': 20, 'positions': 160, 'agree': 160, 'zero_far_up': 20, 'M_far_down': 20}  (0.8s)
+t9 n=5 surrounding  {'configs': 20, 'positions': 160, 'agree': 160, 'zero_far_up': 20, 'M_far_down': 20}  (0.7s)
+t9 n=6 one          {'configs': 20, 'positions': 320, 'agree': 320, 'zero_far_up': 20, 'M_far_down': 20}  (5.9s)
+t9 n=6 general      {'configs': 20, 'positions': 320, 'agree': 320, 'zero_far_up': 20, 'M_far_down': 20}  (6.3s)
+t9 n=6 surrounding  {'configs': 20, 'positions': 320, 'agree': 320, 'zero_far_up': 20, 'M_far_down': 20}  (6.3s)
+TOTAL {'configs': 180, 'positions': 1680, 'agree': 1680, 'zero_far_up': 180, 'M_far_down': 180}
+FAILURES 0
+
+real	0m21.231s
+user	0m21.014s
+sys	0m0.015s

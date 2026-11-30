@@ -1,0 +1,9 @@
+refined n=6 one          {'points': 8, 'agree': 8}  (2.8s)
+refined n=6 general      {'points': 8, 'agree': 8}  (1.6s)
+refined n=6 surrounding  {'points': 8, 'agree': 8}  (2.4s)
+TOTAL {'points': 24, 'agree': 24}
+FAILURES 0
+
+real	0m6.899s
+user	0m6.839s
+sys	0m0.004s
