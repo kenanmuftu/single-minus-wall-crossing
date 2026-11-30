@@ -23,7 +23,7 @@ Every statement this project makes lives here. A status may be raised only throu
 | T3 | M_n = Kontsevich–Soibelman / tropical-vertex coefficient = tropical count, in every chamber | C3 (via Reineke, GPS), C1; tropical side C2 | P0 | `test_T3`; earlier project runs |
 | T4 | M_n > 0 in every chamber (≥ 1 for integer kinematics) | C3, C1 | P0 | `test_T4`; 3,360-point scan |
 | T5 | In GLMS's decay chamber, χ = ∏ m_a (their eq. 5.12) and P(q) = ∏ [m_a]_q | C3, C1 | χ: P2 (GLMS). Refined product: P0 | `test_T5` |
-| T6 | Symmetrized Poincaré polynomial = Block–Göttsche refined tropical count = q-deformed double copy | C1 (n ≤ 6, three values of t) | P1: polynomial = refined tropical count is known mathematics. Double-copy part: P0 | `test_T6`; task T-03 |
+| T6 | Symmetrized Poincaré polynomial = Block–Göttsche refined tropical count = q-deformed double copy | C3 ([docs/gluons.md](docs/gluons.md) §5a: the double copy is the quantum-torus image of T13's free coefficient, then Reineke's Harder–Narasimhan system; written review by an independent agent, fixes applied), C1 (n ≤ 7; three values of t at n = 7) | P1: polynomial = refined tropical count is known mathematics (Reineke; Filippini–Stoppa; Bousseau). Double-copy part: P0 | `test_T6_*` (three tests); task T-03 (solved); review: `contrib/claude/T-03/REVIEW.md` |
 
 ## Any number of incoming gravitons (any signs of ω)
 Proofs: [docs/several-incoming.md](docs/several-incoming.md).

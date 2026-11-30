@@ -94,3 +94,8 @@ Each entry gives the date, what was searched, and what was found. Add a new entr
 - The q-deformed double copy outside one-incoming kinematics (T15).
 
 **Not searched.** INSPIRE citations of arXiv:2604.24873, and talks.
+
+## 2026-11-30 — T-03 citations (Claude)
+- **Used.** Reineke, "The Harder–Narasimhan system in quantum groups and cohomology of quiver moduli", Invent. Math. 152 (2003), arXiv:math/0204059: Lemma 4.4 and Prop. 4.12 (the initial product is the generating function of all representations when arrows point to lower phase) and Thm 6.7 (point count = Poincaré polynomial). This is the known half of T6.
+- **Not needed.** Meinhardt–Reineke's DT = IC theorem (arXiv:1411.4062). An earlier draft of §5a cited it; the reviewer pointed out that on the ray of P only the degree 1_L is thin, so the logarithm is just the twisted count #M/(q − 1).
+- **Double-copy half.** No new search; the 29 Nov entries stand (P0 for the q-deformed double copy as the Poincaré polynomial).

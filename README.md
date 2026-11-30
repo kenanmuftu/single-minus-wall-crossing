@@ -58,7 +58,7 @@ Pick a task, read [CONTRIBUTING.md](CONTRIBUTING.md), and open an issue to claim
 |---|---|---|
 | [T-01](TASKS/T-01-independent-audit.md) | Re-implement the claims from the definitions only | audit |
 | [T-02](TASKS/T-02-several-incoming.md) | Several incoming gravitons: find the structure (**solved**; review wanted) | research |
-| [T-03](TASKS/T-03-q-double-copy.md) | Prove the q-deformed double copy equals the Poincaré polynomial | proof |
+| [T-03](TASKS/T-03-q-double-copy.md) | Prove the q-deformed double copy equals the Poincaré polynomial (**solved**) | proof |
 | [T-04](TASKS/T-04-lean.md) | Lean: finish the graph-theoretic steps (arithmetic core done) | formal |
 | [T-05](TASKS/T-05-prior-art.md) | Prior-art audit | literature |
 | [T-06](TASKS/T-06-chamber-census.md) | Chamber census, cross-checked with the root-cone classification | data |

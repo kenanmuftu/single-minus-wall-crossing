@@ -116,7 +116,7 @@ Replace, in Lemma 1.2, V̄(π) and V(π) by the symmetrized point counts t^(−d
 - **Why it should hold.** The induction of Step 4 goes through verbatim with two refined inputs.
   - **Refined jump rule.** Near the wall θ(B₁) = 0, the stable representations that exist on only one side are nonsplit extensions of a stable B₁-part by a stable B₂-part (or the reverse). For thin representations on disjoint supports, Hom = 0 and Ext¹ is spanned by the arrows between the parts. So the point count jumps by #M(B₁) · #M(B₂) · (q^{a₁₂} − q^{a₂₁})/(q − 1). In symmetric normalization this is exactly [a₁₂ − a₂₁]_t = [[m_{B₁} m_{B₂}]]_t times the two factors.
   - **Refined tropical vertex.** Block–Göttsche multiplicities [m]_t replace m (Filippini–Stoppa; Bousseau).
-- **Status.** A full write-up of this sketch, and a review, are still needed. In one-incoming kinematics the refined amplitude is the symmetrized Poincaré polynomial of T6. The q-deformed *double copy* of T6 is **not** extended: its gluon input is a one-incoming formula, and it fails at surrounding points.
+- **Status.** A full write-up of this sketch, and a review, are still needed. In one-incoming kinematics the refined amplitude is the symmetrized Poincaré polynomial of T6. The q-deformed *double copy* of T6 extends to all kinematics once its gluon input is GLSSW's general gluon recursion (claim T15, [docs/gluons.md](gluons.md)). With the one-incoming gluon formula it fails at surrounding points.
 
 ## Evidence (exact arithmetic; scripts in `tests/` and `tools/`)
 | Check | Points | Result |

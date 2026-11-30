@@ -119,6 +119,34 @@ with F(B_i) = F(B_i; θ|_{B_i}).
 - Hence A(ρ(w), n) is a signed count of tropical curves compatible with the colour order: the gluon analogue of Mikhalkin's count, with multiplicities replaced by orientation signs.
 - In R₁ the signs cancel to {−1, 0, 1}, as they must.
 
+## 5a. Corollary: task T-03 (the q-deformed double copy is the Poincaré polynomial)
+**Statement** (claim T6). In one-incoming kinematics, with generic λ̃_a ∈ ℤ², `ddm_q(lt, n, t) = t^(−dim) P(t²)`. Here P is the Poincaré polynomial of the thin moduli space M_Q^θ of the bracket quiver, with θ_i = [i P] (claim T2), and dim = deg P = dim_ℂ M_Q^θ. Integer kinematics are needed because [m]_t is defined for integers (`qnum` truncates with `int()`).
+
+**Proof.** There are three steps; only the first two are new.
+1. **`ddm_q` is the quantum-torus image of C_L, term by term.**
+   - `ddm_q` uses `gluon_amplitude`, the gluon paper's one-incoming closed form (its eq. 39), with the minus leg first. In one-incoming kinematics it agrees with the general recursion (eqs. 19–22, B11; minus leg last): `gluon_general(α + (x,)) = gluon_amplitude((n,) + α + (x,))` (`test_gluon_general_matches_one_incoming_formula`). Write A(n, α, x) for this common value.
+   - Expand C_L in the comb basis with first letter x = n − 1. The coefficient of the comb [[…[T_x, T_{α_{n−2}}], …], T_{α_1}] is the coefficient of the word (x, ρα), which by T13 is `gluon_general(α + (x,))` = A(n, α, x).
+   - Under φ_t, T_a ↦ ê_{λ̃_a}, this comb maps to ∏_j [det(R_j, λ̃_{α_j})]_t ê_P. Here R_j = λ̃_x + λ̃_{α_{n−2}} + … + λ̃_{α_{j+1}} is the partial sum before α_j is added.
+   - In `ddm_q`, the factor for α_j is [[P_j λ̃_{α_j}]]_t, where P_j = λ̃_n + λ̃_{α_1} + … + λ̃_{α_{j−1}}. Momentum conservation gives P_j = −(R_j + λ̃_{α_j}). So [P_j λ̃_{α_j}] = −[R_j λ̃_{α_j}] = det(R_j, λ̃_{α_j}) as integers, and the two quantum integers coincide.
+   - So `ddm_q` = φ_t(C_L) exactly. Checked at 16 points, n = 4–7, two values of t each (`test_T6_ddm_q_is_quantum_image_of_free_coefficient`). The reviewer checked all 756 comb words at 17 more points.
+2. **Naturality, in the ℤ^L-graded quantum torus.**
+   - Grade by ℤ^L, not ℤ². Put x^d x^{d′} = t^{⟨d,d′⟩} x^{d+d′} with ⟨e_a, e_b⟩ = det(λ̃_a, λ̃_b). This is the antisymmetrized Euler form of the bracket quiver.
+   - Work modulo the non-thin degrees (some d_a ≥ 2). There the quantum dilogarithm on the line ℝλ̃_a is exp(ê_{e_a}), with ê_d = x^d/(t − t^{−1}) and [ê_d, ê_{d′}] = [⟨d, d′⟩]_t ê_{d+d′}.
+   - T_a ↦ ê_{e_a} is a map of Lie algebras, and consistent completion is functorial. So φ_t(C_L) is the coefficient of ê_{1_L} on the ray of P in this completion. On thin degrees with disjoint supports, ⟨d, d′⟩ = det(Z(d), Z(d′)) with Z(d) = Σ_a d_a λ̃_a, so step 1's computation is unchanged.
+   - The ℤ² grading would not do: distinct degrees can share a charge, so "multilinear order" is undefined there. For example, at the generic point (2,3), (5,−4), (12,14), (5,−23), the degree d = (2,4,0,0) has Z(d) = P.
+3. **Known: this coefficient is t^(−dim) P(t²).** This is the side the task card already lists as known.
+   - In one-incoming kinematics, Q has no oriented cycles: arrows point from higher to lower phase of Z. Reineke shows that the ordered product of the initial quantum dilogarithms is then the generating function of all representations. Its factorization by decreasing phase is the Harder–Narasimhan system, whose factor on each ray counts the semistable representations of that phase (Reineke, Invent. Math. 152 (2003), arXiv:math/0204059, Lemma 4.4 and Prop. 4.12).
+   - On the ray of P, only the degree 1_L is thin: no proper subset sum is parallel to P, by genericity. Degrees on one ray pair to zero, since ⟨d, e⟩ = det(Z(d), Z(e)). So the logarithm of that factor, in thin degrees, is the twisted count #R^ss_{1_L}/#G_{1_L} = #M_Q^θ/(q − 1), with q = t², stable = semistable, and 0 if M_Q^θ = ∅.
+   - #M_Q^θ(𝔽_q) = P(q) (Reineke, Thm 6.7). In the ê normalization this gives t^(−dim) P(t²), up to the conventions fixed next.
+   - **Normalization.** Both sides are invariant under t → 1/t: [m]_{1/t} = [m]_t, and P is palindromic by Poincaré duality. Both change by (−1)^dim under t → −t: [m]_{−t} = (−1)^{m−1}[m]_t, and for every comb Σ_j d_j ≡ #arrows (mod 2), while dim = #arrows − (n − 2). So the conventions can differ only by t → −t and an overall sign depending on n. At t = 1 both sides equal χ(M_Q^θ) > 0 (T1, T4, T14), so the sign is +.
+   - Equivalently, this is the Block–Göttsche refined count (Filippini–Stoppa; Bousseau; T6's tropical side). Meinhardt–Reineke's DT = IC theorem (arXiv:1411.4062) is not needed. ∎
+
+**Remarks.**
+- At t = 1 this is the classical chain DDM double copy = χ(M_Q^θ) (T1, T14).
+- Outside one-incoming kinematics, steps 1–2 hold once `ddm_q` is built from `gluon_general` instead of the one-incoming closed form. They then give T15 (0 failures at 36 general and surrounding points; with `gluon_amplitude`, 21 of 36 fail, as expected). There the polynomial side is the potential-free refined amplitude of T10 (proof only sketched), not the Poincaré polynomial of one moduli space.
+- The task card's suggested geometric route remains open: a cell decomposition of M_Q^θ indexed by colour orders, with weights A ∈ {−1, 0, 1}. The proof above is algebraic.
+- **Review.** An independent agent reviewed this proof in writing: complete modulo citation, after small repairs, all applied above ([contrib/claude/T-03/REVIEW.md](../contrib/claude/T-03/REVIEW.md)). T13, on which step 1 rests, has so far been reviewed only by an AI agent.
+
 ## 6. Evidence (exact arithmetic)
 | Check | Points | n | Result |
 |---|---|---|---|
