@@ -17,11 +17,28 @@ from smwc.kinematics import generic
 from smwc.flow import (amplitude_resummed, corrections, flow_function, stable_tree_index, vertex_dp,
                        refined_amplitude, potential_free_poincare)
 from smwc.colour import gluon_general, free_ks, ordered_trop, gluon_flow, dc_image, reverse_word
+from smwc import webs
+from smwc.webs import web_count, perturbed_star, star_like
 from itertools import permutations
+from math import gcd
 
 
 def offsets(n, rng):
     return {a: F(rng.randint(-10 ** 5, 10 ** 5), 101) for a in range(1, n)}
+
+
+def primitive_sample(region, k, rng):
+    """Generic plus legs with primitive charges (GLMS's coprime (N_i, n_i))."""
+    while True:
+        v = (sample_one_incoming(k, rng, 1, 9) if region == "one" else
+             sample_general(k, rng) if region == "general" else sample_surrounding(k, rng))
+        if all(gcd(abs(x), abs(y)) == 1 for x, y in v):
+            return v
+
+
+def brane_charges(v):
+    lt, n = momenta(v)
+    return [lt[a] for a in range(1, n + 1)], lt, n
 
 
 class Claims(unittest.TestCase):
@@ -306,6 +323,97 @@ class Claims(unittest.TestCase):
                 C = free_ks(v)
                 for t in (F(2), F(3, 2)):
                     self.assertEqual(ddm_q(lt, n, t), dc_image(C, v, lambda d: qnum(d, t)), (v, t))
+
+    def test_T16_glms_index_equals_amplitude_at_star(self):
+        """GLMS's index by their own rules (only the minus-leg brane moves) = web count = B11, at a star-like
+        configuration, in every region (docs/glms-index.md)."""
+        rng = random.Random(41)
+        for k in (2, 3, 4):
+            for region in ("one", "general", "surrounding"):
+                if region == "surrounding" and k < 3:
+                    continue
+                for _ in range(3):
+                    v = primitive_sample(region, k, rng)
+                    c, lt, n = brane_charges(v)
+                    M = amplitude(lt, n)
+                    cc, p = perturbed_star(c, rng)
+                    self.assertTrue(star_like(cc, p))
+                    self.assertEqual({web_count(cc, p, z) for z in range(n)}, {M}, v)
+                    self.assertEqual(webs.glms_index(cc, p, mode="sink"), M, v)
+
+    def test_T16_index_is_flow_function_of_minus_brane_position(self):
+        """With the plus-leg branes star-like, the index with the minus-leg brane at x on its line is
+        F(L; theta(x)), theta_a(x) = det(l_a, p_a - x) (claim T9)."""
+        rng = random.Random(42)
+        for k, region in ((3, "one"), (3, "surrounding"), (4, "general")):
+            v = primitive_sample(region, k, rng)
+            c, lt, n = brane_charges(v)
+            cc, p = perturbed_star(c, rng)
+            A = corrections(v)
+            P = (-cc[-1][0], -cc[-1][1])
+            u = (p[-1][0] * P[0] + p[-1][1] * P[1]) / (P[0] ** 2 + P[1] ** 2)
+            for s in [F(rng.randint(-3000, 3000), 10 ** 6) for _ in range(8)] + [F(-1, 2), F(1, 2)]:
+                x = (p[-1][0] + (s - u) * P[0], p[-1][1] + (s - u) * P[1])
+                q = list(p); q[-1] = x
+                theta = [webs.det(cc[a], webs.vsub(p[a], x)) for a in range(n - 1)]
+                try:
+                    f = flow_function(v, range(n - 1), theta, A)
+                except ZeroDivisionError:
+                    continue
+                self.assertEqual(webs.glms_index(cc, q, mode="sink"), f, (v, s))
+                self.assertEqual(web_count(cc, q), f, (v, s))
+                if s == F(-1, 2):
+                    self.assertEqual(f, 0)
+                if s == F(1, 2):
+                    self.assertEqual(f, amplitude(lt, n))
+
+    def test_T16_all_branes_moving_agrees_with_web_count(self):
+        """Away from the star (O(1) moves): GLMS's rules with every brane moving, strings of composite charge
+        counted 1, agree with the web count with finite branes (the conjecture of docs/glms-index.md, Remark 5)."""
+        rng = random.Random(43)
+        for k, region in ((3, "one"), (3, "general"), (3, "surrounding"), (4, "surrounding")):
+            for _ in range(3):
+                v = primitive_sample(region, k, rng)
+                c, lt, n = brane_charges(v)
+                cc, p = perturbed_star(c, rng, F(rng.randint(1, 12), 4))
+                w = web_count(cc, p)
+                self.assertEqual(webs.glms_index(cc, p, mode="all", any_charge=True), w, v)
+
+    def test_T16_refined_index_at_star(self):
+        """Motivic primitive rule ([m]_t jumps): the refined index at the star is T10's refined amplitude."""
+        rng = random.Random(44)
+        for k, region in ((2, "one"), (3, "one"), (3, "general"), (3, "surrounding"), (4, "surrounding")):
+            v = primitive_sample(region, k, rng)
+            c, lt, n = brane_charges(v)
+            cc, p = perturbed_star(c, rng)
+            for t in (F(2), F(5, 3)):
+                self.assertEqual(webs.glms_index(cc, p, mode="sink", t=t), refined_amplitude(v, t), (v, t))
+
+    def test_T16_glms_side_comment(self):
+        """GLMS section 5.3: decay-chamber four-point example.  Moving brane 2 one way leaves the web ((23)1), weight
+        24; the other way gives ((12)3) + ((13)2) = 9 + 15.  The index is 24 either way, = M_4."""
+        v = [(1, 0), (1, 1), (1, 5)]
+        c, lt, n = brane_charges(v)
+        self.assertEqual(amplitude(lt, n), 24)
+        for eps in (F(-1, 10), F(1, 10)):
+            p = [webs.vmul(F(-3), c[0]), webs.vadd(webs.vmul(F(-2), c[1]), (F(0), eps)), webs.vmul(F(-1), c[2]),
+                 webs.vmul(F(-1), c[3])]
+            r = sum(webs.det(c[b], p[b]) for b in range(4)); J = (-c[3][1], c[3][0])
+            p[3] = webs.vadd(p[3], webs.vmul(-r / (c[3][0] ** 2 + c[3][1] ** 2), J))
+            self.assertEqual(web_count(c, p), 24)
+            self.assertEqual(webs.glms_index(c, p), 24)
+            # the webs themselves: ((ab)d) exists if the junction of a, b is in front of both branes, the next
+            # junction is in front of it and of brane d, and the minus-leg brane is in front of that
+            found = {}
+            for a, b, d in ((0, 1, 2), (0, 2, 1), (1, 2, 0)):
+                line = lambda idx: (webs.vsum(c[i] for i in idx), sum(webs.det(c[i], p[i]) for i in idx))
+                (ca, ma), (cb, mb), (cab, mab), (cd, md) = line([a]), line([b]), line([a, b]), line([d])
+                x1 = webs.meet(ca, ma, cb, mb); x2 = webs.meet(cab, mab, cd, md)
+                fwd = lambda u, v, w: webs.along(webs.vsub(u, v), w) > 0
+                if fwd(x1, p[a], ca) and fwd(x1, p[b], cb) and fwd(x2, x1, cab) and fwd(x2, p[d], cd) \
+                        and fwd(p[3], x2, webs.vmul(-1, c[3])):
+                    found[f"(({a + 1}{b + 1}){d + 1})"] = abs(webs.det(ca, cb)) * abs(webs.det(cab, cd))
+            self.assertEqual(found, {"((23)1)": 24} if eps < 0 else {"((12)3)": 9, "((13)2)": 15})
 
 
 if __name__ == "__main__":

@@ -99,3 +99,18 @@ Each entry gives the date, what was searched, and what was found. Add a new entr
 - **Used.** Reineke, "The Harder–Narasimhan system in quantum groups and cohomology of quiver moduli", Invent. Math. 152 (2003), arXiv:math/0204059: Lemma 4.4 and Prop. 4.12 (the initial product is the generating function of all representations when arrows point to lower phase) and Thm 6.7 (point count = Poincaré polynomial). This is the known half of T6.
 - **Not needed.** Meinhardt–Reineke's DT = IC theorem (arXiv:1411.4062). An earlier draft of §5a cited it; the reviewer pointed out that on the ray of P only the degree 1_L is thin, so the logarithm is just the twisted count #M/(q − 1).
 - **Double-copy half.** No new search; the 29 Nov entries stand (P0 for the q-deformed double copy as the Poincaré polynomial).
+
+## 2026-11-30 — GLMS's index, T16–T17 (Claude)
+**Searched**
+- **Read.** GLMS (arXiv:2608.25239) §§4–7, references and footnote 6, via alphaXiv. Sen, "BPS spectrum, indices and wall crossing in N=4 SYM" (arXiv:1203.4889): §§2–5. Ray, "String networks as tropical curves" (arXiv:0804.1870). Zenkevich, "Wall crossing, string networks and quantum toroidal algebras" (arXiv:2512.24988).
+- **Web and alphaXiv.** String networks, D3-branes and BPS indices combined with tropical curves, the tropical vertex, Block–Göttsche multiplicities or scattering diagrams.
+
+**Found**
+- **Sen** computes the indices everywhere by crossing walls from collinear D3 configurations, where only half-BPS strings exist, and works three examples. For Stern–Yi networks the index is a product of junction factors, with quantum integers in the refined case. Strings of non-primitive charge, such as (0, s), are handled by the semi-primitive formula and contribute their multiplicities. He has no closed form, since the answer depends on the region of moduli space.
+- **Ray** identifies planar string networks with tropical curves, as spines of amoebas. He suggests counting webs through subdivisions of Newton polygons, with no multiplicities, D3-brane positions or wall-crossing. Earlier remarks on the resemblance are cited there (Bergman–Kol; Aharony–Hanany–Kol; Mikhalkin).
+- **Zenkevich** relates line operators and the wall-crossing of framed string-network states to quantum toroidal algebras. Nothing on the unframed index as a tropical count or on amplitudes.
+- **GLMS** evaluate only the decay chamber. In their 4-point computation the path moves plus-leg branes, which needs the (Γ₂+Γ₃)-string, and their footnote 6 assumes composite charges primitive.
+
+**Not found anywhere.** The index computed by Sen's rules as the Mikhalkin-weighted count of webs with ends on the D3-branes; its equality with the single-minus amplitude outside the decay chamber; the reading of the flow decomposition (T9) as the index with the minus-leg brane moved; the parity obstruction to footnote 6, with the path that avoids it; and the refined statement (T17).
+
+**Not searched.** INSPIRE citations of Sen 1203.4889, and talks.
