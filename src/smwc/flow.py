@@ -15,8 +15,8 @@ For plus legs l_a (any signs of omega) and S a set of leg indices:
   * refined_index(blocks, theta, t): chi_t, the symmetrized point count of the potential-free thin moduli;
   * refined_corrections, refined_flow_function: A_t and F_t(S; theta), the same recursion with chi_t;
   * refined_amplitude(vecs, t): F_t(L; theta_+), the same resummation with Vbar, V replaced by symmetrized
-        potential-free Poincare polynomials at theta_+ / theta_- (claim T10: equals the Block-Goettsche refined
-        tropical count; proof in docs/several-incoming.md).
+        potential-free point counts at theta_+ / theta_- (E-polynomials; Poincare polynomials only for acyclic block
+        quivers) (claim T10: equals the Block-Goettsche refined tropical count; proof in docs/several-incoming.md).
 Exact arithmetic (int / Fraction).  Leg indices are 0-based positions in vecs.
 """
 from fractions import Fraction as F
@@ -234,7 +234,7 @@ def _pdiv_qm1(c):
 
 def potential_free_poincare(blocks, theta):
     """#M(F_q) for stable thin representations of the block quiver (a_ij = max([b_i b_j], 0) arrows i -> j, cycles
-    allowed) at stability theta: sum over connected support patterns E that are stable (every successor-closed proper
+    allowed) at stability theta (a Poincare polynomial only when the quiver is acyclic; the name is historical): sum over connected support patterns E that are stable (every successor-closed proper
     subset U has theta(U) < 0) of prod_{e in E} (q^{a_e} - 1) / (q - 1)^(k-1).  Returns (coefficients, dimension)."""
     k = len(blocks)
     if k == 1:
@@ -341,8 +341,8 @@ def refined_flow_function(vecs, S, theta, t, A=None):
 
 
 def refined_amplitude(vecs, t):
-    """sum_pi Vbar_t(pi) prod_B A_t(B) = F_t(L; theta_+), with Vbar_t / V_t = t^(-dim) P(t^2) of the potential-free
-    thin moduli at theta_+ / theta_- and A_t from the same recursion as A (claim T10: the Block-Goettsche refined
+    """sum_pi Vbar_t(pi) prod_B A_t(B) = F_t(L; theta_+), with Vbar_t / V_t = t^(-dim) #_{t^2} the symmetrized point
+    counts of the potential-free thin moduli at theta_+ / theta_- and A_t from the same recursion as A (claim T10: the Block-Goettsche refined
     tropical count, in every configuration).  Exact for rational t."""
     vecs = [(_num(a), _num(b)) for a, b in vecs]
     k = len(vecs)

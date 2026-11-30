@@ -121,13 +121,13 @@ Every generic stability θ for S arises as some θ(x): take x = 0 and c_a = θ_a
 - **Physics remark.** The curves of Step 3 are classical "Landau-type" diagrams: massless particles travel along lines fixed by impact parameters c_a and merge with momentum conservation. GLMS asked whether a Landau-type diagram could give a simpler way to compute their index. It does, in every chamber: the curves are GLMS's string webs, the offsets c_a are the D3-brane positions, and their own wall-crossing rules give index = M_n (claim T16, [docs/glms-index.md](glms-index.md)).
 
 ## Refined version (claim T10; proved 30 Nov 2026)
-**Theorem 3 (T10).** Replace, in Lemma 1.2, V̄(π) and V(π) by the refined indices χ_t(Q_π; θ₊) and χ_t(Q_π; θ₋) defined below, and run the same recursion for A. The result M_n(t) = F_t(L; θ₊^L) equals the Block–Göttsche refined tropical count N^trop_t, in every generic configuration and as Laurent polynomials in t. So it is also T15's refined double copy.
+**Theorem 3 (T10).** Let λ̃_a ∈ ℤ², generic, with any signs of ω. Replace, in Lemma 1.2, V̄(π) and V(π) by the refined indices V̄_t(π) = χ_t(Q_π; θ₊^S) and V_t(π) = χ_t(Q_π; θ₋^S) defined below, where S is the union of the blocks of π, and run the same recursion for A. The result M_n(t) = F_t(L; θ₊^L) equals the Block–Göttsche refined tropical count N^trop_t, in every generic configuration and as Laurent polynomials in t. So it is also T15's refined double copy.
 
-The proof is the proof of Theorem 2 with two refined inputs, Lemma R2 and Lemma R3 below. Everything is combinatorial, so no geometry of moduli spaces (which may have oriented cycles) is used.
+The proof is the proof of Theorem 2 with two refined inputs, Lemma R2 and Lemma R3 below. Everything is combinatorial, so no geometry of moduli spaces is used. (The block quivers may have oriented cycles. Then χ_t is a symmetrized point count, an E-polynomial, and not a Poincaré polynomial. For example, the blocks (1,0), (0,1), (−1,−1) form a 3-cycle with #_q = q: the moduli space is 𝔸¹, and χ_t = t is not palindromic.)
 
 **Definitions.**
 - **Support patterns.** Let Q be a block quiver with k vertices (blocks b_i, a_ij = max([b_i b_j], 0) arrows i → j), and θ a generic stability: Σθ = 0 and θ(U) ≠ 0 for every proper nonempty U. A *support pattern* is a set E of ordered pairs (i, j) with a_ij > 0. A set U is *E-closed* if i ∈ U and (i, j) ∈ E imply j ∈ U.
-- **Stability.** E is θ-stable if every proper nonempty E-closed U has θ(U) < 0 (King's convention, as in Lemma 2).
+- **Stability.** E is θ-stable if every proper nonempty E-closed U has θ(U) < 0 (King's convention, as in Lemma 2). Integer brackets are needed here, since a_ij counts arrows.
   - A stable E is connected. Otherwise a component and its complement would both be E-closed, both would need θ < 0, and θ sums to 0.
 - **The refined index.** Set
 
@@ -136,8 +136,8 @@ The proof is the proof of Theorem 2 with two refined inputs, Lemma R2 and Lemma 
   - For k = 1, χ_t = 1.
   - #_q is a polynomial: a stable E is connected, so |E| ≥ k − 1, and each factor q^a − 1 is divisible by q − 1.
   - This is the point count over 𝔽_q of the potential-free thin moduli space: a stable thin representation has connected support, on which the torus acts freely. That reading is not used below.
-  - This is `smwc.flow.refined_index` / `potential_free_poincare`.
-- **At t = 1.** A term with |E| > k − 1 keeps a factor q − 1 and vanishes at q = 1. So only spanning trees survive, each weighted by ∏ a_e, with the tree criterion: χ₁ = χ_θ, the potential-free index of Lemma 1.1.
+  - This is `smwc.flow.refined_index` / `potential_free_poincare`. The latter name is historical: it is a Poincaré polynomial only for acyclic quivers.
+- **At t = 1.** A term with |E| > k − 1 keeps a factor q − 1 and vanishes at q = 1. So only spanning trees survive, each weighted by ∏ a_e. A tree pattern is stable if and only if the side each arrow points into has θ < 0 (Proposition 2 of [the main write-up](quiver-euler-characteristic.md); those sides are E-closed, and the converse is the content of that proposition). So χ₁ = χ_θ, the potential-free index of Lemma 1.1.
 - **Refined flow function.** A_t({a}) = 1 and A_t(S) = −Σ_{σ ⊢ S, |σ| ≥ 2} χ_t(Q_σ; θ₋^S) ∏_{C∈σ} A_t(C). Then
 
   F_t(S; θ) = Σ_{π ⊢ S} χ_t(Q_π; θ) ∏_B A_t(B).
@@ -145,20 +145,20 @@ The proof is the proof of Theorem 2 with two refined inputs, Lemma R2 and Lemma 
   By construction F_t(S; θ₋^S) = 0 for |S| ≥ 2, and M_n(t) = F_t(L; θ₊^L) = Σ_π V̄_t(π) ∏ A_t(B) (`smwc.flow.refined_amplitude`).
 - **Refined wall function.** Ω_t(S; x) is defined as Ω(S; x) in Step 3, with each curve weighted by its Block–Göttsche multiplicity ∏_vertices [|[m_left m_right]|]_t, where [m]_t = (t^m − t^{−m})/(t − t^{−1}). Its value far toward +m_S is N^trop_t(S) (`local_wall_function(..., refine=t)`, `refined_trop_count`).
 
-**Lemma R2 (refined jump rule).** In the setting of Lemma 2, cross θ(B₁) = 0 at a generic point, from θ(B₁) < 0 to θ(B₁) > 0. Then χ_t(Q_π) changes by
+**Lemma R2 (refined jump rule).** In the setting of Lemma 2, cross θ(B₁) = 0 at a generic point, from θ(B₁) < 0 to θ(B₁) > 0. If B₁ or B₂ is a single block, its factor below is 1 and the corresponding cases of the proof are vacuous. Then χ_t(Q_π) changes by
 
   [[m_{B₁} m_{B₂}]]_t · χ_t(Q_{π|B₁}) · χ_t(Q_{π|B₂}),
 
 the refined indices of the restrictions at the restricted stabilities. If no union of blocks equals B₁, it does not change.
 
-*Proof.* Let θ* be the wall point. Genericity means the only proper unions of blocks with θ*(U) = 0 are B₁ and B₂. So near θ*, the stability of a pattern E can change only through the conditions for U = B₁ and U = B₂, and only when B₁ or B₂ is E-closed. Split E = E₁ ⊔ E₂ ⊔ E₁₂ ⊔ E₂₁, by where the edges start and end.
+*Proof.* Let θ* be the wall point. Genericity means the only proper nonempty unions of blocks with θ*(U) = 0 are B₁ and B₂. "Near θ*" means: close enough that θ(U) has the sign of θ*(U) for every proper nonempty U ∉ {B₁, B₂}. So near θ*, the stability of a pattern E can change only through the conditions for U = B₁ and U = B₂, and only when B₁ or B₂ is E-closed. Split E = E₁ ⊔ E₂ ⊔ E₁₂ ⊔ E₂₁, by where the edges start and end.
 - **E₁₂ = E₂₁ = ∅.** E is disconnected, so it is unstable on both sides.
 - **Both nonempty.** Neither B₁ nor B₂ is E-closed, so E's stability is the same on both sides.
 - **Only E₂₁ ≠ ∅.** B₁ is E-closed, so E is unstable when θ(B₁) > 0. When θ(B₁) < 0, near θ*, E is stable if and only if E₁ is θ*|_{B₁}-stable and E₂ is θ*|_{B₂}-stable. Let U ⊆ B₁ ⊔ B₂ be a proper nonempty E-closed set, and write U₁ = U ∩ B₁ (E₁-closed) and U₂ = U ∩ B₂ (E₂-closed).
-  - *If U₂ = ∅:* θ(U) = θ(U₁), which is < 0 for U₁ ⊊ B₁ by E₁'s stability, and equals θ(B₁) < 0 for U₁ = B₁.
+  - *If U₂ = ∅:* for U₁ ⊊ B₁, θ*(U₁) < 0 by E₁'s stability, so θ(U₁) < 0 near θ*. For U₁ = B₁, θ(U) = θ(B₁) < 0 on this side.
   - *If U₂ = B₂:* U₁ contains the heads of E₂₁ ≠ ∅, and U ≠ everything, so U₁ is proper and nonempty. Then θ(U) = θ(B₂) + θ(U₁) ≈ θ*(U₁) < 0.
   - *Otherwise:* θ(U) ≈ θ*(U₁) + θ*(U₂) < 0, since θ*(U₂) < 0 and θ*(U₁) ≤ 0.
-  - *Conversely:* an E₁-closed proper U₁ is E-closed (no edges leave B₁), so θ(U₁) < 0. For an E₂-closed proper U₂, the set U₂ ∪ B₁ is E-closed, so θ(U₂) + θ(B₁) < 0. Near θ*, by genericity, these give θ*(U₁) < 0 and θ*(U₂) < 0.
+  - *Conversely:* an E₁-closed proper nonempty U₁ is E-closed (no edges leave B₁), so θ(U₁) < 0. For an E₂-closed proper nonempty U₂, the set U₂ ∪ B₁ is E-closed, so θ(U₂) + θ(B₁) < 0. Near θ*, by genericity, these give θ*(U₁) < 0 and θ*(U₂) < 0.
 - **Only E₁₂ ≠ ∅.** The same, with the sides exchanged: stable exactly on the side θ(B₂) < 0, i.e. θ(B₁) > 0.
 - **Counting.** Summing ∏(q^{a_e} − 1) over nonempty E₂₁ gives ∏_{e: B₂→B₁} q^{a_e} − 1 = q^{a₂₁} − 1, where a₂₁ = Σ_{i∈B₂, j∈B₁} a_ij, and similarly q^{a₁₂} − 1. Also (q − 1)^{k−1} = (q − 1)^{k₁−1} (q − 1)^{k₂−1} (q − 1). So the jump of #_q is #_q(B₁) · #_q(B₂) · (q^{a₁₂} − q^{a₂₁})/(q − 1).
 - **Symmetrizing.** With d = d₁ + d₂ + a₁₂ + a₂₁ − 1, one gets t^{−(a₁₂+a₂₁−1)} (t^{2a₁₂} − t^{2a₂₁})/(t² − 1) = [a₁₂ − a₂₁]_t. Finally a₁₂ − a₂₁ = Σ_{i∈B₁, j∈B₂} [b_i b_j] = [m_{B₁} m_{B₂}], as in Lemma 2.
@@ -171,15 +171,30 @@ the refined indices of the restrictions at the restricted stabilities. If no uni
 **Proposition R4.** For every S and every x ∈ ℓ_S off the jump points, Ω_t(S; x) = F_t(S; θ(x)).
 - *Proof.* This is the induction of Step 4 with Lemmas R2 and R3. Moving along +m_S, θ(B₁) changes at rate [m_{B₁} m_{B₂}]. The quantum integer is odd, [−m]_t = −[m]_t, so the jump is [|[m_{B₁} m_{B₂}]|]_t · F_t(B₁) · F_t(B₂) whichever way θ(B₁) crosses zero. Far toward −m_S, F_t = F_t(S; θ₋^S) = 0 = Ω_t. ∎
 
-*Proof of Theorem 3.* Far toward +m_L, θ(x) lies in the chamber of θ₊^L, so M_n(t) = F_t(L; θ₊^L) = Ω_t(L; far) = N^trop_t. The refined tropical count is the coefficient of the quantum-torus scattering diagram (Filippini–Stoppa; Bousseau), which is T15's refined double copy (C3). ∎
+*Proof of Theorem 3.* Far toward +m_L, θ(x) lies in the chamber of θ₊^L, so M_n(t) = F_t(L; θ₊^L) = Ω_t(L; far) = N^trop_t. ∎
+
+**The quantum-torus coefficient.** Use the lines exp(t_a ê_{λ̃_a}) with ê_u = x^u/(t − t^{−1}), so that [ê_u, ê_v] = [det(u, v)]_t ê_{u+v}, as in T15. Then N^trop_t is the multilinear coefficient of the ray of P in the consistent completion.
+- This is Step 5's direct argument, refined. In the deformed diagram the only local scatterings are two-ray commutators at the points x*, and each multiplies by [|[m_{B₁} m_{B₂}]|]_t.
+- For primitive λ̃_a this is Filippini–Stoppa's theorem (arXiv:1212.4976). Their line functions are quantum dilogarithms, which agree with ours in multilinear order after rescaling each t_a. Bousseau's quantum tropical vertex is the general context.
+- T15 identifies the refined double copy φ_t(C_L) with this same coefficient, and its proof does not use T10. So M_n(t) is T15's refined double copy (both C3).
 
 **Remarks.**
 - At t = 1, Theorem 3 is Theorem 1, since χ₁ = χ.
-- In half-plane configurations the block quivers at θ₋ have no stable spanning tree (Lemma L1). Their moduli spaces are smooth projective, with Poincaré polynomials that have nonnegative coefficients summing to the Euler characteristic 0, so they are empty. Hence A_t = 0 on every block, and M_n(t) = t^{−dim} P(t²), the symmetrized Poincaré polynomial of T6.
+- **Half-plane configurations.** No support pattern at all is θ₋-stable. The blocks lie in an open half-plane, so there is an extreme block ℓ with [b_ℓ b_j] < 0 for all j ≠ ℓ (the block of lowest z̃ after an SL₂ rotation, as in Lemma L1). It is a sink, so {ℓ} is E-closed for every E. But θ₋^S({ℓ}) = −[b_ℓ m_S] > 0, so #_q(θ₋) ≡ 0 and, by induction, A_t ≡ 0 on every block with |B| ≥ 2.
+  - So M_n(t) = χ_t(Q; θ₊), the symmetrized point count of the bracket quiver.
+  - That quiver is acyclic, so by Reineke (Thm 6.7, as in T6) the count is the Poincaré polynomial: M_n(t) = t^{−dim} P(t²). Geometry enters only at this last step.
+- **Palindromic and positive.** By Theorem 3 and Corollary P, M_n(t) is invariant under t → 1/t and has nonnegative coefficients. This does not hold term by term: in surrounding configurations, individual χ_t(Q_π; θ₊) and A_t are not palindromic.
 - **Checks.**
   - Lemma R2 directly: 1,668 crossings with k = 3–5 blocks and t ∈ {2, 5/3, −3/2}, 705 of them nonzero jumps.
   - Proposition R4: 180 points.
   - Theorem 3 against the Block–Göttsche count: 118 points, n = 4–6.
+  - **Independent agent** (own implementation, 30 Nov; it did not open the repository's refined code). No failure in any check, all as Laurent polynomials:
+    - Lemma R2: 3,000 crossings (1,068 nonzero), and the near-wall equivalence checked pattern by pattern (1,899,840 checks).
+    - Proposition R4: 7,694 points.
+    - Theorem 3: 420 points (n = 4–6), plus 30 at n = 7. M_n(1) = B11 throughout.
+    - Half-plane remark: no θ₋-stable pattern in 10,700 block quivers.
+    - χ_t is non-palindromic on every cyclic quiver tested, while M_n(t) is palindromic and nonnegative at all 420 points.
+    - Its review: sound, with minor gaps, all fixed above. The gaps were the half-plane remark (now combinatorial), naming χ_t an E-polynomial rather than a Poincaré polynomial, the integrality hypothesis, the normalization of the quantum-torus citation, a citation for the tree criterion, and wording in R2.
   - CI tests: `test_T10_refined_jump_rule`, `test_T10_refined_local_wall_function` and `test_T10_refined_all_kinematics`.
 
 ## Evidence (exact arithmetic; scripts in `tests/` and `tools/`)
