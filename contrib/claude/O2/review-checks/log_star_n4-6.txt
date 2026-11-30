@@ -1,0 +1,15 @@
+star n=4 one          {'points': 40, 'agree': 40, 'nonprim_pts': 34, 'nonprim_internal_pts': 28, 'P_nonprim_pts': 15, 'websets_differ': 21, 'sen_ok': 80, 'parity_ok': 80, 'start_ok': 80}  (0.4s)
+star n=4 general      {'points': 40, 'agree': 40, 'nonprim_pts': 34, 'nonprim_internal_pts': 25, 'P_nonprim_pts': 15, 'websets_differ': 17, 'sen_ok': 80, 'parity_ok': 80, 'start_ok': 80}  (0.4s)
+star n=4 surrounding  {'points': 40, 'agree': 40, 'nonprim_pts': 34, 'nonprim_internal_pts': 27, 'P_nonprim_pts': 16, 'websets_differ': 17, 'sen_ok': 80, 'parity_ok': 80, 'start_ok': 80}  (0.3s)
+star n=5 one          {'points': 40, 'agree': 40, 'nonprim_pts': 40, 'nonprim_internal_pts': 39, 'P_nonprim_pts': 15, 'websets_differ': 38, 'sen_ok': 80, 'parity_ok': 80, 'start_ok': 80}  (1.6s)
+star n=5 general      {'points': 40, 'agree': 40, 'nonprim_pts': 40, 'nonprim_internal_pts': 39, 'P_nonprim_pts': 17, 'websets_differ': 35, 'sen_ok': 80, 'parity_ok': 80, 'start_ok': 80}  (1.7s)
+star n=5 surrounding  {'points': 40, 'agree': 40, 'nonprim_pts': 40, 'nonprim_internal_pts': 40, 'P_nonprim_pts': 13, 'websets_differ': 33, 'sen_ok': 80, 'parity_ok': 80, 'start_ok': 80}  (1.8s)
+star n=6 one          {'points': 40, 'agree': 40, 'nonprim_pts': 40, 'nonprim_internal_pts': 40, 'P_nonprim_pts': 17, 'websets_differ': 40, 'sen_ok': 80, 'parity_ok': 80, 'start_ok': 80}  (9.2s)
+star n=6 general      {'points': 40, 'agree': 40, 'nonprim_pts': 40, 'nonprim_internal_pts': 40, 'P_nonprim_pts': 13, 'websets_differ': 40, 'sen_ok': 80, 'parity_ok': 80, 'start_ok': 80}  (9.1s)
+star n=6 surrounding  {'points': 40, 'agree': 40, 'nonprim_pts': 40, 'nonprim_internal_pts': 40, 'P_nonprim_pts': 17, 'websets_differ': 40, 'sen_ok': 80, 'parity_ok': 80, 'start_ok': 80}  (9.2s)
+TOTAL {'points': 360, 'agree': 360, 'nonprim_pts': 342, 'nonprim_internal_pts': 318, 'P_nonprim_pts': 138, 'websets_differ': 281, 'sen_ok': 720, 'parity_ok': 720, 'start_ok': 720}
+FAILURES 0
+
+real	0m33.907s
+user	0m33.622s
+sys	0m0.008s

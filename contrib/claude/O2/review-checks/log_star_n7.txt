@@ -1,0 +1,9 @@
+star n=7 one          {'points': 12, 'agree': 12, 'nonprim_pts': 12, 'nonprim_internal_pts': 12, 'P_nonprim_pts': 4, 'websets_differ': 12, 'sen_ok': 24, 'parity_ok': 24, 'start_ok': 24}  (18.7s)
+star n=7 general      {'points': 12, 'agree': 12, 'nonprim_pts': 12, 'nonprim_internal_pts': 12, 'P_nonprim_pts': 7, 'websets_differ': 12, 'sen_ok': 24, 'parity_ok': 24, 'start_ok': 24}  (68.5s)
+star n=7 surrounding  {'points': 12, 'agree': 12, 'nonprim_pts': 12, 'nonprim_internal_pts': 12, 'P_nonprim_pts': 5, 'websets_differ': 12, 'sen_ok': 24, 'parity_ok': 24, 'start_ok': 24}  (253.6s)
+TOTAL {'points': 36, 'agree': 36, 'nonprim_pts': 36, 'nonprim_internal_pts': 36, 'P_nonprim_pts': 16, 'websets_differ': 36, 'sen_ok': 72, 'parity_ok': 72, 'start_ok': 72}
+FAILURES 0
+
+real	5m40.762s
+user	5m38.270s
+sys	0m0.044s

@@ -30,9 +30,15 @@ Fourth, **gluons** ([docs/gluons.md](docs/gluons.md)):
 - put a free "colour" letter on each gluon and run the same wall-crossing in the free current algebra; the coefficient of each word is a colour-ordered single-minus gluon amplitude, in every chamber (T13). Each amplitude is therefore an ordered tropical count (task T-07, `contrib/claude/T-07/`);
 - wall-crossing is functorial in the Lie algebra: mapping colour to kinematics (the Poisson algebra) gives the graviton amplitude, i.e. the DDM double copy in every chamber (T14; the double copy itself is Serrani–Skvortsov's), and mapping to the quantum torus gives the refined amplitude (T15).
 
-**Expert note.** A 10-page LaTeX summary of all four parts, gravitons and gluons, with statements, proofs (some sketched) and the verification record: [docs/note/single-minus-note.pdf](docs/note/single-minus-note.pdf), source alongside. It has not been reviewed by a human expert.
+Fifth, **GLMS's matrix-theory index** ([docs/glms-index.md](docs/glms-index.md)):
+- in the frame where the BPS phase is 0, GLMS's string webs between D3-branes are exactly our tropical curves, with each incoming end starting at its D3-brane;
+- computed by GLMS's own wall-crossing rules, their index equals the amplitude at their "star" configuration in every chamber, for any signs of ω (T16). This is conditional on those rules, which GLMS assume but do not derive. A path that moves only the minus-leg D3-brane keeps every constituent primitive, so no assumption about composite charges is needed;
+- as a function of where the minus-leg D3-brane sits, the index is our flow decomposition (T9), with the attractor point as the empty side;
+- with the refined (motivic) rule it is the refined amplitude (T17).
 
-**Open.** Positivity M ≥ 1 in "surrounding" configurations; the refined / double-copy statements; formal proofs; the physics (GLMS's index beyond their region). Write-ups: [docs/quiver-euler-characteristic.md](docs/quiver-euler-characteristic.md) (one incoming) and [docs/several-incoming.md](docs/several-incoming.md) (all kinematics). New to the area? Start with [docs/glossary.md](docs/glossary.md).
+**Expert note.** A 12-page LaTeX summary of all five parts (gravitons, gluons and GLMS's index), with statements, proofs (some sketched) and the verification record: [docs/note/single-minus-note.pdf](docs/note/single-minus-note.pdf), source alongside. It has not been reviewed by a human expert.
+
+**Open.** Positivity M ≥ 1 in "surrounding" configurations; formal proofs; the physics behind GLMS's wall-crossing rules for their 1+1-dimensional problem; the index at arbitrary D3 positions (O6). Write-ups: [docs/quiver-euler-characteristic.md](docs/quiver-euler-characteristic.md) (one incoming) and [docs/several-incoming.md](docs/several-incoming.md) (all kinematics). New to the area? Start with [docs/glossary.md](docs/glossary.md).
 
 ## Ground rules: why "verification-first"
 Generating claims with AI is cheap; checking that they are true and new is the hard part. So:
@@ -45,7 +51,7 @@ Generating claims with AI is cheap; checking that they are true and new is the h
 ## Quick start
 Python 3.10 or newer, standard library only.
 ```bash
-python -m unittest discover -s tests -v          # checks every numerical claim (about 1 s)
+python -m unittest discover -s tests -v          # checks every numerical claim (a few seconds)
 python tools/check_formula.py examples/candidate_vbar.py --region one-incoming
 python tools/check_formula.py examples/candidate_vbar.py --region surrounding --n 5   # fails: V̄ is not the answer there
 python tools/check_formula.py contrib/claude/T-02/candidate.py --region surrounding --n 4 5 6   # passes (T-02)

@@ -1,0 +1,15 @@
+ostar n=4 one          {'points': 20, 'agree': 20}
+ostar n=4 general      {'points': 20, 'agree': 20}
+ostar n=4 surrounding  {'points': 20, 'agree': 20}
+ostar n=5 one          {'points': 20, 'agree': 20}
+ostar n=5 general      {'points': 20, 'agree': 20}
+ostar n=5 surrounding  {'points': 20, 'agree': 20}
+ostar n=6 one          {'points': 20, 'agree': 20}
+ostar n=6 general      {'points': 20, 'agree': 20}
+ostar n=6 surrounding  {'points': 20, 'agree': 20}
+TOTAL {'points': 180, 'agree': 180}
+FAILURES 0
+
+real	0m5.741s
+user	0m5.711s
+sys	0m0.012s
