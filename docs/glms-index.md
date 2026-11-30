@@ -25,7 +25,7 @@ Guevara, Lupsasca, Maldacena and Strominger (GLMS, arXiv:2608.25239) relate the 
 - No cancellations occur in the index: each web contributes +∏ |det| (up to one global sign that GLMS absorb). The signs and cancellations live in B11, and the flow decomposition (T9) resolves them.
 - GLMS's side comment in their §5.3 becomes explicit (example below).
 - GLMS asked whether a picture with "Landau-type" diagrams could simplify the index. These diagrams are such a picture: classical massless trajectories with impact parameters set by the D3-brane positions.
-- **Refined version (T17).** Assume also the motivic primitive rule for the refined index (jump [m]_t instead of m; Sen gives this rule for his refined index B₁). Then the refined index at the star is the Block–Göttsche refined count, which is T15's refined double copy (proved). That it is T10's refined amplitude is checked, not proved.
+- **Refined version (T17).** Assume also the motivic primitive rule for the refined index (jump [m]_t instead of m; Sen gives this rule for his refined index B₁). Then the refined index at the star is the Block–Göttsche refined count, which is T15's refined double copy and T10's refined amplitude (both proved).
 
 ## 1. Setting (GLMS §§3–5; Sen, arXiv:1203.4889)
 - **Charges.** Plus leg a ∈ L = {1, …, n−1} has a primitive charge Γ_a = λ̃_a ∈ ℤ². GLMS write Γ = (N, n) and [ij] = −μ⟨Γ_i, Γ_j⟩; we set μ = 1, so ⟨u, v⟩ = det(u, v) = −[uv]. The minus leg has Γ_n = λ̃_n = −P.
@@ -120,7 +120,7 @@ Here Ω(S; x) is T7's tropical function: weighted class-S curves whose root ray 
    - Sen's examples (arXiv:1203.4889 §5: the Stern–Yi network with (0, s) strings, and his Example 2 with a (2, 0) string) show that strings of non-primitive charge contribute exactly their tropical multiplicities at leading order, through the semi-primitive formula. This supports the conjecture that the leading coefficient of the index is the web count at every generic configuration.
 6. **Refined version (claim T17).** For his refined index B₁(y, z), Sen gives the motivic primitive rule, with jump (−1)^{m+1}[m]_y. Assuming that rule for GLMS's refined index (a further hypothesis), the same proof goes through.
    - Replace the weights m by [m]_t; the refined tropical vertex is position-independent (Filippini–Stoppa; Bousseau).
-   - So the refined index at the star is the Block–Göttsche refined count. That equals T15's refined double copy (C3) and T10's refined amplitude (C1).
+   - So the refined index at the star is the Block–Göttsche refined count. That equals T15's refined double copy and T10's refined amplitude (both C3).
 7. **Both sides of the star.** GLMS's §7 uses D3-branes on both sides (incoming and outgoing hard legs). The theorem covers any signs of ω: legs with ω_a < 0 are branes whose strings point the other way. Whether GLMS's identification of amplitude and index extends to those frames is their claim, not ours.
 
 ## 6. Evidence (exact arithmetic)

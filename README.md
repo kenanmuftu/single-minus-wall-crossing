@@ -19,7 +19,8 @@ Single-minus graviton tree amplitudes have one negative-helicity graviton and th
 Second, **several incoming gravitons** (any signs of ω, every chamber):
 - the amplitude is still a tropical count, and a wall-crossing coefficient, now for lines pointing in all directions;
 - GLSSW's nested formula is a flow / Coulomb-branch-type decomposition, valid at every stability;
-- whenever the plus-helicity momenta lie in a half-plane, everything reduces to the one-incoming case.
+- whenever the plus-helicity momenta lie in a half-plane, everything reduces to the one-incoming case;
+- the refined version (B11 with symmetrized point counts of the same quiver moduli) is the Block–Göttsche refined tropical count in every configuration (T10, now proved).
 
 Third, **the Lw₁₊∞ connection** ([docs/lw-infinity.md](docs/lw-infinity.md)):
 - the Lie algebra of our wall-crossing formula is the Poisson algebra of plane waves on one twistor fibre, which we read as the half-collinear restriction of Lw₁₊∞ (an interpretation);
