@@ -20,7 +20,8 @@ Second, **several incoming gravitons** (any signs of ω, every chamber):
 - the amplitude is still a tropical count, and a wall-crossing coefficient, now for lines pointing in all directions;
 - GLSSW's nested formula is a flow / Coulomb-branch-type decomposition, valid at every stability;
 - whenever the plus-helicity momenta lie in a half-plane, everything reduces to the one-incoming case;
-- the refined version (B11 with symmetrized point counts of the same quiver moduli) is the Block–Göttsche refined tropical count in every configuration (T10, now proved).
+- the refined version (B11 with symmetrized point counts of the same quiver moduli) is the Block–Göttsche refined tropical count in every configuration (T10, now proved);
+- M_n ≥ 1 everywhere: every binary tree can be realized as a tropical curve by moving the lines, and the count does not depend on the lines, so M_n is at least each tree's product of vertex brackets (T18).
 
 Third, **the Lw₁₊∞ connection** ([docs/lw-infinity.md](docs/lw-infinity.md)):
 - the Lie algebra of our wall-crossing formula is the Poisson algebra of plane waves on one twistor fibre, which we read as the half-collinear restriction of Lw₁₊∞ (an interpretation);
@@ -39,7 +40,7 @@ Fifth, **GLMS's matrix-theory index** ([docs/glms-index.md](docs/glms-index.md))
 
 **Expert note.** A 12-page LaTeX summary of all five parts (gravitons, gluons and GLMS's index), with statements, proofs (some sketched) and the verification record: [docs/note/single-minus-note.pdf](docs/note/single-minus-note.pdf), source alongside. It has not been reviewed by a human expert.
 
-**Open.** Positivity M ≥ 1 in "surrounding" configurations; formal proofs; the physics behind GLMS's wall-crossing rules for their 1+1-dimensional problem; the index at arbitrary D3 positions (O6). Write-ups: [docs/quiver-euler-characteristic.md](docs/quiver-euler-characteristic.md) (one incoming) and [docs/several-incoming.md](docs/several-incoming.md) (all kinematics). New to the area? Start with [docs/glossary.md](docs/glossary.md).
+**Open.** Formal proofs; the physics behind GLMS's wall-crossing rules for their 1+1-dimensional problem; the index at arbitrary D3 positions (O6). Write-ups: [docs/quiver-euler-characteristic.md](docs/quiver-euler-characteristic.md) (one incoming) and [docs/several-incoming.md](docs/several-incoming.md) (all kinematics). New to the area? Start with [docs/glossary.md](docs/glossary.md).
 
 ## Ground rules: why "verification-first"
 Generating claims with AI is cheap; checking that they are true and new is the hard part. So:

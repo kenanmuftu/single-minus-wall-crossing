@@ -18,7 +18,7 @@ a sum over set partitions π of S, where χ_θ(Q_π) is the potential-free index
 - B11 is this formula at the stability θ₊ = [·, P]. GLSSW's nested retarded vertices are what make it vanish at the opposite, attractor-side stability θ₋ = −θ₊.
 
 **Consequences.**
-- M_n ≥ 0 in every configuration. At every sampled point it is in fact ≥ 1; that is proved only in half-plane configurations (below).
+- M_n > 0 in every configuration, and M_n ≥ 1 for integer kinematics. More precisely, M_n is at least the product of vertex brackets of every binary tree (Corollary P below, claim T18).
 - **Half-plane reduction.** If the plus legs lie in an open half-plane, whatever the signs of ω, every one-incoming result applies verbatim (M = V̄ = quiver Euler characteristic ≥ 1). The genuinely new configurations are the "surrounding" ones, where the plus legs positively span the plane. There the bracket quiver always has an oriented cycle, and M ≠ V̄ at every sampled point.
 - T-02's three candidate ideas all turn out right. The lines may point in all directions. The internal retarded vertices are attractor-side invariants of sub-blocks, making B11 a flow / Coulomb-branch-type formula. The relevant quiver has oriented cycles; see "Interpretation" for what is and isn't claimed about a potential.
 
@@ -100,7 +100,16 @@ Every generic stability θ for S arises as some θ(x): take x = 0 and c_a = θ_a
 - `smwc.scattering.ks_all_directions` computes this coefficient directly: it solves "path-ordered product around the origin = 1" degree by degree. For lines in a half-plane it reproduces `smwc.ks.ks_coefficient`. This completes Theorem 1. ∎
 
 ## Consequences and interpretation
-- **Positivity.** Mikhalkin multiplicities are positive, so M_n ≥ 0 everywhere. In surrounding configurations, M_n ≥ 1 (at least one curve exists) is observed at every sampled point but not proved.
+- **Positivity (Corollary P, claim T18; resolves O3).** For every generic configuration,
+
+  M_n ≥ max_T ∏_{v ∈ T} |[m_left(v) m_right(v)]| > 0,
+
+  the maximum over binary trees T with leaves L, rooted at the outgoing ray. So M_n ≥ 1 for integer kinematics.
+  - *Proof.* Fix T. Build its curve from the root: put the root vertex at 0, and each child vertex at its parent minus s·(the child's charge), with s > 0. Then choose each offset c_a so that ℓ_a passes through the parent vertex of leg a. This gives a class-L curve of type T for these offsets.
+  - The vertex positions of a fixed trivalent type solve a square linear system. Its determinant is, up to sign, the curve's multiplicity, which is nonzero for generic kinematics. So after a small perturbation of the offsets to generic ones the curve persists, with all edge lengths still positive.
+  - Hence N^trop ≥ mult(T) at those offsets. By Theorem 1, N^trop does not depend on the offsets and equals M_n. ∎
+  - *Refined.* The same argument with Block–Göttsche weights shows that M_n(t) of Theorem 3 is a nonzero Laurent polynomial in t, invariant under t → 1/t, with nonnegative coefficients, and coefficientwise at least ∏_v [m_v]_t for every tree.
+  - *n = 4.* The bound is an equality, M_4 = max of the three tree products. The Jacobi identity Σ_cyc det(a,b) det(a+b,c) = 0 makes the largest product the sum of the other two, and some offsets realize only the largest. This is GLMS's §5.3 example, 24 = 9 + 15. For n ≥ 5 the bound is usually strict.
 - **Half-plane reduction.** By SL₂(ℝ) invariance, a half-plane configuration is a one-incoming configuration in disguise. There all the main write-up's results hold: Lemma L1 makes every V vanish, so A = 0 on every block, and the decomposition collapses to M = V̄.
 - **Lemma L1, reread.** L1 says the potential-free index at the attractor-side stability vanishes when the block quiver comes from a half-plane (it is then acyclic). This is the thin case of the known fact that attractor indices of quivers without oriented loops are trivial (Manschot–Pioline–Sen).
 - **A Coulomb-branch-type decomposition.** Theorem 2 has the shape of the Manschot–Pioline–Sen Coulomb branch formula (arXiv:1302.5498):
@@ -183,12 +192,12 @@ the refined indices of the restrictions at the restricted stabilities. If no uni
 | Proposition 4 at random (S, offsets, x), both configuration types | n = 4–7: about 2,000 | all agree |
 | Lemma 1.1 on every block partition | about 5,200 partitions | all agree |
 | M ≥ 1 | every sampled point | holds |
+| M ≥ max over trees of the product of vertex brackets (Corollary P); the tropical count at offsets built from a random tree equals M | n = 4–6, 225 points in all three regions | all; equality at every n = 4 point |
 
 ## Not yet done
 - Human review.
 - Lean formalization of Lemma 2 and Proposition 4 (both are finite combinatorics on trees, and fit task T-04).
 - An independent review of the refined proof (Theorem 3).
-- M_n ≥ 1 in surrounding configurations.
 - The physics: what GLMS's index does in surrounding configurations (O2).
 
 ## Independent re-check (29 Nov 2026)
@@ -213,6 +222,6 @@ A separate Claude agent wrote its own code from the definitions only, without re
   1. genericity of the offsets had to be stated more strongly;
   2. "root rays contain x* in their interior";
   3. the orientation conventions, plus a direct argument for Step 5 and the index check for non-primitive vectors;
-  4. M ≥ 1 in surrounding configurations is still open (O3).
+  4. M ≥ 1 in surrounding configurations is still open (O3). *(Resolved 30 Nov: Corollary P.)*
 
 It is an AI check, not a human one.

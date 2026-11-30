@@ -250,6 +250,44 @@ class Claims(unittest.TestCase):
                 except ZeroDivisionError:
                     pass
 
+    def test_T18_positivity_lower_bound(self):
+        """Corollary P: M_n >= max over binary trees of the product of vertex brackets; the tropical count at offsets
+        built from a random tree's curve (then perturbed) equals M_n; equality of the bound at n = 4."""
+        from smwc.tropical import binary_trees
+
+        def mult(T, v):
+            if isinstance(T, int):
+                return 1, v[T - 1]
+            m1, c1 = mult(T[0], v); m2, c2 = mult(T[1], v)
+            return m1 * m2 * abs(br(c1, c2)), (c1[0] + c2[0], c1[1] + c2[1])
+
+        rng = random.Random(19)
+        for k in (3, 4, 5):
+            for region in ("one", "general", "surrounding"):
+                v = (sample_one_incoming(k, rng, 1, 9) if region == "one" else
+                     sample_general(k, rng) if region == "general" else sample_surrounding(k, rng))
+                lt, n = momenta(v)
+                M = amplitude_resummed(v)
+                trees = list(binary_trees(range(1, n)))
+                best = max(mult(T, v)[0] for T in trees)
+                self.assertGreaterEqual(M, best, v)
+                self.assertGreaterEqual(best, 1, v)
+                if k == 3:
+                    self.assertEqual(M, best, v)
+                T = rng.choice(trees); c = {}
+
+                def build(T, pos):
+                    for ch in T:
+                        if isinstance(ch, int):
+                            c[ch] = -br(v[ch - 1], pos)
+                        else:
+                            m = mult(ch, v)[1]; s = F(rng.randint(1, 50), 7)
+                            build(ch, (pos[0] - s * m[0], pos[1] - s * m[1]))
+
+                build(T, (F(0), F(0)))
+                c = {a: c[a] + F(rng.randint(-99, 99), 10 ** 9) for a in c}
+                self.assertEqual(trop_count(lt, n, c)[0], M, v)
+
     def test_T11_lw_ward_identity_all_kinematics(self):
         """GLSSW's Lw_{1+inf} Ward identity (their eq. 22) for a soft leg, in every region: each half
         (sum over [s i] > 0, resp. < 0, of |[s i]| M(shifted)) equals M; checked against the resummed B11."""
