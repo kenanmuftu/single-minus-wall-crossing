@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\tl}{\tilde\lambda}
+\newcommand{\br}[2]{[#1\,#2]}
+\newcommand{\Vb}{\bar V}
+\newcommand{\Ntrop}{N^{\mathrm{trop}}}
+\newcommand{\Lw}{Lw_{1+\infty}}
+\newcommand{\repo}{\href{https://github.com/kenanmuftu/single-minus-wall-crossing}{\texttt{single-minus-wall-crossing}}}
+
+\title{Single-minus graviton amplitudes are wall-crossing invariants\\ in all kinematics}
+\author{A working note of the open project \repo\\[4pt]
+\small Prepared by Claude (Anthropic) at the direction of the project maintainer, Kenan M\"uftu.\\
+\small \textbf{Not reviewed by a human expert.} Version of 29 November 2026.}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Guevara, Lupsasca, Skinner, Strominger and Weil (GLSSW) showed that single-minus graviton tree amplitudes are nonzero in half-collinear kinematics and gave a general formula, their (B11) \cite{GLSSW}. We identify that formula with standard objects of wall-crossing theory. (i) With one incoming graviton, in every chamber, the stripped amplitude $M_n$ equals the Euler characteristic of a moduli space of thin quiver representations, hence a Kontsevich--Soibelman coefficient and a tropical curve count, and $M_n\ge 1$. (ii) In \emph{all} kinematics, with any number of incoming gravitons, $M_n$ is a tropical count and the coefficient of a consistent scattering diagram whose initial lines point in all directions. B11 is a flow/Coulomb-branch-type decomposition of it. (iii) The Lie algebra of that diagram is the Poisson algebra of plane waves on one twistor fibre, which we read as the half-collinear restriction of $\Lw$. The $\Lw$ soft Ward identity that GLSSW \emph{assumed}, in the two-halves form implicit in their decay-region analysis and derived by GLMS for the matrix-theory index, holds for the amplitude itself, for a soft leg, in every chamber. Numerically, their soft bootstrap along straight paths does not reach every chamber, while wall-crossing consistency determines $M_n$ everywhere. The arguments are elementary given standard theorems; some are sketched. Each result is checked in exact arithmetic by code in the repository (up to $n=6$--$9$, depending on the statement), and the main ones were re-checked by independent AI agents with their own code.
+\end{abstract}
+
+\section{Introduction and results}
+In the half-collinear regime $\langle ij\rangle=0$ of Klein space, write $\tl_i=\omega_i(1,\tilde z_i)$ and $\br{i}{j}=\omega_i\omega_j(\tilde z_i-\tilde z_j)$ \cite{GLSSW}. Leg $n$ has minus helicity, the plus legs are $a\in L=\{1,\dots,n-1\}$, and momentum conservation gives $\tl_n=-P$ with $P=\sum_{a\in L}\tl_a$. GLSSW reduce the amplitude to a stripped function $M_n=M_{1\cdots n}$ of the $\tl_a$, given by a sum over rooted trees of Cayley-tree vertices with step functions (their (B11), recalled in \S\ref{sec:setup}). In the \emph{decay region} (one incoming graviton, an outlier ordering of the $\tilde z$'s) they found a product of soft factors, rederived it from an $\Lw$ Ward identity under analyticity assumptions, and wrote that they did not know whether this is possible outside the decay region \cite{GLSSW}. Guevara, Lupsasca, Maldacena and Strominger (GLMS) matched the decay-region amplitude to a BPS index of matrix theory and expect the match in all chambers \cite{GLMS}.
+
+\paragraph{Results.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{One incoming graviton, every chamber} (Theorem~\ref{thm:one}). $M_n=\Vb=\chi(\mathcal M_Q^\theta)$, the Euler characteristic of the moduli of stable thin representations of the \emph{bracket quiver} ($\max(\br{i}{j},0)$ arrows $i\to j$, stability $\theta_i=\br{i}{P}$). By Reineke and Gross--Pandharipande--Siebert this is a Kontsevich--Soibelman coefficient and a tropical count. Also $M_n\ge1$, and in the decay chamber the Poincar\'e polynomial is $\prod_a[m_a]_q$, refining GLMS's $\prod_a m_a$.
+\item \textbf{All kinematics} (Theorem~\ref{thm:all}). For every generic configuration, $M_n=\Ntrop=c_P$, the coefficient of the ray $\mathbb R_{\ge0}P$ in the consistent completion of the lines $\mathbb R\,\tl_a$, which now point in all directions. B11 is the flow decomposition $F(L;\theta_+)$ of Proposition~\ref{prop:flow}; the same decomposition at any stability $\theta$ gives the local wall-crossing coefficient.
+\item \textbf{The $\Lw$ Ward identity} (Theorem~\ref{thm:ward}). For a soft plus leg $s$ (no wall is crossed as $\tl_s\to0$), GLSSW's identity holds for the amplitude in every chamber, in the two-halves form $M=\sum_{\br{s}{i}>0}\br{s}{i}M^{(i)}_{\hat s}=\sum_{\br{s}{i}<0}|\br{s}{i}|M^{(i)}_{\hat s}$. This form is implicit in GLSSW's decay-region proof and is derived for GLMS's index in any chamber by string-web wall crossing \cite[\S7]{GLMS}; our proof is the tropical version of the latter, applied to the amplitude through Theorem~\ref{thm:all}. The algebra can be read as the half-collinear restriction of $\Lw$ (\S\ref{sec:lw}). Along straight soft paths, soft recursion plus chamber analyticity misses some sampled chambers from $n=5$ on, and most surrounding ones from $n=6$ on, while wall-crossing consistency determines $M_n$ everywhere.
+\end{enumerate}
+The physics question left open is GLMS's: whether their index obeys the standard wall-crossing formula. If it does, results 1--2 give the index in every chamber.
+
+\paragraph{Credits.} The spanning-tree/root-cone form of the vertices is due to J.~Kehoe \cite{Kehoe}. Lemma~\ref{lem:L1} and $M_n=\Vb$ are stated by GLSSW in one chamber, with an argument that uses only $\omega>0$ \cite{GLSSW}. The tropical/KS and quiver theorems used are those of \cite{GPS,Reineke,Weist,RW}. The identification of $M_n$ with quiver, KS and tropical invariants, positivity in all one-incoming chambers, the refined decay formula, the all-kinematics theorem, and a proof of the Ward identity for the amplitude in all chambers were not found in the literature (searches through 29 Nov 2026, logged in the repository). The two-halves form of that identity is in \cite[App.~C]{GLSSW} (decay region) and \cite[\S7]{GLMS} (for the index, any chamber).
+
+\section{Setup}\label{sec:setup}
+\paragraph{Vertices and B11.} For blocks $b_1,\dots,b_m\in\mathbb R^2$ and a Cayley tree $T$ on $\{1,\dots,m\}$, removing an edge $e=(u,v)$ splits the vertices into $A_e\ni u$ and $B_e\ni v$. Write $p_X$ for the sum of the blocks in $X$. Following \cite[(30)--(32)]{GLSSW}, set
+\[
+V(b)=\sum_T\prod_{e=(u,v)}|\br{b_u}{b_v}|\,\Theta\!\Big(-\tfrac{[p_{A_e},p_{B_e}]}{\br{b_u}{b_v}}\Big),\qquad
+\Vb(b)=\text{same with }+,\qquad \hat T=V-\Vb ,
+\]
+with $V=\Vb=1$ for a single block. Then \cite[(B11)]{GLSSW}
+\[
+M_n=\sum_{\tau}\Big(-\hat T(\text{root children})\Big)\prod_{\text{internal }v\neq\text{root}}\Big(-V(\text{children of }v)\Big),
+\]
+where $\tau$ runs over rooted trees with leaves $L$ in which every internal vertex has $\ge2$ children. The children of a vertex are the blocks $\tl_X=\sum_{a\in X}\tl_a$ of leaves below it.
+
+\paragraph{Genericity and invariance.} Kinematics are \emph{generic} if no two distinct nonempty subset sums are parallel or antiparallel. B11 depends only on brackets of subset sums, so it is invariant under $SL_2(\mathbb R)$. Under $g\in GL_2(\mathbb R)$ it scales by $|\det g|^{n-2}$, so reflections leave it invariant too. ``One incoming'' (all $\omega_a>0$) is therefore not an invariant notion. The invariant dichotomy is between \emph{half-plane} configurations, where the $\tl_a$ lie in an open half-plane, and \emph{surrounding} ones, where $0$ lies in the interior of their convex hull.
+
+\paragraph{Wall-crossing conventions.} Use the Lie algebra $[e_u,e_v]=\det(u,v)\,e_{u+v}$, with $\det(u,v)=-\br{u}{v}$, and work multilinearly in variables $t_a$ ($t_a^2=0$). A line $\mathbb R\,\ell$ crossed counterclockwise at the ray $+\ell$ acts by $\exp(t\,e_\ell)$, and at $-\ell$ by $\exp(-t\,e_\ell)$. An outgoing ray $\mathbb R_{\ge0}m_S$ ($m_S=\sum_{a\in S}\tl_a$) carries $\exp(c_S t^S e_{m_S})$. The \emph{consistent completion} adds outgoing rays so that the counterclockwise product around the origin is $1$, with later crossings composed on the left. For lines in a half-plane this is the factorization $\prod_{a\uparrow}\exp(t_ae_a)=\prod_{S\downarrow}\exp(c_St^Se_{m_S})$ (Kontsevich--Soibelman \cite{KS}, the tropical vertex \cite{GPS}). Here $\uparrow$ and $\downarrow$ order the factors by increasing and decreasing angle, $S$ runs over all nonempty subsets, and $c_{\{a\}}=1$.
+
+\section{One incoming graviton}
+\begin{lemma}[retarded vertices vanish on outgoing data]\label{lem:L1}
+If all blocks have $\omega>0$ and $m\ge2$, then $V(b)=0$ in every chamber.
+\end{lemma}
+\begin{proof}
+Let $\ell$ be the block of lowest $\tilde z$. For a tree $T$, let $D_1,\dots,D_p$ be the components of $T\setminus\{\ell\}$, attached by the edges $(u_j,\ell)$. Since $\br{u_j}{\ell}>0$, the retarded factor of $(u_j,\ell)$ is nonzero only if $\tilde z_{D_j}<\tilde z_P$. But $\tilde z_P$ is a positive-weight average of $\tilde z_\ell$ and the $\tilde z_{D_j}$, and $\tilde z_\ell<\tilde z_P$ as well. An average cannot exceed all of its terms, so some factor vanishes.
+\end{proof}
+
+Hence in B11 only the tree $\tau$ whose root carries all the leaves survives, and $M_n=\Vb(\tl_1,\dots,\tl_{n-1})$ \cite[(44)]{GLSSW}. Let $Q$ be the quiver with vertices $L$ and $a_{ij}=\max(\br{i}{j},0)$ arrows $i\to j$, dimension vector $(1,\dots,1)$ and stability $\theta_i=\br{i}{P}$. A representation is stable if $\theta(U)<0$ for every proper nonzero subrepresentation $U$ \cite{King}.
+
+\begin{theorem}\label{thm:one}
+In one-incoming kinematics, in every chamber,
+\[
+M_n=\Vb=\chi(\mathcal M_Q^\theta)=c_P=\Ntrop\ \ge 1 .
+\]
+Here $c_P$ is the KS coefficient of the ray of $P$ and $\Ntrop$ is the tropical count of \S\ref{sec:all}. In the decay chamber $R_{n,n-1}$ of \cite{GLMS}, $\chi=\prod_{a=1}^{n-2}m_a$ with $m_a=\sum_{j>a}\br{j}{a}$, which is GLMS's (5.12). The Poincar\'e polynomial (point count over $\mathbb F_q$) is $\prod_a[m_a]_q$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+The thin moduli space is a toric GIT quotient. Its fixed points under the full arrow torus are the stable representations supported on a spanning tree, one arrow chosen per edge \cite{Weist,RW}. So $\chi(\mathcal M_Q^\theta)$ is the number of stable trees weighted by $\prod|\br{u}{v}|$. A tree module is stable iff, for every edge, the side its arrow points into has $\theta<0$. That side is a subrepresentation, and any subrepresentation's complement splits into tree components cut off by outward edges. This per-edge condition is exactly the advanced step function, so $\chi=\Vb$.
+
+Reineke's theorem \cite{Reineke} identifies $\chi$ with the KS coefficient, and Gross--Pandharipande--Siebert \cite[Thm.~2.8]{GPS} identify the latter with $\Ntrop$. For positivity, take all arrows nonzero. Arrows run from higher to lower $\tilde z$, so the subrepresentations are the sets of lowest-$\tilde z$ legs, and these have $\theta<0$. This representation is therefore stable, the smooth projective toric moduli space is nonempty and has a torus-fixed point, and $\chi\ge1$. The decay-chamber products follow from the triangular directed Laplacian \cite[(50)--(52)]{GLSSW} and from the point count by support patterns. Details are in the repository's \texttt{docs/quiver-euler-characteristic.md}.
+\end{proof}
+
+\section{All kinematics}\label{sec:all}
+\paragraph{Block quivers and potential-free indices.} For a set partition $\pi$ of $S\subseteq L$, let $Q_\pi$ have one vertex per block $B\in\pi$ and $\max(\br{m_B}{m_{B'}},0)$ arrows $B\to B'$. Oriented cycles are allowed. For a stability $\theta$ (a real function on legs, with $\theta(B)=\sum_{a\in B}\theta_a$ and $\theta(S)=0$), let $\chi_\theta(Q_\pi)$ be the sum over spanning trees of the blocks of $\prod|\br{m_B}{m_{B'}}|$, keeping trees in which every edge's arrow points into a side with $\theta<0$. This is the Euler characteristic of the thin moduli space of $Q_\pi$ \emph{without potential}. For a class $S$ put $\theta_\pm^S(a)=\pm\br{\tl_a}{m_S}$, so $\theta_\pm^S(B)=\pm\br{m_B}{m_S}$; here $\theta_-^S$ is the attractor point and $\theta_+^S$ the anti-attractor point.
+
+\begin{proposition}[resummation of B11]\label{prop:flow}
+Define $A(\{a\})=1$ and, for $|S|\ge2$,
+\[
+A(S)=-\sum_{\sigma\vdash S,\ |\sigma|\ge2}V(\sigma)\prod_{C\in\sigma}A(C).
+\]
+Set
+\[
+F(S;\theta)=\sum_{\pi\vdash S}\chi_\theta(Q_\pi)\prod_{B\in\pi}A(B).
+\]
+Then $\Vb(\pi)=\chi_{\theta_+^S}(Q_\pi)$ and $V(\pi)=\chi_{\theta_-^S}(Q_\pi)$ for every partition $\pi$ of $S$ into generic blocks. Moreover $M_n=F(L;\theta_+^L)$, and $A$ is the unique choice with $F(S;\theta_-^S)=0$ for all $|S|\ge2$.
+\end{proposition}
+\begin{proof}
+The vertex identities are the per-edge criterion above, which never uses $\omega>0$. For $M_n$, group B11's rooted trees by the children of the root. Everything below a child $B$ sums to $A(B)$. The root's $-\hat T=\Vb-V$ splits into the sum over $|\pi|\ge2$ and, through its $-V$ part, $A(L)$.
+\end{proof}
+
+\begin{lemma}[jump rule]\label{lem:jump}
+Let $B_1\sqcup B_2=S$ be a split into unions of blocks of $\pi$. As $\theta$ crosses $\theta(B_1)=0$ from $<0$ to $>0$ at a generic point, $\chi_\theta(Q_\pi)$ jumps by $\br{m_{B_1}}{m_{B_2}}\,\chi(Q_{\pi|B_1})\,\chi(Q_{\pi|B_2})$. Consequently $F(S;\cdot)$ jumps by $\br{m_{B_1}}{m_{B_2}}F(B_1)F(B_2)$.
+\end{lemma}
+\begin{proof}
+Only trees with exactly one edge across the cut can change. For such a tree, every other edge's condition is that of the restricted tree, since the two differ by $\theta(B_2)\to0$. The tree is lost if its crossing edge points into $B_1$ and gained if it points into $B_2$. Summing over arrow choices gives $\sum_{i\in B_1,j\in B_2}(a_{ij}-a_{ji})=\br{m_{B_1}}{m_{B_2}}$. Partitions refining $\{B_1,B_2\}$ are exactly pairs $(\pi_1,\pi_2)$.
+\end{proof}
+
+\paragraph{Deformed diagram.} Choose offsets $c_a$ and put $\theta_a(x)=\br{\tl_a}{x}+c_a$ for $x\in\mathbb R^2$, $\theta_S=\sum_{a\in S}\theta_a$ and $\ell_S=\{\theta_S=0\}$, a line parallel to $m_S$. A \emph{class-$S$ curve} is a rational tropical curve with one incoming end on each line $\ell_a$, $a\in S$, all other edges pointing along their charges, and its outgoing (root) ray in direction $m_S$. It is weighted by the product of $|\br{m_\text{left}}{m_\text{right}}|$ over its vertices \cite{Mikhalkin,GPS}. Let $\Ntrop(S)$ be the weighted number of class-$S$ curves, $\Ntrop=\Ntrop(L)$, and let $\Omega(S;x)$ count, with weights, those whose root ray contains $x\in\ell_S$.
+
+\begin{theorem}\label{thm:all}
+For every generic configuration, any signs of $\omega$, and generic offsets,
+\[
+M_n=\Ntrop=c_P ,
+\]
+where $c_P$ is the coefficient of the ray of $P$ in the consistent completion of the lines $\mathbb R\,\tl_a$. Moreover $\Omega(S;x)=F(S;\theta(x))$ for every class $S$ and generic $x\in\ell_S$, and every generic stability arises as some $\theta(x)$. In particular $M_n\ge0$.
+\end{theorem}
+\begin{proof}
+An edge of charge $m_T$ lies on $\ell_T$, so class-$S$ root rays lie on $\ell_S$ and point along $+m_S$. Along $\ell_S$, $\Omega(S;\cdot)$ is a step function, $0$ far toward $-m_S$ and $\Ntrop(S)$ far toward $+m_S$. For each split $S=B_1\sqcup B_2$ the lines $\ell_{B_1},\ell_{B_2},\ell_S$ meet at one point $x^\ast$. A class-$S$ curve with root vertex at $x^\ast$ is a class-$B_1$ curve and a class-$B_2$ curve whose root rays contain $x^\ast$. So, moving along $+m_S$, $\Omega(S;\cdot)$ jumps at $x^\ast$ by $|\br{m_{B_1}}{m_{B_2}}|\,\Omega(B_1;x^\ast)\Omega(B_2;x^\ast)$ \cite[\S1.4, Lemma~1.9, Thm.~2.4]{GPS}. For generic offsets, $x^\ast$ meets no other line $\ell_C$, because the coincidence conditions are nontrivial linear forms in $c$.
+
+We claim $\Omega(S;x)=F(S;\theta(x))$, and argue by induction on $|S|$. Along $\ell_S$, $\theta(B_1)$ vanishes exactly at $x^\ast$ and changes at rate $\br{m_{B_1}}{m_{B_2}}$. By Lemma~\ref{lem:jump}, $F$ therefore jumps by $+|\br{m_{B_1}}{m_{B_2}}|F(B_1)F(B_2)$ whichever way $\theta(B_1)$ crosses zero, which equals the tropical jump by induction. Far toward $-m_S$ the signs of $\theta(x)$ are those of $\theta_-^S$, so $F=0=\Omega$ by Proposition~\ref{prop:flow}. Far toward $+m_S$ this gives $\Ntrop(S)=F(S;\theta_+^S)$, and for $S=L$, $\Ntrop=M_n$. Every generic $\theta$ arises as $\theta(0)$ for $c=\theta$.
+
+Finally, $\Ntrop=c_P$ for lines in any directions by \cite[Thm.~2.8, Prop.~2.7]{GPS}. Equivalently, the deformed diagram is consistent, its only scatterings are the commutators at the points $x^\ast$, and its asymptotic diagram is the unique completion by outgoing rays.
+\end{proof}
+
+\begin{remark}
+(a) \emph{Half-plane reduction.} By $SL_2(\mathbb R)$ invariance, a half-plane configuration is one-incoming kinematics in disguise. There Lemma~\ref{lem:L1} gives $A(S)=0$ for $|S|\ge2$ and $M_n=\Vb$. In surrounding configurations the bracket quiver has an oriented cycle, and $M_n\ne\Vb$ at every one of several thousand sampled points.
+(b) Lemma~\ref{lem:L1} is the thin case of the triviality of attractor indices for quivers without oriented loops \cite{MPS}. Proposition~\ref{prop:flow} has the shape of the Coulomb branch and flow tree formulae \cite{MPS,AP,AB}, with the potential-free abelian index and constituent invariants $A(B)$ fixed at the attractor point. $A(B)\ne0$ requires $B$ to be surrounding.
+(c) The deformed diagrams are the affine 2D slices of the rank-$(n-1)$ consistent scattering diagram with initial walls $\theta_a=0$ and bracket $\det(\tl_a,\tl_b)$, that is, of the multilinear part of the cluster scattering diagram of the bracket form \cite{GHKK}. This standard reading is not used in the proofs, and a Donaldson--Thomas reading with a potential is not claimed.
+(d) \emph{Refined version.} Replacing $\Vb$ and $V$ by symmetrized potential-free Poincar\'e polynomials gives the Block--G\"ottsche refined count \cite{BG,FS,Bousseau} at all 118 test points. A proof is only sketched, in the repository (refined jump via $\mathrm{Ext}^1$ counting).
+\end{remark}
+
+\section{The \texorpdfstring{$\Lw$}{Lw(1+infinity)} Ward identity}\label{sec:lw}
+\paragraph{The algebra (an interpretation).} On twistor space, $w_{1+\infty}$ is the Poisson algebra of the fibre $\mathbb C^2\ni\mu$, and $\Lw$ is its loop algebra over the twistor line. A positive-helicity graviton with spinors $(\lambda,\tl)$ is represented by the plane-wave Hamiltonian $e^{i[\mu\tl]}$ supported at the point $\lambda$ of the twistor line, and its soft Taylor modes are the generators $w^p_m$ \cite[\S2, (4.7), (4.10)]{AMS}. In half-collinear kinematics all $\lambda$'s coincide up to scale, so all gravitons sit on one fibre, and with matched conventions
+\[
+\{e^{i[\mu\tl_a]},e^{i[\mu\tl_b]}\}=\det(\tl_a,\tl_b)\,e^{i[\mu(\tl_a+\tl_b)]},
+\]
+which is the Lie algebra of the tropical vertex group used in \S\ref{sec:all}. Theorem~\ref{thm:all} thus reads: \emph{$M_n$ is a structure constant of the consistent factorization of the gravitons' own plane-wave group elements.} Two caveats: plane waves live in a completion of $w_{1+\infty}$, and for real $\tl$ the charges span a higher-rank lattice (the setting of \cite{GHKK}). GLMS remark that one expects the gravity wall crossings to represent $\Lw$, which had not been shown, and ask whether the loop group can cross walls between chambers \cite[\S6 and \S7, fn.~7]{GLMS}. In the reading above, the chamber structure is governed by the consistency of factorizations in the fibre algebra.
+
+GLSSW's Ward identity \cite[(22)]{GLSSW} is, for a soft plus leg $s$,
+$M=\tfrac12\sum_{i\neq s}|\br{s}{i}|\,M^{(i)}_{\hat s}$. Here $i$ runs over the other plus legs and the minus leg $n$, $M^{(i)}_{\hat s}$ is the amplitude without $s$ and with $\tl_i\to\tl_i+\tl_s$ (no shift for $i=n$), and $\br{s}{n}=-\br{\tl_s}{P}$. In the decay region, GLSSW's proof shows that the terms with $\br{s}{i}>0$ and those with $\br{s}{i}<0$ each sum to $M$ \cite[(C12), (C18)--(C19)]{GLSSW}. GLMS derive the same two-halves form for their index in any chamber, by sweeping the soft string across the string web, and point out that it is implicit in GLSSW \cite[\S7, (7.4)--(7.8)]{GLMS}. Theorem~\ref{thm:ward} proves it for the amplitude itself.
+
+\begin{theorem}\label{thm:ward}
+Suppose the configuration is generic and scaling $\tl_s\to t\tl_s$, $t\in(0,1]$, changes the sign of no bracket of disjoint subset sums. Then
+\[
+M=\sum_{i:\,\br{s}{i}>0}\br{s}{i}\,M^{(i)}_{\hat s}=\sum_{i:\,\br{s}{i}<0}|\br{s}{i}|\,M^{(i)}_{\hat s},
+\]
+and in particular GLSSW's (22) holds, in every chamber and for any signs of $\omega$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+The argument is the tropical counterpart of GLMS's string-web sweep \cite[\S7]{GLMS}. For $|L|=2$ the identity is immediate, so let $|L|\ge3$. By Theorem~\ref{thm:all}, $M$ is a tropical count for any generic offsets. Write $\tl_s=\varepsilon u$ and choose $c_s=\varepsilon\gamma$ with $\gamma$ generic and large, so that the line $\ell_s=\{\br{u}{x}+\gamma=0\}$ is fixed and far away. Then take $\varepsilon$ small.
+
+Every vertex not involving $s$ lies in a bounded disk $R$, so leg $s$ joins at a point of $\ell_s$ far away. Suppose it joins an edge of class $T$ with $|T|\ge2$, and let $C$ be disjoint from $T\cup\{s\}$. Along the class-$T$ edge and then the merged edge, $\theta_C$ changes at rates $\br{m_C}{m_T}$ and $\br{m_C}{m_T+\varepsilon u}$, which have the same sign for small $\varepsilon$. Since $\theta_C$ is already far from $0$ at the merge point, the merged edge meets no further line $\ell_C$, so it must be the root ($T=L\setminus s$). Otherwise $s$ joins an incoming end $i$ at $\ell_i\cap\ell_s$, and the merged edge runs back along $\{\br{\tl_i+\tl_s}{x}+c_i+c_s=0\}$.
+
+The incoming end of $i$ meets $\ell_s$ iff $\operatorname{sign}\br{s}{i}=\operatorname{sign}\gamma$, and the root ray iff $\operatorname{sign}\br{s}{n}=\operatorname{sign}\gamma$. Splitting or merging at the meeting point gives bijections with the shifted configurations' curves, at multiplicity $|\br{s}{i}|$ (respectively with unshifted curves, at $|\br{s}{n}|$). Offset-independence then gives each half, for $\gamma>0$ and for $\gamma<0$.
+
+Both sides are polynomials in $t$ on $(0,1]$, since B11 is polynomial wherever the disjoint-bracket signs are fixed, so the identity extends from small $t$.
+\end{proof}
+
+For a hard leg the identities generally fail, as GLSSW anticipated. At $n=4$, (22) holds identically; this is \cite[(37)]{GLSSW}.
+
+\paragraph{Reach of the soft bootstrap.} GLSSW's method fixes $M$ on a soft region and extends it by analyticity through the chamber. Call a point reachable if, for some leg $s$, $M$ is a single polynomial along the straight path $t\tl_s$, $t:1\to0^+$, checked on every interval between walls. Reachable/sampled counts (seed 5):
+
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+$n$ & decay & one-incoming interior & half-plane, mixed $\omega$ & surrounding\\\midrule
+4 & 35/35 & -- & 34/34 & 11/11\\
+5 & 13/13 & 27/27 & 18/18 & 13/22\\
+6 & 1/1 & 22/30 & 7/9 & 3/17\\
+7 & -- & 8/11 & 3/6 & 0/7\\\bottomrule
+\end{tabular}
+\end{center}
+
+From $n=5$ on some sampled points are unreachable this way, and at $n=6,7$ most surrounding ones are. $M_n$ is nonetheless determined there by Theorem~\ref{thm:all}. In the reading above, $\Lw$ fixes the amplitude in general kinematics at the level of the group's consistency, not by soft recursion alone. That sentence is an interpretation. Non-straight paths have not been tested.
+
+\section{Verification}
+All checks use exact rational arithmetic. The code, tests (run in CI) and reference values are in the repository; the claims ledger \texttt{CLAIMS.md} records each status.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Check & Points & $n$\\\midrule
+$\chi=\Vb$, one incoming (four methods, independent agent) & about 6{,}300 & 3--9\\
+$M_n=\Vb=c_P=\Ntrop$, one incoming & CI tests and earlier runs & ${\le}\,7$\\
+$M_n=c_P$, lines in all directions & about 1{,}100 & 4--9\\
+$M_n=\Ntrop$, all kinematics & about 800 & 4--8\\
+$\Omega(S;x)=F(S;\theta(x))$ at random $(S,c,x)$ & about 2{,}700 & 4--7\\
+Lemma~\ref{lem:jump}, cycle-heavy blocks (independent agent) & 600 & \\
+Theorem~\ref{thm:ward}, soft points & about 2{,}400 (1{,}910 independent) & 4--7\\
+Refined version & 118 & 4--6\\
+$GL_2$ scaling $|\det g|^{n-2}$ & 180 & 4--6\\\bottomrule
+\end{tabular}
+\end{center}
+
+Independent AI agents re-derived the main results with their own code; for Theorems~\ref{thm:all} and \ref{thm:ward} they worked from the definitions without reading the repository's code. They found no counterexample, confirmed the proof mechanisms term by term, and reported gaps, which are corrected in this version. No human expert has reviewed this note.
+
+\section{Open questions}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Physics (GLMS).} Does the matrix-theory index obey the standard wall-crossing formula with these initial data? If so, Theorems~\ref{thm:one} and \ref{thm:all} give it in every chamber.
+\item \textbf{Positivity.} Is $M_n\ge1$ in surrounding configurations? Every sampled point has $M_n\ge1$.
+\item \textbf{Refinement.} A full proof of the refined version, and whether it matches Moyal-deformed self-dual gravity \cite{BHS}.
+\item \textbf{Soft bootstrap.} Do soft paths that are not straight lines reach every chamber?
+\item \textbf{Gluons.} The analogous statements for single-minus gluon amplitudes \cite{GLSSWg,Gknots}.
+\item \textbf{Twistor origin.} Is Theorem~\ref{thm:all} a half-collinear shadow of Penrose's nonlinear-graviton gluing by fibrewise canonical transformations?
+\end{enumerate}
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{GLSSW} A.~Guevara, A.~Lupsasca, D.~Skinner, A.~Strominger, K.~Weil, \emph{Single-minus graviton tree amplitudes are nonzero}, arXiv:2603.04330.
+\bibitem{GLSSWg} A.~Guevara, A.~Lupsasca, D.~Skinner, A.~Strominger, K.~Weil, \emph{Single-minus gluon tree amplitudes are nonzero}, arXiv:2602.12176.
+\bibitem{GLMS} A.~Guevara, A.~Lupsasca, J.~Maldacena, A.~Strominger, \emph{Single-minus graviton amplitudes from matrix theory}, arXiv:2608.25239.
+\bibitem{Gknots} A.~Guevara, \emph{Gluons and knots}, arXiv:2610.10673.
+\bibitem{Kehoe} J.~Kehoe (with OpenAI Codex), \emph{Half-collinear graviton vertices as weighted root-cone enumerators}, v0.3.0, \url{https://github.com/jimpeebles/graviton-root-cones} (2026).
+\bibitem{Reineke} M.~Reineke, \emph{Poisson automorphisms and quiver moduli}, arXiv:0804.3214.
+\bibitem{Weist} T.~Weist, \emph{Localization in quiver moduli spaces}, arXiv:0903.5442.
+\bibitem{RW} M.~Reineke, T.~Weist, \emph{Moduli spaces of point configurations and plane curve counts}, arXiv:1803.07778.
+\bibitem{King} A.~King, \emph{Moduli of representations of finite-dimensional algebras}, Quart.\ J.\ Math.\ Oxford 45 (1994).
+\bibitem{GPS} M.~Gross, R.~Pandharipande, B.~Siebert, \emph{The tropical vertex}, arXiv:0902.0779.
+\bibitem{KS} M.~Kontsevich, Y.~Soibelman, \emph{Stability structures, motivic Donaldson--Thomas invariants and cluster transformations}, arXiv:0811.2435.
+\bibitem{Mikhalkin} G.~Mikhalkin, \emph{Enumerative tropical algebraic geometry in $\mathbb R^2$}, arXiv:math/0312530.
+\bibitem{GHKK} M.~Gross, P.~Hacking, S.~Keel, M.~Kontsevich, \emph{Canonical bases for cluster algebras}, arXiv:1411.1394.
+\bibitem{MPS} J.~Manschot, B.~Pioline, A.~Sen, \emph{On the Coulomb and Higgs branch formulae for multi-centered black holes and quiver invariants}, arXiv:1302.5498.
+\bibitem{AP} S.~Alexandrov, B.~Pioline, \emph{Attractor flow trees, BPS indices and quivers}, arXiv:1804.06928.
+\bibitem{AB} H.~Arg\"uz, P.~Bousseau, \emph{The flow tree formula for Donaldson--Thomas invariants of quivers with potentials}, arXiv:2102.11200.
+\bibitem{BG} F.~Block, L.~G\"ottsche, \emph{Refined curve counting with tropical geometry}, arXiv:1407.2901.
+\bibitem{FS} S.~A.~Filippini, J.~Stoppa, \emph{Block--G\"ottsche invariants from wall-crossing}, arXiv:1212.4976.
+\bibitem{Bousseau} P.~Bousseau, \emph{The quantum tropical vertex}, arXiv:1806.11495.
+\bibitem{AMS} T.~Adamo, L.~Mason, A.~Sharma, \emph{Celestial $w_{1+\infty}$ symmetries from twistor space}, arXiv:2110.06066.
+\bibitem{BHS} W.~Bu, S.~Heuveline, D.~Skinner, \emph{Moyal deformations, $W_{1+\infty}$ and celestial holography}, arXiv:2208.13750.
+\end{thebibliography}
+\end{document}

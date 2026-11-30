@@ -191,6 +191,23 @@ class Claims(unittest.TestCase):
                 self.assertEqual(neg, M, v)
         self.assertEqual(seen, {True, False})          # both half-plane and surrounding configurations occurred
 
+    def test_gl2_scaling(self):
+        """B11 is SL2-invariant and scales by |det g|^(n-2) under GL2 (so reflections leave it invariant)."""
+        rng = random.Random(7)
+        mats = [((2, 1), (1, 1)), ((1, 0), (0, -1)), ((2, 0), (0, 1)), ((1, 2), (3, 1)), ((0, 1), (1, 0))]
+        for k in (3, 4, 5):                            # k plus legs, n = k + 1
+            got = 0
+            while got < 6:
+                v = [(rng.randint(-9, 9), rng.randint(-9, 9)) for _ in range(k)]
+                if not generic(v):
+                    continue
+                got += 1
+                M = amplitude_resummed(v)
+                for g in mats:
+                    d = g[0][0] * g[1][1] - g[0][1] * g[1][0]
+                    w = [(g[0][0] * x[0] + g[0][1] * x[1], g[1][0] * x[0] + g[1][1] * x[1]) for x in v]
+                    self.assertEqual(amplitude_resummed(w), abs(d) ** (k - 1) * M, (v, g))
+
 
 if __name__ == "__main__":
     unittest.main()
