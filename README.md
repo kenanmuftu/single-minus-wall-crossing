@@ -30,7 +30,7 @@ Fourth, **gluons** ([docs/gluons.md](docs/gluons.md)):
 - put a free "colour" letter on each gluon and run the same wall-crossing in the free current algebra; the coefficient of each word is a colour-ordered single-minus gluon amplitude, in every chamber (T13). Each amplitude is therefore an ordered tropical count (task T-07, `contrib/claude/T-07/`);
 - wall-crossing is functorial in the Lie algebra: mapping colour to kinematics (the Poisson algebra) gives the graviton amplitude, i.e. the DDM double copy in every chamber (T14; the double copy itself is Serrani–Skvortsov's), and mapping to the quantum torus gives the refined amplitude (T15).
 
-**Expert note.** An 8-page LaTeX summary with statements, proofs (some sketched) and the verification record: [docs/note/single-minus-note.pdf](docs/note/single-minus-note.pdf), source alongside. It has not been reviewed by a human expert.
+**Expert note.** A 10-page LaTeX summary of all four parts, gravitons and gluons, with statements, proofs (some sketched) and the verification record: [docs/note/single-minus-note.pdf](docs/note/single-minus-note.pdf), source alongside. It has not been reviewed by a human expert.
 
 **Open.** Positivity M ≥ 1 in "surrounding" configurations; the refined / double-copy statements; formal proofs; the physics (GLMS's index beyond their region). Write-ups: [docs/quiver-euler-characteristic.md](docs/quiver-euler-characteristic.md) (one incoming) and [docs/several-incoming.md](docs/several-incoming.md) (all kinematics). New to the area? Start with [docs/glossary.md](docs/glossary.md).
 
