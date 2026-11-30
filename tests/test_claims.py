@@ -101,6 +101,17 @@ class Claims(unittest.TestCase):
                 self.assertEqual(refined_trop_count(lt, n, offsets(n, rng), t), s, v)
                 self.assertEqual(ddm_q(lt, n, t), s, v)
 
+    def test_T6_n7_three_values_of_t(self):
+        """Task T-03 acceptance: the q-deformed double copy equals the symmetrized Poincare polynomial at n = 7,
+        three values of t."""
+        rng = random.Random(70)
+        for _ in range(3):
+            v = sample_one_incoming(6, rng, 1, 9)
+            lt, n = momenta(v)
+            P = poincare_polynomial(v)
+            for t in (F(2), F(3), F(5, 3)):
+                self.assertEqual(ddm_q(lt, n, t), smwc.symmetrized(P, t), (v, t))
+
     def test_T7_all_kinematics_amplitude_is_wall_crossing_coefficient(self):
         """Several incoming gravitons (any signs of omega): B11 == KS coefficient with lines in all directions
         == tropical count.  Surrounding configurations are the genuinely new ones."""
@@ -283,6 +294,18 @@ class Claims(unittest.TestCase):
                     C = free_ks(v)
                     for t in (F(2), F(5, 3)):
                         self.assertEqual(dc_image(C, v, lambda d: qnum(d, t)), refined_amplitude(v, t), (v, t))
+
+    def test_T6_ddm_q_is_quantum_image_of_free_coefficient(self):
+        """Step 1 of the T-03 proof (docs/gluons.md, section 5a): in one-incoming kinematics the q-deformed double copy
+        ddm_q equals, exactly, the quantum-torus image of the free coefficient C_L."""
+        rng = random.Random(36)
+        for k in (3, 4, 5, 6):
+            for _ in range(4):
+                v = sample_one_incoming(k, rng)
+                lt, n = momenta(v)
+                C = free_ks(v)
+                for t in (F(2), F(3, 2)):
+                    self.assertEqual(ddm_q(lt, n, t), dc_image(C, v, lambda d: qnum(d, t)), (v, t))
 
 
 if __name__ == "__main__":

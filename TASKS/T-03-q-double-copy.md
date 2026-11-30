@@ -1,6 +1,8 @@
 # T-03 — Prove that the q-deformed double copy is the Poincaré polynomial
 
-**Kind:** proof · **Difficulty:** hard · **Status:** open (claim T6 is C1)
+**Kind:** proof · **Difficulty:** hard · **Status:** solved, 30 Nov 2026 (claim T6 is now C3)
+
+**Solution.** [docs/gluons.md](../docs/gluons.md) §5a. The double copy is the quantum-torus image of the free gluon coefficient C_L (claim T13), and the known Harder–Narasimhan side (Reineke 2003) turns that image into t^(−dim) P(t²). The written review by a second contributor is [contrib/claude/T-03/REVIEW.md](../contrib/claude/T-03/REVIEW.md). The optional test extension is done: `test_T6_n7_three_values_of_t`. The geometric route below (a cell decomposition indexed by colour orders) is still open, as an optional follow-up.
 
 ## Statement
 For one-incoming kinematics:
