@@ -95,7 +95,7 @@ Here Ω(S; x) is T7's tropical function: weighted class-S curves whose root ray 
 2. **GLMS's §5.3 side comment, made explicit.** Take Γ₁ = (1,0), Γ₂ = (1,1), Γ₃ = (1,5), in their decay chamber (slopes 0 < 1 < 2 = slope of P < 5). Start from the star and move brane 2 sideways.
    - One way, there is one web ((23)1), weight 4 · 6 = 24.
    - The other way there are two: ((12)3), weight 1 · 9 = 9, and ((13)2), weight 5 · 3 = 15. Total 24.
-   - The second web is the "fully connected network" GLMS mention there. Multiplying vertex factors along the first web alone (9) would be wrong, as they say. The sum over webs is right. This is `test_T16_glms_side_comment`.
+   - The second web is the additional connected network GLMS allude to there. Multiplying vertex factors along the first web alone (9) would be wrong, as they say. The sum over webs is right. This is `test_T16_glms_side_comment`.
 3. **Non-primitive edges are not a problem at the star.** For ≥ 3 plus legs some subset sum of the charges is always even: two primitive vectors that agree mod 2 have an even sum, and if all three nonzero classes mod 2 occur, they sum to 0 mod 2.
    - So GLMS's footnote-6 assumption (composites primitive) cannot hold for all composites.
    - At the star, webs with an edge of non-primitive charge occur at most sampled points for n ≥ 5.
