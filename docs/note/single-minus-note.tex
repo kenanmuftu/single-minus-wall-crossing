@@ -24,17 +24,17 @@
 \newcommand{\Lw}{Lw_{1+\infty}}
 \newcommand{\repo}{\href{https://github.com/kenanmuftu/single-minus-wall-crossing}{\texttt{single-minus-wall-crossing}}}
 
-\title{Single-minus graviton amplitudes are wall-crossing invariants\\ in all kinematics}
+\title{Single-minus graviton and gluon amplitudes are\\ wall-crossing invariants in all kinematics}
 \author{A working note of the open project \repo\\[4pt]
 \small Prepared by Claude (Anthropic) at the direction of the project maintainer, Kenan M\"uftu.\\
-\small \textbf{Not reviewed by a human expert.} Version of 29 November 2026.}
+\small \textbf{Not reviewed by a human expert.} Version of 30 November 2026.}
 \date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Guevara, Lupsasca, Skinner, Strominger and Weil (GLSSW) showed that single-minus graviton tree amplitudes are nonzero in half-collinear kinematics and gave a general formula, their (B11) \cite{GLSSW}. We identify that formula with standard objects of wall-crossing theory. (i) With one incoming graviton, in every chamber, the stripped amplitude $M_n$ equals the Euler characteristic of a moduli space of thin quiver representations, hence a Kontsevich--Soibelman coefficient and a tropical curve count, and $M_n\ge 1$. (ii) In \emph{all} kinematics, with any number of incoming gravitons, $M_n$ is a tropical count and the coefficient of a consistent scattering diagram whose initial lines point in all directions. B11 is a flow/Coulomb-branch-type decomposition of it. (iii) The Lie algebra of that diagram is the Poisson algebra of plane waves on one twistor fibre, which we read as the half-collinear restriction of $\Lw$. The $\Lw$ soft Ward identity that GLSSW \emph{assumed}, in the two-halves form implicit in their decay-region analysis and derived by GLMS for the matrix-theory index, holds for the amplitude itself, for a soft leg, in every chamber. Numerically, their soft bootstrap along straight paths does not reach every chamber, while wall-crossing consistency determines $M_n$ everywhere. The arguments are elementary given standard theorems; some are sketched. Each result is checked in exact arithmetic by code in the repository (up to $n=6$--$9$, depending on the statement), and the main ones were re-checked by independent AI agents with their own code.
+Guevara, Lupsasca, Skinner, Strominger and Weil (GLSSW) showed that single-minus graviton tree amplitudes are nonzero in half-collinear kinematics and gave a general formula, their (B11) \cite{GLSSW}. We identify that formula with standard objects of wall-crossing theory. (i) With one incoming graviton, in every chamber, the stripped amplitude $M_n$ equals the Euler characteristic of a moduli space of thin quiver representations, hence a Kontsevich--Soibelman coefficient and a tropical curve count, and $M_n\ge 1$. (ii) In \emph{all} kinematics, with any number of incoming gravitons, $M_n$ is a tropical count and the coefficient of a consistent scattering diagram whose initial lines point in all directions. B11 is a flow/Coulomb-branch-type decomposition of it. (iii) The Lie algebra of that diagram is the Poisson algebra of plane waves on one twistor fibre, which we read as the half-collinear restriction of $\Lw$. The $\Lw$ soft Ward identity that GLSSW \emph{assumed}, in the two-halves form implicit in their decay-region analysis and derived by GLMS for the matrix-theory index, holds for the amplitude itself, for a soft leg, in every chamber. Numerically, their soft bootstrap along straight paths does not reach every chamber, while wall-crossing consistency determines $M_n$ everywhere. (iv) For gluons, the colour-dressed single-minus amplitude is the coefficient of the same construction in the free current algebra, in every chamber. The graviton result, the double copy and the refined amplitude are its images under maps of Lie algebras. The arguments are elementary given standard theorems; some are sketched. Each result is checked in exact arithmetic by code in the repository (up to $n=6$--$9$, depending on the statement), and the main ones were re-checked by independent AI agents with their own code.
 \end{abstract}
 
 \section{Introduction and results}
@@ -45,10 +45,11 @@ In the half-collinear regime $\langle ij\rangle=0$ of Klein space, write $\tl_i=
 \item \textbf{One incoming graviton, every chamber} (Theorem~\ref{thm:one}). $M_n=\Vb=\chi(\mathcal M_Q^\theta)$, the Euler characteristic of the moduli of stable thin representations of the \emph{bracket quiver} ($\max(\br{i}{j},0)$ arrows $i\to j$, stability $\theta_i=\br{i}{P}$). By Reineke and Gross--Pandharipande--Siebert this is a Kontsevich--Soibelman coefficient and a tropical count. Also $M_n\ge1$, and in the decay chamber the Poincar\'e polynomial is $\prod_a[m_a]_q$, refining GLMS's $\prod_a m_a$.
 \item \textbf{All kinematics} (Theorem~\ref{thm:all}). For every generic configuration, $M_n=\Ntrop=c_P$, the coefficient of the ray $\mathbb R_{\ge0}P$ in the consistent completion of the lines $\mathbb R\,\tl_a$, which now point in all directions. B11 is the flow decomposition $F(L;\theta_+)$ of Proposition~\ref{prop:flow}; the same decomposition at any stability $\theta$ gives the local wall-crossing coefficient.
 \item \textbf{The $\Lw$ Ward identity} (Theorem~\ref{thm:ward}). For a soft plus leg $s$ (no wall is crossed as $\tl_s\to0$), GLSSW's identity holds for the amplitude in every chamber, in the two-halves form $M=\sum_{\br{s}{i}>0}\br{s}{i}M^{(i)}_{\hat s}=\sum_{\br{s}{i}<0}|\br{s}{i}|M^{(i)}_{\hat s}$. This form is implicit in GLSSW's decay-region proof and is derived for GLMS's index in any chamber by string-web wall crossing \cite[\S7]{GLMS}; our proof is the tropical version of the latter, applied to the amplitude through Theorem~\ref{thm:all}. The algebra can be read as the half-collinear restriction of $\Lw$ (\S\ref{sec:lw}). Along straight soft paths, soft recursion plus chamber analyticity misses some sampled chambers from $n=5$ on, and most surrounding ones from $n=6$ on, while wall-crossing consistency determines $M_n$ everywhere.
+\item \textbf{Gluons} (Theorem~\ref{thm:gluon}). Put a free colour letter on each gluon and complete the lines $\mathbb R\,\tl_a$ in the free current algebra. The coefficient of each word is a colour-ordered single-minus gluon amplitude, in every chamber, so each colour-ordered amplitude is an ordered tropical count. Mapping colour to kinematics gives the graviton amplitude: the DDM double copy, which is Serrani--Skvortsov's \cite{SS}, holds in every chamber, and so does its refined version.
 \end{enumerate}
 The physics question left open is GLMS's: whether their index obeys the standard wall-crossing formula. If it does, results 1--2 give the index in every chamber.
 
-\paragraph{Credits.} The spanning-tree/root-cone form of the vertices is due to J.~Kehoe \cite{Kehoe}. Lemma~\ref{lem:L1} and $M_n=\Vb$ are stated by GLSSW in one chamber, with an argument that uses only $\omega>0$ \cite{GLSSW}. The tropical/KS and quiver theorems used are those of \cite{GPS,Reineke,Weist,RW}. The identification of $M_n$ with quiver, KS and tropical invariants, positivity in all one-incoming chambers, the refined decay formula, the all-kinematics theorem, and a proof of the Ward identity for the amplitude in all chambers were not found in the literature (searches through 29 Nov 2026, logged in the repository). The two-halves form of that identity is in \cite[App.~C]{GLSSW} (decay region) and \cite[\S7]{GLMS} (for the index, any chamber).
+\paragraph{Credits.} The spanning-tree/root-cone form of the vertices is due to J.~Kehoe \cite{Kehoe}. Lemma~\ref{lem:L1} and $M_n=\Vb$ are stated by GLSSW in one chamber, with an argument that uses only $\omega>0$ \cite{GLSSW}. The tropical/KS and quiver theorems used are those of \cite{GPS,Reineke,Weist,RW}. The identification of $M_n$ with quiver, KS and tropical invariants, positivity in all one-incoming chambers, the refined decay formula, the all-kinematics theorem, and a proof of the Ward identity for the amplitude in all chambers were not found in the literature (searches through 29 Nov 2026, logged in the repository). The two-halves form of that identity is in \cite[App.~C]{GLSSW} (decay region) and \cite[\S7]{GLMS} (for the index, any chamber). For gluons, the recursion is GLSSW's \cite{GLSSWg}, chamber constancy and the jump law are Guevara's \cite{Gknots}, and the double copy is Serrani--Skvortsov's \cite{SS}. The free-algebra statement, the ordered tropical count and the refined double copy outside one-incoming kinematics were not found.
 
 \section{Setup}\label{sec:setup}
 \paragraph{Vertices and B11.} For blocks $b_1,\dots,b_m\in\mathbb R^2$ and a Cayley tree $T$ on $\{1,\dots,m\}$, removing an edge $e=(u,v)$ splits the vertices into $A_e\ni u$ and $B_e\ni v$. Write $p_X$ for the sum of the blocks in $X$. Following \cite[(30)--(32)]{GLSSW}, set
@@ -131,7 +132,7 @@ We claim $\Omega(S;x)=F(S;\theta(x))$, and argue by induction on $|S|$. Along $\
 Finally, $\Ntrop=c_P$ for lines in any directions by \cite[Thm.~2.8, Prop.~2.7]{GPS}. Equivalently, the deformed diagram is consistent, its only scatterings are the commutators at the points $x^\ast$, and its asymptotic diagram is the unique completion by outgoing rays.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{rem:all}
 (a) \emph{Half-plane reduction.} By $SL_2(\mathbb R)$ invariance, a half-plane configuration is one-incoming kinematics in disguise. There Lemma~\ref{lem:L1} gives $A(S)=0$ for $|S|\ge2$ and $M_n=\Vb$. In surrounding configurations the bracket quiver has an oriented cycle, and $M_n\ne\Vb$ at every one of several thousand sampled points.
 (b) Lemma~\ref{lem:L1} is the thin case of the triviality of attractor indices for quivers without oriented loops \cite{MPS}. Proposition~\ref{prop:flow} has the shape of the Coulomb branch and flow tree formulae \cite{MPS,AP,AB}, with the potential-free abelian index and constituent invariants $A(B)$ fixed at the attractor point. $A(B)\ne0$ requires $B$ to be surrounding.
 (c) The deformed diagrams are the affine 2D slices of the rank-$(n-1)$ consistent scattering diagram with initial walls $\theta_a=0$ and bracket $\det(\tl_a,\tl_b)$, that is, of the multilinear part of the cluster scattering diagram of the bracket form \cite{GHKK}. This standard reading is not used in the proofs, and a Donaldson--Thomas reading with a potential is not claimed.
@@ -143,7 +144,7 @@ Finally, $\Ntrop=c_P$ for lines in any directions by \cite[Thm.~2.8, Prop.~2.7]{
 \[
 \{e^{i[\mu\tl_a]},e^{i[\mu\tl_b]}\}=\det(\tl_a,\tl_b)\,e^{i[\mu(\tl_a+\tl_b)]},
 \]
-which is the Lie algebra of the tropical vertex group used in \S\ref{sec:all}. Theorem~\ref{thm:all} thus reads: \emph{$M_n$ is a structure constant of the consistent factorization of the gravitons' own plane-wave group elements.} Two caveats: plane waves live in a completion of $w_{1+\infty}$, and for real $\tl$ the charges span a higher-rank lattice (the setting of \cite{GHKK}). GLMS remark that one expects the gravity wall crossings to represent $\Lw$, which had not been shown, and ask whether the loop group can cross walls between chambers \cite[\S6 and \S7, fn.~7]{GLMS}. In the reading above, the chamber structure is governed by the consistency of factorizations in the fibre algebra.
+which is the Lie algebra of the tropical vertex group used in \S\ref{sec:all}. Theorem~\ref{thm:all} thus reads: \emph{$M_n$ is a structure constant of the consistent factorization of the gravitons' own plane-wave group elements.} Two caveats: plane waves live in a completion of $w_{1+\infty}$, and for real $\tl$ the charges span a higher-rank lattice (the setting of \cite{GHKK}). GLMS remark that one expects the gravity wall crossings to represent $\Lw$, which had not been shown, and ask whether the loop group can cross walls between chambers \cite[\S6 and \S7, fn.~7]{GLMS}. In the reading above, the chamber structure is governed by the consistency of factorizations in the fibre algebra. The gluon counterpart is in \S\ref{sec:gluons}.
 
 GLSSW's Ward identity \cite[(22)]{GLSSW} is, for a soft plus leg $s$,
 $M=\tfrac12\sum_{i\neq s}|\br{s}{i}|\,M^{(i)}_{\hat s}$. Here $i$ runs over the other plus legs and the minus leg $n$, $M^{(i)}_{\hat s}$ is the amplitude without $s$ and with $\tl_i\to\tl_i+\tl_s$ (no shift for $i=n$), and $\br{s}{n}=-\br{\tl_s}{P}$. In the decay region, GLSSW's proof shows that the terms with $\br{s}{i}>0$ and those with $\br{s}{i}<0$ each sum to $M$ \cite[(C12), (C18)--(C19)]{GLSSW}. GLMS derive the same two-halves form for their index in any chamber, by sweeping the soft string across the string web, and point out that it is implicit in GLSSW \cite[\S7, (7.4)--(7.8)]{GLMS}. Theorem~\ref{thm:ward} proves it for the amplitude itself.
@@ -181,12 +182,55 @@ $n$ & decay & one-incoming interior & half-plane, mixed $\omega$ & surrounding\\
 
 From $n=5$ on some sampled points are unreachable this way, and at $n=6,7$ most surrounding ones are. $M_n$ is nonetheless determined there by Theorem~\ref{thm:all}. In the reading above, $\Lw$ fixes the amplitude in general kinematics at the level of the group's consistency, not by soft recursion alone. That sentence is an interpretation. Non-straight paths have not been tested.
 
+\section{Gluons}\label{sec:gluons}
+\paragraph{The gluon formula.} GLSSW's gluon paper gives the colour-ordered single-minus amplitude in all half-collinear kinematics \cite[(18)--(22), (B11)]{GLSSWg}. Put the minus leg last. A \emph{word} $w$ is an ordering of a set of plus legs, and a composition $\pi$ of $w$ cuts it into consecutive blocks $b_1,\dots,b_m$, identified with their momenta. Set
+\[
+V(\pi)=\prod_{j=1}^{m-1}\operatorname{sg}\br{b_j}{b_{j+1}}\;\Theta\!\Big(-\tfrac{[b_1+\dots+b_j,\;b_{j+1}+\dots+b_m]}{\br{b_j}{b_{j+1}}}\Big),
+\]
+with $\Vb(\pi)$ the same with $+$ and $V=\Vb=1$ for one block. Let $\bar A(w)=1$ for $|w|=1$, $\bar A(w)=0$ for $|w|=2$, and otherwise $\bar A(w)=-\sum_{|\pi|\ge2}V(\pi)\prod_{B\in\pi}\bar A(B)$; GLSSW sum over at least three blocks, which is the same because two-block vertices vanish. Then
+\[
+A(w,n)=-\sum_{\pi}(V-\Vb)(\pi)\prod_{B\in\pi}\bar A(B).
+\]
+This is B11 with compositions in place of set partitions, and one signed path in place of the Cayley trees.
+
+\paragraph{The free scattering diagram.} Put a free letter $T_a$ on each plus leg and work in the current algebra $\mathfrak h=\mathrm{Lie}(T_1,\dots,T_k)\otimes\mathbb C[\mathbb R^2]$, with $[x\,e_u,y\,e_v]=[x,y]\,e_{u+v}$, multilinearly (each letter at most once). Use the conventions of \S\ref{sec:setup} with $t_ae_{\tl_a}$ replaced by $T_a$: the line $\mathbb R\,\tl_a$ acts by $\exp(\pm T_a)$, and the outgoing ray $\mathbb R_{\ge0}m_S$ carries $\exp(C_S)$, where $C_S$ is a multilinear Lie polynomial in $\{T_a\}_{a\in S}$. Read physically, $T_a$ is a colour generator and $e_u$ a plane wave on the twistor fibre, so $\mathfrak h$ plays the role of the $S$-algebra, as the Poisson algebra of \S\ref{sec:lw} does for gravitons.
+
+\begin{theorem}\label{thm:gluon}
+For every generic configuration and any signs of $\omega$,
+\[
+C_L=\sum_{w}A(\rho w,n)\;w ,
+\]
+where $w$ runs over the orderings of $L$ and $\rho$ reverses a word. So each colour-ordered amplitude is a coefficient of $C_L$; by GLSSW's reflection identity, equivalently $C_L=(-1)^n\sum_wA(w,n)\,w$.
+\end{theorem}
+That $C_L$ is a Lie element is the Kleiss--Kuijf relations \cite{KK}. In the left-normed comb basis with first letter $x$, its coefficients are the DDM amplitudes $(-1)^nA(x,\sigma,n)$ \cite{DDM}.
+
+\begin{proof}[Proof sketch]
+The steps are those of Theorem~\ref{thm:all}, with Euler characteristics replaced by signed path counts and multiplicities by commutators.
+(1)~For a composition $\pi=(B_1,\dots,B_m)$ and a stability $\theta$, let $\chi_\theta(\pi)=\prod_j\operatorname{sg}\br{m_{B_j}}{m_{B_{j+1}}}$ if, for every $j$, $\theta<0$ on the side that edge $j$'s arrow points into (the suffix if $\br{m_{B_j}}{m_{B_{j+1}}}>0$, otherwise the prefix), and $0$ otherwise. Then $\chi_{\theta_+}=\Vb$ and $\chi_{\theta_-}=V$. So $F_w(S;\theta)=\sum_\pi\chi_\theta(\pi)\prod_B\bar A(B)$ gives $F_w(S;\theta_+^S)=A_S(w)$ and $F_w(S;\theta_-^S)=0$, as in Proposition~\ref{prop:flow}.
+(2)~\emph{Free jump rule.} As $\theta(B_1)$ crosses $0$ upward, $F(S;\cdot)=\sum_wF_w\,w$ jumps by $[F(B_1),F(B_2)]$. Only $w=w_1w_2$ or $w_2w_1$ can change, and the vertex signs cancel against gain or loss, giving $+F_{w_1}F_{w_2}$ and $-F_{w_2}F_{w_1}$.
+(3)~Two walls $X,Y$ with disjoint letters, the charge of $Y$ counterclockwise of that of $X$, scatter into one ray carrying $[X,Y]$; higher commutator terms repeat a letter.
+(4)~In the deformed diagram, the element $\Omega(S;x)$ of the class-$S$ walls through $x\in\ell_S$ equals $\rho F(S;\theta(x))$, by the induction of Theorem~\ref{thm:all}. The asymptotic diagram then gives $C_L=\rho F(L;\theta_+)$.
+\end{proof}
+
+\paragraph{Consequences.} Consistent completion is functorial in the Lie algebra: a homomorphism sending $T_a$ to an element of degree $\tl_a$ maps $C_S$ to the coefficients of the completion with those initial elements.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Double copy.} $T_a\mapsto e_{\tl_a}$ in the Poisson algebra gives, by Theorem~\ref{thm:all},
+\[
+M_n=\sum_{\sigma}A(x,\sigma,n)\prod_{j=1}^{n-2}\br{P_j}{\tl_{\sigma_j}},\qquad P_j=\tl_x+\tl_{\sigma_1}+\dots+\tl_{\sigma_{j-1}},
+\]
+in every chamber. This DDM double copy is due in substance to Serrani--Skvortsov, who derive it for all self-dual theories \cite{SS}; here it is a corollary of Theorem~\ref{thm:gluon}.
+\item \emph{Refined.} With $[m]_t=(t^m-t^{-m})/(t-t^{-1})$, the quantum torus $[\hat e_u,\hat e_v]=[\det(u,v)]_t\,\hat e_{u+v}$ gives the same sum with $[\,\cdot\,]_t$ applied to each bracket. This is the refined amplitude of Remark~\ref{rem:all}(d), in every chamber. The refinement is local at tropical vertices: replacing each Cayley-edge weight $|\br{u}{v}|$ in B11 by $[|\br{u}{v}|]_t$ does not give it (0 of 24 points).
+\item \emph{Ordered tropical count.} Expand $C_L$ tree by tree. Each tropical curve contributes $\pm1$ to the colour orders that read it as a planar tree, and $0$ to the others. So each colour-ordered amplitude is a signed count of compatible curves, with orientation signs in place of Mikhalkin multiplicities.
+\item \emph{Moyal (unchecked).} The Moyal bracket of plane waves is $\tfrac2\hbar\sin(\tfrac\hbar2)\,[\det]_t$ at $t=e^{i\hbar/2}$. So Serrani--Skvortsov's reduction, applied to Moyal-deformed self-dual gravity \cite{BHS}, would give $\big(\tfrac2\hbar\sin\tfrac\hbar2\big)^{n-2}$ times the refined amplitude.
+\end{itemize}
+GLSSW expect their gluon results to transform under the $S$-algebra \cite{GLSSWg}. Guevara proved chamber constancy and the jump $\pm A_LA_R$ at walls \cite{Gknots}; step~(2) is the algebraic form of that law.
+
 \section{Verification}
 All checks use exact rational arithmetic. The code, tests (run in CI) and reference values are in the repository; the claims ledger \texttt{CLAIMS.md} records each status.
 
 \begin{center}\small
-\begin{tabular}{@{}lll@{}}\toprule
-Check & Points & $n$\\\midrule
+\begin{tabular}{@{}p{0.58\textwidth}p{0.3\textwidth}l@{}}\toprule
+Check (gravitons) & Points & $n$\\\midrule
 $\chi=\Vb$, one incoming (four methods, independent agent) & about 6{,}300 & 3--9\\
 $M_n=\Vb=c_P=\Ntrop$, one incoming & CI tests and earlier runs & ${\le}\,7$\\
 $M_n=c_P$, lines in all directions & about 1{,}100 & 4--9\\
@@ -199,15 +243,26 @@ $GL_2$ scaling $|\det g|^{n-2}$ & 180 & 4--6\\\bottomrule
 \end{tabular}
 \end{center}
 
-Independent AI agents re-derived the main results with their own code; for Theorems~\ref{thm:all} and \ref{thm:ward} they worked from the definitions without reading the repository's code. They found no counterexample, confirmed the proof mechanisms term by term, and reported gaps, which are corrected in this version. No human expert has reviewed this note.
+\begin{center}\small
+\begin{tabular}{@{}p{0.58\textwidth}p{0.3\textwidth}l@{}}\toprule
+Check (gluons, \S\ref{sec:gluons}) & Points & $n$\\\midrule
+Theorem~\ref{thm:gluon}, all orderings & 387 (107{,}280 orderings) & 4--8\\
+\quad independent agent & 1{,}400 (146{,}860 orderings) & 3--7\\
+Double copy (\S\ref{sec:gluons}) & 387; independent 813 & 4--8\\
+Refined double copy & 330; independent 180 & 4--6\\
+$\Omega=\rho F$ in the gluon proof (independent agent) & 10{,}458 & 4--7\\\bottomrule
+\end{tabular}
+\end{center}
+
+Independent AI agents re-derived the main results with their own code; for Theorems~\ref{thm:all}, \ref{thm:ward} and \ref{thm:gluon} they worked from the definitions without reading the repository's code. They found no counterexample, confirmed the proof mechanisms term by term, and reported gaps, which are corrected in this version. No human expert has reviewed this note.
 
 \section{Open questions}
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
 \item \textbf{Physics (GLMS).} Does the matrix-theory index obey the standard wall-crossing formula with these initial data? If so, Theorems~\ref{thm:one} and \ref{thm:all} give it in every chamber.
 \item \textbf{Positivity.} Is $M_n\ge1$ in surrounding configurations? Every sampled point has $M_n\ge1$.
-\item \textbf{Refinement.} A full proof of the refined version, and whether it matches Moyal-deformed self-dual gravity \cite{BHS}.
+\item \textbf{Refinement.} A full proof of the refined version, and a direct check of the Moyal prediction of \S\ref{sec:gluons} \cite{BHS}.
 \item \textbf{Soft bootstrap.} Do soft paths that are not straight lines reach every chamber?
-\item \textbf{Gluons.} The analogous statements for single-minus gluon amplitudes \cite{GLSSWg,Gknots}.
+\item \textbf{Gluons.} Is Theorem~\ref{thm:gluon} known in another language, such as Hall algebras or a noncommutative tropical vertex? Do Guevara's Catalan numbers in star kinematics \cite{Gknots} follow from the ordered tropical count?
 \item \textbf{Twistor origin.} Is Theorem~\ref{thm:all} a half-collinear shadow of Penrose's nonlinear-graviton gluing by fibrewise canonical transformations?
 \end{enumerate}
 
@@ -233,5 +288,8 @@ Independent AI agents re-derived the main results with their own code; for Theor
 \bibitem{Bousseau} P.~Bousseau, \emph{The quantum tropical vertex}, arXiv:1806.11495.
 \bibitem{AMS} T.~Adamo, L.~Mason, A.~Sharma, \emph{Celestial $w_{1+\infty}$ symmetries from twistor space}, arXiv:2110.06066.
 \bibitem{BHS} W.~Bu, S.~Heuveline, D.~Skinner, \emph{Moyal deformations, $W_{1+\infty}$ and celestial holography}, arXiv:2208.13750.
+\bibitem{SS} M.~Serrani, E.~Skvortsov, \emph{Amplitudes in self-dual (higher-spin) theories}, arXiv:2604.24873.
+\bibitem{DDM} V.~Del Duca, L.~J.~Dixon, F.~Maltoni, \emph{New color decompositions for gauge amplitudes at tree and loop level}, Nucl.\ Phys.\ B 571 (2000) 51--70, arXiv:hep-ph/9910563.
+\bibitem{KK} R.~Kleiss, H.~Kuijf, \emph{Multi-gluon cross-sections and five jet production at hadron colliders}, Nucl.\ Phys.\ B 312 (1989) 616--644.
 \end{thebibliography}
 \end{document}
