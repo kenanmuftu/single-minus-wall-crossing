@@ -17,4 +17,4 @@ Output on 29 Nov 2026:
 
 This meets T-07's acceptance criterion: at least 200 random generic points, each checked over all orderings, from a fixed seed.
 
-**AI-use note.** The code, the proof and this note were written by Claude (Anthropic). All checks are exact. An independent agent re-check is recorded in docs/gluons.md once it finishes. No human expert has reviewed the proof.
+**AI-use note.** The code, the proof and this note were written by Claude (Anthropic). All checks are exact. An independent AI agent re-checked the underlying claim T13 with its own code (1,400 points, 146,860 orderings; see docs/gluons.md §6), but did not re-run this script. No human expert has reviewed the proof.

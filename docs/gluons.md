@@ -3,7 +3,8 @@
 **Status.**
 - Claim T13 has a proof built on the same steps as T7 (docs/several-incoming.md), with exact checks for n = 3–8 in every configuration type.
 - T14 and T15 follow from T13 by naturality, and are checked numerically.
-- No human expert has reviewed any of it. An independent re-check is under way (see the end of this document).
+- An independent AI agent re-derived everything from the papers' definitions, without reading our code. It found no counterexample and judged the proof sound given the cited standard results (§6). Its five minor gaps are fixed in this version.
+- No human expert has reviewed any of it.
 
 ## Summary
 GLSSW's gluon paper (arXiv:2602.12176) gives a recursion for the colour-ordered single-minus gluon amplitude in all half-collinear kinematics (their eqs. 18–22 and B11), and a closed form in the one-incoming region R₁ (eq. 39). Guevara (arXiv:2610.10673) showed that the amplitude is constant in chambers, that it jumps by ±A_L A_R at walls, and that it has a knot-theoretic state sum.
@@ -25,6 +26,7 @@ What this document adds:
   V̄ is the same with +. V = V̄ = 1 for a single block.
 - **Preamplitudes** (their eqs. 18–19, compositions in place of their ordered partitions): Ā(w) = 1 for |w| = 1, 0 for |w| = 2, and otherwise
   Ā(w) = −Σ_{π ⊢ w, |π| ≥ 2} V(π) ∏_{B∈π} Ā(B).
+  GLSSW sum over at least three parts. Including two parts changes nothing, because a two-block vertex vanishes identically: V(b₁b₂) = sg[b₁b₂] Θ(−1) = 0.
 - **Amplitude** (their eq. B11, minus leg last):
   A(w, n) = −Σ_{π ⊢ w} (V − V̄)(π) ∏_{B∈π} Ā(B).
 - **Code.** `smwc.colour.gluon_general(order, lt)`. In R₁ it equals their closed form (eq. 39), i.e. `smwc.gluon.gluon_amplitude` (test `test_gluon_general_matches_one_incoming_formula`).
@@ -69,7 +71,7 @@ This is the A_m-quiver (path) version of χ_θ(Q_π) in T9, with one arrow per e
   F(S; ·) jumps by [F(B₁), F(B₂)] = F(B₁)F(B₂) − F(B₂)F(B₁),
 
 with F(B_i) = F(B_i; θ|_{B_i}).
-- *Proof.* A path changes only if exactly one of its edges separates B₁ from B₂. Then w = w₁w₂ or w = w₂w₁ with set(w_i) = B_i, and π = π₁|π₂. The other edges' conditions are those of the restricted paths, since the two differ by θ(B₂) → 0.
+- *Proof.* A path changes only if exactly one of its edges separates B₁ from B₂. Then w = w₁w₂ or w = w₂w₁ with set(w_i) = B_i, and π = π₁|π₂. Each other edge's condition is that of the restricted path: the side it points into differs from the restricted side by all of B₁ or all of B₂, whose θ vanishes on the wall. F(B_i) is evaluated on the wall θ(B₁) = 0, where θ|_{B_i} is a stability.
 - Let w = w₁w₂ and let the crossing edge be (b, b′) with b ∈ π₁.
   - If [b b′] > 0, the arrow points into B₂. The condition θ(B₂) < 0 switches on, and the path is gained with sign sg = +1.
   - If [b b′] < 0, the arrow points into B₁. The condition switches off, and the path is lost with sign −sg = +1.
@@ -81,7 +83,12 @@ with F(B_i) = F(B_i; θ|_{B_i}).
 - *Proof.* Order the five rays counterclockwise and solve exp(−Y)exp(−X)exp(Y)exp(Z)exp(X) = 1. To multilinear order, Z = [X, Y]. All higher BCH terms repeat a letter and vanish.
 - If the letter sets meet, the commutator vanishes and nothing is added.
 
-**Deformed diagram and induction.** Choose generic offsets c_a and lines ℓ_a = {θ_a(x) := [λ̃_a x] + c_a = 0}. As in T7, every class-T wall lies on ℓ_T = {Σ_{a∈T} θ_a = 0}. By Lemma G3 the diagram generated from the ℓ_a by local scatterings is consistent: with generic offsets, every joint is a crossing of exactly two walls.
+**Deformed diagram and induction.** Choose generic offsets c_a and lines ℓ_a = {θ_a(x) := [λ̃_a x] + c_a = 0}. As in T7, every class-T wall lies on ℓ_T = {Σ_{a∈T} θ_a = 0}.
+- **Crossing convention.** A class-T wall with element X acts by exp(X) when crossed from θ_T > 0 to θ_T < 0. For the undeformed diagram this is §2's convention: crossing the ray +m_T counterclockwise decreases θ_T. This is what makes the asymptotic diagram below match §2.
+- **Consistency.** Take the offsets generic in T7's sense: every coincidence condition is a nontrivial linear form in c. Then at every joint at most one pair of walls has disjoint letter sets, and there Lemma G3 adds the commutator ray.
+  - Every other wall at the joint shares a letter with each of the others. Its products with them vanish, so it commutes with everything there, to multilinear order.
+  - Such spectator walls do occur. Since ℓ_{B₁}, ℓ_{B₂} and ℓ_S always meet in one point, class-S rays born at earlier splits of S pass through the later points x*. Walls whose letter sets overlap also cross.
+  - So the diagram generated from the ℓ_a by Lemma G3 is consistent.
 - Let Ω(S; x) be the total element of the class-S walls through x ∈ ℓ_S. Code: `smwc.colour.ordered_trop`.
 - **Claim.** Ω(S; x) = ρ F(S; θ(x)). Argue by induction on |S|.
   - Far toward −m_S both sides are 0. Ω has no wall there; F vanishes because θ(x) has the signs of θ₋^S (Proposition G1).
@@ -94,18 +101,18 @@ with F(B_i) = F(B_i; θ|_{B_i}).
 - **Checks of each step.**
   - Proposition G1 and Lemma G2 are finite combinatorics.
   - The identity Ω = ρF was tested at random (S, c, x) (test `test_T13_deformed_free_diagram_equals_gluon_flow`).
-  - The orientation in Lemma G3 was confirmed independently: the other orientation fails at k = 4.
+  - The orientation in Lemma G3 was also confirmed numerically: with the opposite orientation, Ω(L; far) ≠ C_L at n = 5.
 
 ## 5. Consequences
 **Naturality.** Let f : Lie(T) → 𝔤 be a Lie homomorphism into an ℝ²-graded Lie algebra, with f(T_a) of degree λ̃_a. Then the consistent completion of the lines carrying f(T_a) has coefficients f(C_S). The image of a consistent factorization is consistent, and completions are unique.
 - **T14 (gravity).** Take 𝔤 to be the Poisson algebra of T7: f(T_a) = e_{λ̃_a}, with [e_u, e_v] = det(u, v) e_{u+v}. By T7, f(C_L) = M_n. Writing C_L in the comb basis with first letter x gives
   M_n = Σ_σ A(x, σ, n) ∏_{j=1}^{n−2} [P_j λ̃_{σ_j}],  P_j = λ̃_x + λ̃_{σ_1} + … + λ̃_{σ_{j−1}},
   in every chamber. The DDM double copy is known in substance: Serrani–Skvortsov (arXiv:2604.24873, eqs. 4.13 and 4.28; four-point check in eq. 4.40). Code: `smwc.colour.dc_image`.
-- **T15 (refined).** Take the quantum torus instead, ê_u = x^u/(q^{1/2} − q^{−1/2}), with [ê_u, ê_v] = [det(u, v)]_q ê_{u+v}. Multilinearly, the quantum dilogarithm on each line is exp(t_a ê_{λ̃_a}). So the refined coefficient is the same sum with [·]_q in place of [·]. It is the Block–Göttsche refined count (Filippini–Stoppa; Bousseau), and it equals T10's `refined_amplitude` at every tested point.
-- **Moyal remark (not checked independently).** The Moyal bracket of plane waves is (2/ℏ) sin(ℏ det/2) = (2/ℏ) sin(ℏ/2) · [det]_q with q = e^{iℏ}. Serrani–Skvortsov's DDM reduction applies to any self-dual theory with a kinematic Lie algebra.
-  - Applied to Moyal-deformed self-dual gravity (Bu–Heuveline–Skinner), it would give single-minus amplitudes ((2/ℏ) sin(ℏ/2))^{n−2} × (refined amplitude at q = e^{iℏ}).
+- **T15 (refined).** Take the quantum torus instead, with t = q^{1/2} and ê_u = x^u/(t − t^{−1}). Then [ê_u, ê_v] = [det(u, v)]_t ê_{u+v}, where [m]_t = (t^m − t^{−m})/(t − t^{−1}) is the symmetric quantum integer (`smwc.tropical.qnum`). It equals t^{−(m−1)}(1 + q + … + q^{m−1}), the glossary's [m]_q up to a power of t. Multilinearly, the quantum dilogarithm on each line is exp(ê_{λ̃_a}). So the refined coefficient is the same sum with [·]_t in place of [·]. It is the Block–Göttsche refined count (Filippini–Stoppa; Bousseau), and it equals T10's `refined_amplitude` at every tested point.
+- **Moyal remark (not checked independently).** The Moyal bracket of plane waves is (2/ℏ) sin(ℏ det/2) = (2/ℏ) sin(ℏ/2) · [det]_t with t = e^{iℏ/2}. Serrani–Skvortsov's DDM reduction applies to any self-dual theory with a kinematic Lie algebra.
+  - Applied to Moyal-deformed self-dual gravity (Bu–Heuveline–Skinner), it would give single-minus amplitudes ((2/ℏ) sin(ℏ/2))^{n−2} × (refined amplitude at t = e^{iℏ/2}).
   - This bears on the note's open question about Moyal deformations. It has not been checked against a direct Moyal computation.
-  - The refinement is local at **tropical vertices**, not at the Cayley-tree edges of B11. Replacing each edge weight |[uv]| in B11 by the quantum integer [|[uv]|]_q does **not** give the refined amplitude: 0 of 24 points agree at n = 4, 5 (t = 2), in all three configuration types (`tools/edge_substitution.py`). So a Moyal version of GLSSW's tree formula cannot be obtained edge by edge. This is expected: the DDM ladder ∏_j [P_j λ̃_{σ_j}] expands into a sum over trees with one bracket per edge because each bracket is linear in P_j, and quantum brackets are not linear.
+  - The refinement is local at **tropical vertices**, not at the Cayley-tree edges of B11. Replacing each edge weight |[uv]| in B11 by the quantum integer [|[uv]|]_t does **not** give the refined amplitude: 0 of 24 points agree at n = 4, 5 (t = 2), in all three configuration types (`tools/edge_substitution.py`). So a Moyal version of GLSSW's tree formula cannot be obtained edge by edge. This is expected: the DDM ladder ∏_j [P_j λ̃_{σ_j}] expands into a sum over trees with one bracket per edge because each bracket is linear in P_j, and quantum brackets are not linear.
 
 **Ordered tropical count (T-07).** Expand C_L = Ω(L; far) tree by tree. Each tropical curve Γ (a binary tree with charges) contributes the nested commutator in which every vertex brackets [clockwise child, counterclockwise child].
 - The coefficient of a word w is ±1 if w reads Γ as a planar tree (each vertex's two subtrees occupy adjacent intervals). Its sign is (−1)^{number of vertices read counterclockwise-first}. Otherwise the coefficient is 0.
@@ -121,6 +128,21 @@ with F(B_i) = F(B_i; θ|_{B_i}).
 | Ω(L; far) = C_L | 54 (scratch), plus CI | 4–6 | all agree; the other orientation fails at n = 5 |
 | T14: dc_image(C_L) = M_n (B11); also the explicit DDM sum with `gluon_general` | 387 points; 27 | 4–8 | all agree |
 | T15: refined image = `refined_amplitude`, t = 2, 5/3, 3/2 | 330 points | 4–6 | all agree |
+
+**Independent re-check (AI agent, 30 Nov 2026).** The agent read only this document, docs/several-incoming.md, the glossary and the two GLSSW papers. It wrote its own exact code: the gluon recursion, the graviton recursion and literal B11, the free completion, direct Poisson and quantum-torus completions, and the deformed diagram.
+- **Gluon recursion.** It matches eq. 39 in R₁ (130 points, 3,440 orderings) and GLSSW's explicit eqs. 29–32 (440 points, every type).
+- **T13.** 1,400 points, every type (no surrounding configurations exist at n = 3), 146,860 orderings at n = 3–7, all agree. At n = 7 surrounding points take values up to ±5. Every sub-class C_S also agrees with A_S.
+- **T14.** 813 points, n = 4–7, all agree. Four independent computations coincide at each: two choices of x, B11, the DDM sum, and a direct Poisson completion.
+- **T15.** 180 points, n = 4–6, t = 2 and 3/2, against two direct quantum-torus completions.
+- **Proof steps.**
+  - Proposition G1 on 291,024 word/composition pairs.
+  - Lemma G2 at 464 random walls, surrounding cases included, with every sign redone by hand.
+  - Lemma G3 in 600 tests: the opposite orientation fails.
+  - 99 deformed diagrams verified consistent by an exact loop product.
+  - Ω = ρF at 10,458 points, and Ω(S; far) = C_S for 1,743 classes.
+- **Verdict.** "Prop. G1, Lemma G2, Lemma G3, the induction Ω = ρF and the asymptotic step are all sound."
+- **Gaps.** It listed five minor gaps: the joint types, the crossing convention, the wording of G2, GLSSW's "≥ 3 parts", and the [·]_q notation. All are fixed above.
+- **Not checked by the agent.** The pairing with T_n, the Moyal remark (the sine identity was confirmed), O4, and the T-07 count.
 
 Scripts: `tools/check_gluons.py --seed 11 --plan 3:40,4:40,5:30 --refined-max 5` and `--seed 12 --plan 6:15,7:4 --refined-max 0` reproduce the large rows (about 1 and 6 minutes). `tests/test_claims.py` has the CI versions (T13–T15) and `contrib/claude/T-07/check.py` the T-07 acceptance run (300 points, 11,460 orderings).
 
