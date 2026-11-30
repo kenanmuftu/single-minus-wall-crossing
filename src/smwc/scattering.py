@@ -8,9 +8,10 @@ ks_all_directions(vecs)
     solved degree by degree through the faithful action on functions z^(m_T + w).  Returns c_{all legs}, the
     coefficient on the ray of P; in a half-plane it equals smwc.ks.ks_coefficient.
 
-local_wall_function(vecs, S, offsets, x)
+local_wall_function(vecs, S, offsets, x, refine=None)
     The deformed diagram with lines {theta_a(x) = [l_a x] + c_a = 0}: total Mikhalkin multiplicity of tropical
     curves of class S whose outgoing root ray contains the point x (x must lie on the line theta(S)(x) = 0).
+    With refine=t: Block-Goettsche multiplicities [m]_t (claim T10).
 
 half_plane(vecs)
     True iff the vectors lie in an open half-plane.  Otherwise the configuration is "surrounding".
@@ -161,9 +162,10 @@ def _solve(A, b):
     return [M[i][n] / M[i][i] for i in range(n)]
 
 
-def local_wall_function(vecs, S, offsets, x):
+def local_wall_function(vecs, S, offsets, x, refine=None):
     """vecs: list of 2-vectors (legs 0..k-1); S: iterable of leg indices; offsets: c_a for every leg in S; x: a point
-    with sum_{a in S} ([l_a x] + c_a) = 0.  Returns Omega(S; x)."""
+    with sum_{a in S} ([l_a x] + c_a) = 0.  Returns Omega(S; x).  With refine=t: Block-Goettsche weights [m]_t
+    instead of m (the refined local wall function Omega_t(S; x))."""
     S = sorted(S)
     lt = {a: (F(vecs[a][0]), F(vecs[a][1])) for a in S}
     c = {a: F(offsets[a]) for a in S}
@@ -221,7 +223,8 @@ def local_wall_function(vecs, S, offsets, x):
         if s < 0:
             continue
         mult = 1
-        for (t, _) in verts:
-            mult *= abs(_br(charge(t[0]), charge(t[1])))
+        for (tt, _) in verts:
+            m = abs(_br(charge(tt[0]), charge(tt[1])))
+            mult *= m if refine is None else (F(refine) ** m - F(refine) ** (-m)) / (F(refine) - 1 / F(refine))
         tot += mult
     return tot

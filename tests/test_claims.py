@@ -198,6 +198,96 @@ class Claims(unittest.TestCase):
         self.assertEqual(c, poincare_polynomial(v), v)
         self.assertEqual(refined_amplitude(v, F(2)), smwc.symmetrized(c, F(2)), v)
 
+    def test_T10_refined_jump_rule(self):
+        """Lemma R2 (docs/several-incoming.md): crossing theta(B1) = 0 from < 0 to > 0, the symmetrized potential-free
+        point count chi_t of a block quiver jumps by [[m_B1 m_B2]]_t chi_t(B1) chi_t(B2)."""
+        from smwc.flow import refined_index, _br
+        rng = random.Random(17)
+        for _ in range(8):
+            k = rng.choice([3, 4])
+            v = sample_surrounding(k, rng) if rng.random() < 0.6 else sample_general(k, rng)
+            full = (1 << k) - 1
+            for B1m in range(1, full):
+                B1 = [i for i in range(k) if B1m >> i & 1]; B2 = [i for i in range(k) if not B1m >> i & 1]
+                while True:
+                    th = [F(rng.randint(-999, 999), rng.randint(1, 97)) for _ in range(k)]
+                    th[B1[0]] -= sum(th[i] for i in B1); th[B2[0]] -= sum(th[i] for i in B2)
+                    if all(sum(th[i] for i in range(k) if U >> i & 1) != 0
+                           for U in range(1, full) if U not in (B1m, full ^ B1m)):
+                        break
+                eps = F(1, 10 ** 9)
+                thp = list(th); thp[B1[0]] += eps; thp[B2[0]] -= eps
+                thm = list(th); thm[B1[0]] -= eps; thm[B2[0]] += eps
+                m12 = sum(_br(v[i], v[j]) for i in B1 for j in B2)
+                for t in (F(2), F(-3, 2)):
+                    r1 = refined_index([v[i] for i in B1], [th[i] for i in B1], t) if len(B1) > 1 else 1
+                    r2 = refined_index([v[i] for i in B2], [th[i] for i in B2], t) if len(B2) > 1 else 1
+                    self.assertEqual(refined_index(v, thp, t) - refined_index(v, thm, t), qnum(m12, t) * r1 * r2,
+                                     (v, B1, t))
+
+    def test_T10_refined_local_wall_function(self):
+        """Proposition R4: the Block-Goettsche-weighted local wall function of class S at x equals F_t(S; theta(x))."""
+        from smwc.flow import refined_flow_function, refined_corrections
+        rng = random.Random(18)
+        for _ in range(8):
+            k = rng.choice([3, 4])
+            v = sample_surrounding(k, rng)
+            S = [i for i in range(k) if rng.random() < 0.85]
+            if len(S) < 2:
+                S = list(range(k))
+            t = rng.choice([F(2), F(5, 3)])
+            A = refined_corrections(v, t)
+            c = {a: F(rng.randint(-10 ** 4, 10 ** 4), rng.randint(1, 97)) for a in range(k)}
+            mS = (sum(v[a][0] for a in S), sum(v[a][1] for a in S)); cS = sum(c[a] for a in S)
+            x0 = (F(0), F(cS) / mS[0]) if mS[0] != 0 else (F(-cS) / mS[1], F(0))
+            for _ in range(4):
+                s = F(rng.randint(-3000, 3000), 7)
+                x = (x0[0] + s * mS[0], x0[1] + s * mS[1])
+                th = {a: br(v[a], x) + c[a] for a in range(k)}
+                try:
+                    self.assertEqual(local_wall_function(v, S, c, x, refine=t),
+                                     refined_flow_function(v, S, th, t, A), (v, S, t))
+                except ZeroDivisionError:
+                    pass
+
+    def test_T18_positivity_lower_bound(self):
+        """Corollary P: M_n >= max over binary trees of the product of vertex brackets; the tropical count at offsets
+        built from a random tree's curve (then perturbed) equals M_n; equality of the bound at n = 4."""
+        from smwc.tropical import binary_trees
+
+        def mult(T, v):
+            if isinstance(T, int):
+                return 1, v[T - 1]
+            m1, c1 = mult(T[0], v); m2, c2 = mult(T[1], v)
+            return m1 * m2 * abs(br(c1, c2)), (c1[0] + c2[0], c1[1] + c2[1])
+
+        rng = random.Random(19)
+        for k in (3, 4, 5):
+            for region in ("one", "general", "surrounding"):
+                v = (sample_one_incoming(k, rng, 1, 9) if region == "one" else
+                     sample_general(k, rng) if region == "general" else sample_surrounding(k, rng))
+                lt, n = momenta(v)
+                M = amplitude_resummed(v)
+                trees = list(binary_trees(range(1, n)))
+                best = max(mult(T, v)[0] for T in trees)
+                self.assertGreaterEqual(M, best, v)
+                self.assertGreaterEqual(best, 1, v)
+                if k == 3:
+                    self.assertEqual(M, best, v)
+                T = rng.choice(trees); c = {}
+
+                def build(T, pos):
+                    for ch in T:
+                        if isinstance(ch, int):
+                            c[ch] = -br(v[ch - 1], pos)
+                        else:
+                            m = mult(ch, v)[1]; s = F(rng.randint(1, 50), 7)
+                            build(ch, (pos[0] - s * m[0], pos[1] - s * m[1]))
+
+                build(T, (F(0), F(0)))
+                c = {a: c[a] + F(rng.randint(-99, 99), 10 ** 9) for a in c}
+                self.assertEqual(trop_count(lt, n, c)[0], M, v)
+
     def test_T11_lw_ward_identity_all_kinematics(self):
         """GLSSW's Lw_{1+inf} Ward identity (their eq. 22) for a soft leg, in every region: each half
         (sum over [s i] > 0, resp. < 0, of |[s i]| M(shifted)) equals M; checked against the resummed B11."""

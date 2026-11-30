@@ -12,15 +12,19 @@ For plus legs l_a (any signs of omega) and S a set of leg indices:
         than glssw.amplitude (n = 9 in about a minute).
   * potential_free_poincare(blocks, theta): point count over F_q of the potential-free thin moduli of the block
         quiver (any quiver, cycles allowed), as (coefficients in q, dimension), by connected support patterns;
-  * refined_amplitude(vecs, t): the same resummation with Vbar, V replaced by symmetrized potential-free Poincare
-        polynomials at theta_+ / theta_- (claim T10: equals the Block-Goettsche refined tropical count).
+  * refined_index(blocks, theta, t): chi_t, the symmetrized point count of the potential-free thin moduli;
+  * refined_corrections, refined_flow_function: A_t and F_t(S; theta), the same recursion with chi_t;
+  * refined_amplitude(vecs, t): F_t(L; theta_+), the same resummation with Vbar, V replaced by symmetrized
+        potential-free point counts at theta_+ / theta_- (E-polynomials; Poincare polynomials only for acyclic block
+        quivers) (claim T10: equals the Block-Goettsche refined tropical count; proof in docs/several-incoming.md).
 Exact arithmetic (int / Fraction).  Leg indices are 0-based positions in vecs.
 """
 from fractions import Fraction as F
 from .glssw import cayley_trees
 
 __all__ = ["set_partitions", "stable_tree_index", "vertex_dp", "corrections", "flow_function",
-           "amplitude_resummed", "potential_free_poincare", "refined_amplitude"]
+           "amplitude_resummed", "potential_free_poincare", "refined_index", "refined_corrections",
+           "refined_flow_function", "refined_amplitude"]
 
 
 def _br(a, b):
@@ -230,7 +234,7 @@ def _pdiv_qm1(c):
 
 def potential_free_poincare(blocks, theta):
     """#M(F_q) for stable thin representations of the block quiver (a_ij = max([b_i b_j], 0) arrows i -> j, cycles
-    allowed) at stability theta: sum over connected support patterns E that are stable (every successor-closed proper
+    allowed) at stability theta (a Poincare polynomial only when the quiver is acyclic; the name is historical): sum over connected support patterns E that are stable (every successor-closed proper
     subset U has theta(U) < 0) of prod_{e in E} (q^{a_e} - 1) / (q - 1)^(k-1).  Returns (coefficients, dimension)."""
     k = len(blocks)
     if k == 1:
@@ -276,21 +280,20 @@ def _sym(cd, t):
     return sum(F(x) * t ** (2 * i) for i, x in enumerate(c)) / F(t) ** dim
 
 
-def refined_amplitude(vecs, t):
-    """sum_pi Vbar_t(pi) prod_B A_t(B), with Vbar_t / V_t = t^(-dim) P(t^2) of the potential-free thin moduli at
-    theta_+ / theta_- and A_t from the same recursion as A.  Exact for rational t."""
+def refined_index(blocks, theta, t):
+    """chi_t(Q; theta): the symmetrized point count t^(-dim) P(t^2) of potential_free_poincare (0 if empty).
+    At t = 1 it is stable_tree_index (only spanning-tree supports survive)."""
+    return _sym(potential_free_poincare(blocks, theta), t)
+
+
+def refined_corrections(vecs, t):
+    """A_t as a function of a frozenset of leg indices: A_t({a}) = 1 and
+    A_t(S) = - sum_{sigma |- S, |sigma| >= 2} chi_t(Q_sigma; theta_-^S) prod_C A_t(C)."""
     vecs = [(_num(a), _num(b)) for a, b in vecs]
-    k = len(vecs)
+    cache = {}
 
     def bvec(B):
         return (sum(vecs[i][0] for i in B), sum(vecs[i][1] for i in B))
-
-    def Vt(p, sign):
-        bl = [bvec(B) for B in p]
-        P = (sum(b[0] for b in bl), sum(b[1] for b in bl))
-        return _sym(potential_free_poincare(bl, [sign * _br(b, P) for b in bl]), t)
-
-    cache = {}
 
     def A(S):
         S = frozenset(S)
@@ -302,7 +305,9 @@ def refined_amplitude(vecs, t):
         for p in set_partitions(sorted(S)):
             if len(p) < 2:
                 continue
-            v = Vt(p, -1)
+            bl = [bvec(B) for B in p]
+            P = (sum(b[0] for b in bl), sum(b[1] for b in bl))
+            v = refined_index(bl, [-_br(b, P) for b in bl], t)
             if v == 0:
                 continue
             prod = -v
@@ -312,16 +317,34 @@ def refined_amplitude(vecs, t):
         cache[S] = tot
         return tot
 
+    return A
+
+
+def refined_flow_function(vecs, S, theta, t, A=None):
+    """F_t(S; theta) = sum_{pi |- S} chi_t(Q_pi; theta) prod_B A_t(B).  theta: one value per leg."""
+    if A is None:
+        A = refined_corrections(vecs, t)
     tot = F(0)
-    for p in set_partitions(list(range(k))):
+    for p in set_partitions(sorted(S)):
         if len(p) == 1:
-            tot += A(p[0])
+            tot += A(frozenset(p[0]))
             continue
-        vb = Vt(p, +1)
-        if vb == 0:
+        bl = [(sum(vecs[a][0] for a in B), sum(vecs[a][1] for a in B)) for B in p]
+        g = refined_index(bl, [sum(theta[a] for a in B) for B in p], t)
+        if g == 0:
             continue
-        prod = vb
+        prod = g
         for B in p:
-            prod *= A(B)
+            prod *= A(frozenset(B))
         tot += prod
     return tot
+
+
+def refined_amplitude(vecs, t):
+    """sum_pi Vbar_t(pi) prod_B A_t(B) = F_t(L; theta_+), with Vbar_t / V_t = t^(-dim) #_{t^2} the symmetrized point
+    counts of the potential-free thin moduli at theta_+ / theta_- and A_t from the same recursion as A (claim T10: the Block-Goettsche refined
+    tropical count, in every configuration).  Exact for rational t."""
+    vecs = [(_num(a), _num(b)) for a, b in vecs]
+    k = len(vecs)
+    P = (sum(v[0] for v in vecs), sum(v[1] for v in vecs))
+    return refined_flow_function(vecs, range(k), [_br(v, P) for v in vecs], t)

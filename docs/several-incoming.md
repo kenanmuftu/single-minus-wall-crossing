@@ -18,7 +18,7 @@ a sum over set partitions π of S, where χ_θ(Q_π) is the potential-free index
 - B11 is this formula at the stability θ₊ = [·, P]. GLSSW's nested retarded vertices are what make it vanish at the opposite, attractor-side stability θ₋ = −θ₊.
 
 **Consequences.**
-- M_n ≥ 0 in every configuration. At every sampled point it is in fact ≥ 1; that is proved only in half-plane configurations (below).
+- M_n > 0 in every configuration, and M_n ≥ 1 for integer kinematics. More precisely, M_n is at least the product of vertex brackets of every binary tree (Corollary P below, claim T18).
 - **Half-plane reduction.** If the plus legs lie in an open half-plane, whatever the signs of ω, every one-incoming result applies verbatim (M = V̄ = quiver Euler characteristic ≥ 1). The genuinely new configurations are the "surrounding" ones, where the plus legs positively span the plane. There the bracket quiver always has an oriented cycle, and M ≠ V̄ at every sampled point.
 - T-02's three candidate ideas all turn out right. The lines may point in all directions. The internal retarded vertices are attractor-side invariants of sub-blocks, making B11 a flow / Coulomb-branch-type formula. The relevant quiver has oriented cycles; see "Interpretation" for what is and isn't claimed about a potential.
 
@@ -100,7 +100,21 @@ Every generic stability θ for S arises as some θ(x): take x = 0 and c_a = θ_a
 - `smwc.scattering.ks_all_directions` computes this coefficient directly: it solves "path-ordered product around the origin = 1" degree by degree. For lines in a half-plane it reproduces `smwc.ks.ks_coefficient`. This completes Theorem 1. ∎
 
 ## Consequences and interpretation
-- **Positivity.** Mikhalkin multiplicities are positive, so M_n ≥ 0 everywhere. In surrounding configurations, M_n ≥ 1 (at least one curve exists) is observed at every sampled point but not proved.
+- **Positivity (Corollary P, claim T18; resolves O3).** For every generic configuration,
+
+  M_n ≥ max_T ∏_{v ∈ T} |[m_left(v) m_right(v)]| > 0,
+
+  the maximum over binary trees T with leaves L, rooted at the outgoing ray. So M_n ≥ 1 for integer kinematics.
+  - *Proof.* Fix T. Build its curve from the root: put the root vertex at 0, and each child vertex at its parent minus s·(the child's charge), with s > 0. Then choose each offset c_a so that ℓ_a passes through the parent vertex of leg a. This gives a class-L curve of type T for these offsets.
+  - Each vertex of the curve lies on the lines of its two children, p_v = ℓ_{X₁} ∩ ℓ_{X₂}, which is linear in the offsets c (the system is block-diagonal, with determinant ±∏_v [m_{X₁} m_{X₂}] ≠ 0). So every edge length is affine in c, and it stays positive after a small perturbation of the offsets to generic ones. The curve persists.
+  - Hence N^trop ≥ mult(T) at those offsets. By Theorem 1, N^trop does not depend on the offsets and equals M_n. ∎
+  - *Refined* (integer kinematics, Theorem 3). M_n(t) = N^trop_t at any generic offsets, so it is a nonzero Laurent polynomial in t, invariant under t → 1/t, with nonnegative coefficients. Tree-adapted offsets add the lower bound: coefficientwise, M_n(t) ≥ ∏_v [m_v]_t for every tree.
+  - *n = 4.* The bound is an equality: M_4 is the largest of the three tree products. *Proof.*
+    - Modulo translations, the three offsets have one free parameter Δ, and the single bounded edge of each tree has length κ_T·Δ with κ_T ≠ 0. So each tree is realized on exactly one side of Δ = 0.
+    - The count is the same on both sides (Theorem 1), so the products split into two groups with equal sums.
+    - The Jacobi identity Σ_cyc det(a,b) det(a+b,c) = 0 makes the largest product the sum of the other two. So the only possible split is {largest} versus {the other two}, and M_4 equals the largest.
+    - This is GLMS's §5.3 example, 24 = 9 + 15. For n ≥ 5 the bound is usually strict.
+  - *Independent check* (AI agent, own code): sound, no counterexample. The tree's curve persists and the count equals M_n, also refined, at 1,452 (point, tree) pairs, n = 4–7. The bound held at 201/201 points. At n = 4 the count equaled the maximum at 90/90 points, and the realized trees were exactly one of the two groups at 1,350/1,350 adapted offsets.
 - **Half-plane reduction.** By SL₂(ℝ) invariance, a half-plane configuration is a one-incoming configuration in disguise. There all the main write-up's results hold: Lemma L1 makes every V vanish, so A = 0 on every block, and the decomposition collapses to M = V̄.
 - **Lemma L1, reread.** L1 says the potential-free index at the attractor-side stability vanishes when the block quiver comes from a half-plane (it is then acyclic). This is the thin case of the known fact that attractor indices of quivers without oriented loops are trivial (Manschot–Pioline–Sen).
 - **A Coulomb-branch-type decomposition.** Theorem 2 has the shape of the Manschot–Pioline–Sen Coulomb branch formula (arXiv:1302.5498):
@@ -111,12 +125,82 @@ Every generic stability θ for S arises as some θ(x): take x = 0 and c_a = θ_a
   - Bridgeland and Mou relate cluster scattering diagrams to DT invariants of quivers with potential under genteelness / nondegeneracy hypotheses. Whether the amplitude is such a DT invariant in surrounding configurations is **not claimed** here.
 - **Physics remark.** The curves of Step 3 are classical "Landau-type" diagrams: massless particles travel along lines fixed by impact parameters c_a and merge with momentum conservation. GLMS asked whether a Landau-type diagram could give a simpler way to compute their index. It does, in every chamber: the curves are GLMS's string webs, the offsets c_a are the D3-brane positions, and their own wall-crossing rules give index = M_n (claim T16, [docs/glms-index.md](glms-index.md)).
 
-## Refined version (claim T10; checked, proof sketched)
-Replace, in Lemma 1.2, V̄(π) and V(π) by the symmetrized point counts t^(−dim) P(t²) of the potential-free thin moduli spaces at θ₊ and θ₋ (`smwc.flow.potential_free_poincare`), and run the same recursion for A. The result (`smwc.flow.refined_amplitude`) equals the Block–Göttsche refined tropical count at every tested point, including surrounding configurations (118/118, n = 4–6, t = 2, 5/3, 3/2).
-- **Why it should hold.** The induction of Step 4 goes through verbatim with two refined inputs.
-  - **Refined jump rule.** Near the wall θ(B₁) = 0, the stable representations that exist on only one side are nonsplit extensions of a stable B₁-part by a stable B₂-part (or the reverse). For thin representations on disjoint supports, Hom = 0 and Ext¹ is spanned by the arrows between the parts. So the point count jumps by #M(B₁) · #M(B₂) · (q^{a₁₂} − q^{a₂₁})/(q − 1). In symmetric normalization this is exactly [a₁₂ − a₂₁]_t = [[m_{B₁} m_{B₂}]]_t times the two factors.
-  - **Refined tropical vertex.** Block–Göttsche multiplicities [m]_t replace m (Filippini–Stoppa; Bousseau).
-- **Status.** A full write-up of this sketch, and a review, are still needed. In one-incoming kinematics the refined amplitude is the symmetrized Poincaré polynomial of T6. The q-deformed *double copy* of T6 extends to all kinematics once its gluon input is GLSSW's general gluon recursion (claim T15, [docs/gluons.md](gluons.md)). With the one-incoming gluon formula it fails at surrounding points.
+## Refined version (claim T10; proved 30 Nov 2026)
+**Theorem 3 (T10).** Let λ̃_a ∈ ℤ², generic, with any signs of ω. Replace, in Lemma 1.2, V̄(π) and V(π) by the refined indices V̄_t(π) = χ_t(Q_π; θ₊^S) and V_t(π) = χ_t(Q_π; θ₋^S) defined below, where S is the union of the blocks of π, and run the same recursion for A. The result M_n(t) = F_t(L; θ₊^L) equals the Block–Göttsche refined tropical count N^trop_t, in every generic configuration and as Laurent polynomials in t. So it is also T15's refined double copy.
+
+The proof is the proof of Theorem 2 with two refined inputs, Lemma R2 and Lemma R3 below. Everything is combinatorial, so no geometry of moduli spaces is used. (The block quivers may have oriented cycles. Then χ_t is a symmetrized point count, an E-polynomial, and not a Poincaré polynomial. For example, the blocks (1,0), (0,1), (−1,−1) form a 3-cycle with #_q = q: the moduli space is 𝔸¹, and χ_t = t is not palindromic.)
+
+**Definitions.**
+- **Support patterns.** Let Q be a block quiver with k vertices (blocks b_i, a_ij = max([b_i b_j], 0) arrows i → j), and θ a generic stability: Σθ = 0 and θ(U) ≠ 0 for every proper nonempty U. A *support pattern* is a set E of ordered pairs (i, j) with a_ij > 0. A set U is *E-closed* if i ∈ U and (i, j) ∈ E imply j ∈ U.
+- **Stability.** E is θ-stable if every proper nonempty E-closed U has θ(U) < 0 (King's convention, as in Lemma 2). Integer brackets are needed here, since a_ij counts arrows.
+  - A stable E is connected. Otherwise a component and its complement would both be E-closed, both would need θ < 0, and θ sums to 0.
+- **The refined index.** Set
+
+  #_q(Q; θ) = Σ_{E θ-stable} ∏_{(i,j)∈E} (q^{a_ij} − 1) / (q − 1)^{k−1},  χ_t(Q; θ) = t^{−d} · #_{t²}(Q; θ),  d = Σ_{i,j} a_ij − (k − 1).
+
+  - For k = 1, χ_t = 1.
+  - #_q is a polynomial: a stable E is connected, so |E| ≥ k − 1, and each factor q^a − 1 is divisible by q − 1.
+  - This is the point count over 𝔽_q of the potential-free thin moduli space: a stable thin representation has connected support, on which the torus acts freely. That reading is not used below.
+  - This is `smwc.flow.refined_index` / `potential_free_poincare`. The latter name is historical: it is a Poincaré polynomial only for acyclic quivers.
+- **At t = 1.** A term with |E| > k − 1 keeps a factor q − 1 and vanishes at q = 1. So only spanning trees survive, each weighted by ∏ a_e. A tree pattern is stable if and only if the side each arrow points into has θ < 0 (Proposition 2 of [the main write-up](quiver-euler-characteristic.md); those sides are E-closed, and the converse is the content of that proposition). So χ₁ = χ_θ, the potential-free index of Lemma 1.1.
+- **Refined flow function.** A_t({a}) = 1 and A_t(S) = −Σ_{σ ⊢ S, |σ| ≥ 2} χ_t(Q_σ; θ₋^S) ∏_{C∈σ} A_t(C). Then
+
+  F_t(S; θ) = Σ_{π ⊢ S} χ_t(Q_π; θ) ∏_B A_t(B).
+
+  By construction F_t(S; θ₋^S) = 0 for |S| ≥ 2, and M_n(t) = F_t(L; θ₊^L) = Σ_π V̄_t(π) ∏ A_t(B) (`smwc.flow.refined_amplitude`).
+- **Refined wall function.** Ω_t(S; x) is defined as Ω(S; x) in Step 3, with each curve weighted by its Block–Göttsche multiplicity ∏_vertices [|[m_left m_right]|]_t, where [m]_t = (t^m − t^{−m})/(t − t^{−1}). Its value far toward +m_S is N^trop_t(S) (`local_wall_function(..., refine=t)`, `refined_trop_count`).
+
+**Lemma R2 (refined jump rule).** In the setting of Lemma 2, cross θ(B₁) = 0 at a generic point, from θ(B₁) < 0 to θ(B₁) > 0. If B₁ or B₂ is a single block, its factor below is 1 and the corresponding cases of the proof are vacuous. Then χ_t(Q_π) changes by
+
+  [[m_{B₁} m_{B₂}]]_t · χ_t(Q_{π|B₁}) · χ_t(Q_{π|B₂}),
+
+the refined indices of the restrictions at the restricted stabilities. If no union of blocks equals B₁, it does not change.
+
+*Proof.* Let θ* be the wall point. Genericity means the only proper nonempty unions of blocks with θ*(U) = 0 are B₁ and B₂. "Near θ*" means: close enough that θ(U) has the sign of θ*(U) for every proper nonempty U ∉ {B₁, B₂}. So near θ*, the stability of a pattern E can change only through the conditions for U = B₁ and U = B₂, and only when B₁ or B₂ is E-closed. Split E = E₁ ⊔ E₂ ⊔ E₁₂ ⊔ E₂₁, by where the edges start and end.
+- **E₁₂ = E₂₁ = ∅.** E is disconnected, so it is unstable on both sides.
+- **Both nonempty.** Neither B₁ nor B₂ is E-closed, so E's stability is the same on both sides.
+- **Only E₂₁ ≠ ∅.** B₁ is E-closed, so E is unstable when θ(B₁) > 0. When θ(B₁) < 0, near θ*, E is stable if and only if E₁ is θ*|_{B₁}-stable and E₂ is θ*|_{B₂}-stable. Let U ⊆ B₁ ⊔ B₂ be a proper nonempty E-closed set, and write U₁ = U ∩ B₁ (E₁-closed) and U₂ = U ∩ B₂ (E₂-closed).
+  - *If U₂ = ∅:* for U₁ ⊊ B₁, θ*(U₁) < 0 by E₁'s stability, so θ(U₁) < 0 near θ*. For U₁ = B₁, θ(U) = θ(B₁) < 0 on this side.
+  - *If U₂ = B₂:* U₁ contains the heads of E₂₁ ≠ ∅, and U ≠ everything, so U₁ is proper and nonempty. Then θ(U) = θ(B₂) + θ(U₁) ≈ θ*(U₁) < 0.
+  - *Otherwise:* θ(U) ≈ θ*(U₁) + θ*(U₂) < 0, since θ*(U₂) < 0 and θ*(U₁) ≤ 0.
+  - *Conversely:* an E₁-closed proper nonempty U₁ is E-closed (no edges leave B₁), so θ(U₁) < 0. For an E₂-closed proper nonempty U₂, the set U₂ ∪ B₁ is E-closed, so θ(U₂) + θ(B₁) < 0. Near θ*, by genericity, these give θ*(U₁) < 0 and θ*(U₂) < 0.
+- **Only E₁₂ ≠ ∅.** The same, with the sides exchanged: stable exactly on the side θ(B₂) < 0, i.e. θ(B₁) > 0.
+- **Counting.** Summing ∏(q^{a_e} − 1) over nonempty E₂₁ gives ∏_{e: B₂→B₁} q^{a_e} − 1 = q^{a₂₁} − 1, where a₂₁ = Σ_{i∈B₂, j∈B₁} a_ij, and similarly q^{a₁₂} − 1. Also (q − 1)^{k−1} = (q − 1)^{k₁−1} (q − 1)^{k₂−1} (q − 1). So the jump of #_q is #_q(B₁) · #_q(B₂) · (q^{a₁₂} − q^{a₂₁})/(q − 1).
+- **Symmetrizing.** With d = d₁ + d₂ + a₁₂ + a₂₁ − 1, one gets t^{−(a₁₂+a₂₁−1)} (t^{2a₁₂} − t^{2a₂₁})/(t² − 1) = [a₁₂ − a₂₁]_t. Finally a₁₂ − a₂₁ = Σ_{i∈B₁, j∈B₂} [b_i b_j] = [m_{B₁} m_{B₂}], as in Lemma 2.
+- **If B₁ is not a union of blocks,** every proper union of blocks has θ* ≠ 0, and nothing changes. ∎
+
+*Summing over π:* F_t(S; ·) jumps across θ(B₁) = 0 by [[m_{B₁} m_{B₂}]]_t · F_t(B₁) · F_t(B₂), exactly as in Lemma 2.
+
+**Lemma R3 (refined curves).** Ω_t(S; ·) vanishes far toward −m_S, equals 1 on the line for |S| = 1, and jumps at each x* by [|[m_{B₁} m_{B₂}]|]_t · Ω_t(B₁; x*) · Ω_t(B₂; x*). This is Step 3 (iii) verbatim, since Block–Göttsche multiplicities are products over vertices.
+
+**Proposition R4.** For every S and every x ∈ ℓ_S off the jump points, Ω_t(S; x) = F_t(S; θ(x)).
+- *Proof.* This is the induction of Step 4 with Lemmas R2 and R3. Moving along +m_S, θ(B₁) changes at rate [m_{B₁} m_{B₂}]. The quantum integer is odd, [−m]_t = −[m]_t, so the jump is [|[m_{B₁} m_{B₂}]|]_t · F_t(B₁) · F_t(B₂) whichever way θ(B₁) crosses zero. Far toward −m_S, F_t = F_t(S; θ₋^S) = 0 = Ω_t. ∎
+
+*Proof of Theorem 3.* Far toward +m_L, θ(x) lies in the chamber of θ₊^L, so M_n(t) = F_t(L; θ₊^L) = Ω_t(L; far) = N^trop_t. ∎
+
+**The quantum-torus coefficient.** Use the lines exp(t_a ê_{λ̃_a}) with ê_u = x^u/(t − t^{−1}), so that [ê_u, ê_v] = [det(u, v)]_t ê_{u+v}, as in T15. Then N^trop_t is the multilinear coefficient of the ray of P in the consistent completion.
+- This is Step 5's direct argument, refined. In the deformed diagram the only local scatterings are two-ray commutators at the points x*, and each multiplies by [|[m_{B₁} m_{B₂}]|]_t.
+- For primitive λ̃_a this is Filippini–Stoppa's theorem (arXiv:1212.4976). Their line functions are quantum dilogarithms, which agree with ours in multilinear order after rescaling each t_a. Bousseau's quantum tropical vertex is the general context.
+- T15 identifies the refined double copy φ_t(C_L) with this same coefficient, and its proof does not use T10. So M_n(t) is T15's refined double copy (both C3).
+
+**Remarks.**
+- At t = 1, Theorem 3 is Theorem 1, since χ₁ = χ.
+- **Half-plane configurations.** No support pattern at all is θ₋-stable. The blocks lie in an open half-plane, so there is an extreme block ℓ with [b_ℓ b_j] < 0 for all j ≠ ℓ (the block of lowest z̃ after an SL₂ rotation, as in Lemma L1). It is a sink, so {ℓ} is E-closed for every E. But θ₋^S({ℓ}) = −[b_ℓ m_S] > 0, so #_q(θ₋) ≡ 0 and, by induction, A_t ≡ 0 on every block with |B| ≥ 2.
+  - So M_n(t) = χ_t(Q; θ₊), the symmetrized point count of the bracket quiver.
+  - That quiver is acyclic, so by Reineke (Thm 6.7, as in T6) the count is the Poincaré polynomial: M_n(t) = t^{−dim} P(t²). Geometry enters only at this last step.
+- **Palindromic and positive.** By Theorem 3 and Corollary P, M_n(t) is invariant under t → 1/t and has nonnegative coefficients. This does not hold term by term: in surrounding configurations, individual χ_t(Q_π; θ₊) and A_t are not palindromic.
+- **Checks.**
+  - Lemma R2 directly: 1,668 crossings with k = 3–5 blocks and t ∈ {2, 5/3, −3/2}, 705 of them nonzero jumps.
+  - Proposition R4: 180 points.
+  - Theorem 3 against the Block–Göttsche count: 118 points, n = 4–6.
+  - **Independent agent** (own implementation, 30 Nov; it did not open the repository's refined code). No failure in any check, all as Laurent polynomials:
+    - Lemma R2: 3,000 crossings (1,068 nonzero), and the near-wall equivalence checked pattern by pattern (1,899,840 checks).
+    - Proposition R4: 7,694 points.
+    - Theorem 3: 420 points (n = 4–6), plus 30 at n = 7. M_n(1) = B11 throughout.
+    - Half-plane remark: no θ₋-stable pattern in 10,700 block quivers.
+    - χ_t is non-palindromic on every cyclic quiver tested, while M_n(t) is palindromic and nonnegative at all 420 points.
+    - Its review: sound, with minor gaps, all fixed above. The gaps were the half-plane remark (now combinatorial), naming χ_t an E-polynomial rather than a Poincaré polynomial, the integrality hypothesis, the normalization of the quantum-torus citation, a citation for the tree criterion, and wording in R2.
+  - CI tests: `test_T10_refined_jump_rule`, `test_T10_refined_local_wall_function` and `test_T10_refined_all_kinematics`.
 
 ## Evidence (exact arithmetic; scripts in `tests/` and `tools/`)
 | Check | Points | Result |
@@ -128,12 +212,12 @@ Replace, in Lemma 1.2, V̄(π) and V(π) by the symmetrized point counts t^(−d
 | Proposition 4 at random (S, offsets, x), both configuration types | n = 4–7: about 2,000 | all agree |
 | Lemma 1.1 on every block partition | about 5,200 partitions | all agree |
 | M ≥ 1 | every sampled point | holds |
+| M ≥ max over trees of the product of vertex brackets (Corollary P); the tropical count at offsets built from a random tree equals M | n = 4–6, 225 points in all three regions | all; equality at every n = 4 point |
 
 ## Not yet done
 - Human review.
 - Lean formalization of Lemma 2 and Proposition 4 (both are finite combinatorics on trees, and fit task T-04).
-- A complete write-up and review of the refined version (T10), whose evidence is strong but whose proof is only sketched.
-- M_n ≥ 1 in surrounding configurations.
+- An independent review of the refined proof (Theorem 3).
 - The physics: what GLMS's index does in surrounding configurations (O2).
 
 ## Independent re-check (29 Nov 2026)
@@ -158,6 +242,6 @@ A separate Claude agent wrote its own code from the definitions only, without re
   1. genericity of the offsets had to be stated more strongly;
   2. "root rays contain x* in their interior";
   3. the orientation conventions, plus a direct argument for Step 5 and the index check for non-primitive vectors;
-  4. M ≥ 1 in surrounding configurations is still open (O3).
+  4. M ≥ 1 in surrounding configurations is still open (O3). *(Resolved 30 Nov: Corollary P.)*
 
 It is an AI check, not a human one.
