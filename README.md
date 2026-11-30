@@ -26,6 +26,10 @@ Third, **the Lw₁₊∞ connection** ([docs/lw-infinity.md](docs/lw-infinity.md
 - GLSSW's Lw₁₊∞ Ward identity, which they assumed and checked in the decay region, holds for the amplitude itself, for a soft leg, in every chamber. Its two-halves form was already implicit in GLSSW's decay-region proof and was derived by GLMS for their matrix-theory index (their §7); our proof is the tropical version of their string-web argument;
 - along straight soft paths, their soft bootstrap does not reach every chamber (numerically), but wall-crossing consistency determines the amplitude everywhere.
 
+Fourth, **gluons** ([docs/gluons.md](docs/gluons.md)):
+- put a free "colour" letter on each gluon and run the same wall-crossing in the free current algebra; the coefficient of each word is a colour-ordered single-minus gluon amplitude, in every chamber (T13). Each amplitude is therefore an ordered tropical count (task T-07, `contrib/claude/T-07/`);
+- wall-crossing is functorial in the Lie algebra: mapping colour to kinematics (the Poisson algebra) gives the graviton amplitude, i.e. the DDM double copy in every chamber (T14; the double copy itself is Serrani–Skvortsov's), and mapping to the quantum torus gives the refined amplitude (T15).
+
 **Expert note.** An 8-page LaTeX summary with statements, proofs (some sketched) and the verification record: [docs/note/single-minus-note.pdf](docs/note/single-minus-note.pdf), source alongside. It has not been reviewed by a human expert.
 
 **Open.** Positivity M ≥ 1 in "surrounding" configurations; the refined / double-copy statements; formal proofs; the physics (GLMS's index beyond their region). Write-ups: [docs/quiver-euler-characteristic.md](docs/quiver-euler-characteristic.md) (one incoming) and [docs/several-incoming.md](docs/several-incoming.md) (all kinematics). New to the area? Start with [docs/glossary.md](docs/glossary.md).
@@ -71,9 +75,11 @@ Pick a task, read [CONTRIBUTING.md](CONTRIBUTING.md), and open an issue to claim
   - `glms` — GLMS closed forms;
   - `scattering` — scattering diagrams with lines in all directions, local tropical wall functions;
   - `flow` — the flow / Coulomb-branch structure of the amplitude, and a fast resummed amplitude;
-  - `ward` — GLSSW's Lw₁₊∞ Ward identity in all kinematics, and soft reachability.
+  - `ward` — GLSSW's Lw₁₊∞ Ward identity in all kinematics, and soft reachability;
+  - `colour` — the general single-minus gluon amplitude and the free (current-algebra) scattering diagram.
 - `tests/` — one check per claim in CLAIMS.md.
 - `tools/check_formula.py` — tests any candidate formula against the amplitude.
+- `tools/check_gluons.py` — scaled checks of the gluon claims T13–T15.
 - `tools/make_reference_values.py` and `data/reference_values.json` — exact reference values for independent implementations.
 - `docs/` — write-ups, glossary, and `docs/note/` (the LaTeX expert note).
 - `contrib/` — task deliverables (e.g. `contrib/claude/T-02/`).

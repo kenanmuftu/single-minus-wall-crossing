@@ -76,3 +76,21 @@ Each entry gives the date, what was searched, and what was found. Add a new entr
 - **Gluons, first pass.** No paper found that treats colour-ordered single-minus amplitudes as scattering-diagram coefficients in a free or current Lie algebra. None was found that states the gluon-to-graviton double copy for single-minus amplitudes outside the one-incoming region. The search is not yet complete; see the next entry.
 
 **Corrected.** The expert note (PR #3), README, CLAIMS.md (T11) and docs/lw-infinity.md now credit GLSSW App. C and GLMS §7.
+
+## 2026-11-29 (night) — gluons, T13–T15 (Claude)
+**Searched**
+- **Read.** GLSSW's gluon paper (arXiv:2602.12176): the general recursion (eqs. 18–22), App. B (B11) and the R₁ proof. "Gluons and Knots" (arXiv:2610.10673): §§I–VI, VIII and the v2 note. Serrani–Skvortsov, "Amplitudes in self-dual (higher-spin) theories" (arXiv:2604.24873): §§3–5.
+- **Web.** Single-minus amplitudes combined with the double copy, the kinematic algebra, the S-algebra, Kleiss–Kuijf / Lie elements, and wall-crossing or scattering diagrams. Scattering diagrams in free, non-commutative or abstract graded Lie algebras.
+
+**Found**
+- **Serrani–Skvortsov (arXiv:2604.24873)** reduce every self-dual theory to SDYM partial amplitudes times DDM "ladders" of kinematic-algebra structure constants (their eqs. 4.13 and 4.28). They apply this to the half-collinear single-minus amplitudes and check SDGR at four points (eq. 4.40). So the **double copy in T14 is theirs in substance**. What we add is its appearance as the image of one free wall-crossing coefficient, and checks in every chamber up to n = 8.
+- **GLSSW (gluon paper)** expect the results to "transform under the S-algebra". There is no scattering-diagram statement.
+- **Guevara** proves chamber constancy and the jump ±A_L A_R at walls, with a uniqueness theorem from his wall-crossing laws, and gives a knot state sum. There are no Lie-algebra-valued scattering diagrams.
+- **Mathematics.** Consistent completions in general graded Lie algebras are standard (Kontsevich–Soibelman; Bridgeland; Leung–Ma–Young). The refined tropical vertex is due to Filippini–Stoppa and Bousseau.
+
+**Not found anywhere.**
+- Colour-ordered or colour-dressed amplitudes as coefficients of a consistent scattering diagram in a free or current Lie algebra (T13).
+- The ordered tropical count.
+- The q-deformed double copy outside one-incoming kinematics (T15).
+
+**Not searched.** INSPIRE citations of arXiv:2604.24873, and talks.

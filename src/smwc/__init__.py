@@ -11,6 +11,7 @@ Modules
   scattering  scattering diagrams with lines in all directions; local tropical wall functions
   flow        the flow / Coulomb-branch-type structure of B11 (several incoming gravitons)
   ward        GLSSW's Lw_{1+infinity} Ward identity in all kinematics (two halves), soft reachability
+  colour      general single-minus gluon amplitude; free (current-algebra) scattering diagram; double copy by naturality
 """
 from .kinematics import (br, det, generic, momenta, chamber_label, in_decay_chamber, sample_one_incoming, sample_general,
                          sample_surrounding)
@@ -23,8 +24,9 @@ from .glms import glms_index, decay_poincare_polynomial
 from .scattering import ks_all_directions, local_wall_function, half_plane
 from .flow import stable_tree_index, vertex_dp, corrections, flow_function, amplitude_resummed
 from .ward import ward_terms, ward_halves, soft_adjacent, soft_reachable
+from .colour import gluon_general, free_ks, ordered_trop, gluon_flow, dc_image
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 
 def symmetrized(P, t):

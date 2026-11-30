@@ -8,14 +8,16 @@ from smwc.kinematics import sample_one_incoming, sample_general, sample_surround
 from smwc.glssw import amplitude, vertex
 from smwc.quiver import euler_characteristic, stable_tree_count, poincare_polynomial, pattern_point_count
 from smwc.ks import ks_coefficient
-from smwc.tropical import trop_count, refined_trop_count
-from smwc.gluon import ddm_q
+from smwc.tropical import trop_count, refined_trop_count, qnum
+from smwc.gluon import ddm_q, gluon_amplitude
 from smwc.glms import glms_index, decay_poincare_polynomial
 from smwc.scattering import ks_all_directions, local_wall_function, half_plane
 from smwc.ward import ward_halves, soft_adjacent
 from smwc.kinematics import generic
 from smwc.flow import (amplitude_resummed, corrections, flow_function, stable_tree_index, vertex_dp,
                        refined_amplitude, potential_free_poincare)
+from smwc.colour import gluon_general, free_ks, ordered_trop, gluon_flow, dc_image, reverse_word
+from itertools import permutations
 
 
 def offsets(n, rng):
@@ -207,6 +209,80 @@ class Claims(unittest.TestCase):
                     d = g[0][0] * g[1][1] - g[0][1] * g[1][0]
                     w = [(g[0][0] * x[0] + g[0][1] * x[1], g[1][0] * x[0] + g[1][1] * x[1]) for x in v]
                     self.assertEqual(amplitude_resummed(w), abs(d) ** (k - 1) * M, (v, g))
+
+    def test_gluon_general_matches_one_incoming_formula(self):
+        """GLSSW's general gluon recursion (eqs. 19-22, B11; minus leg last) reduces to their closed form (39) in R_1."""
+        rng = random.Random(31)
+        for k in (2, 3, 4):
+            for _ in range(6):
+                v = sample_one_incoming(k, rng)
+                lt, n = momenta(v)
+                for al in permutations(range(1, n)):
+                    self.assertEqual(gluon_general(al, lt), gluon_amplitude((n,) + al, lt), (v, al))
+
+    def test_T13_gluon_amplitude_is_free_wall_crossing_coefficient(self):
+        """The coefficient of the word w in C_L (free current-algebra completion of the lines R l_a, any kinematics)
+        is the colour-ordered amplitude A(reverse(w), minus)."""
+        rng = random.Random(32)
+        seen = set()
+        for k, reps in ((2, 4), (3, 4), (4, 3), (5, 1)):
+            for sampler in (sample_one_incoming, sample_general, sample_surrounding):
+                if sampler is sample_surrounding and k < 3:
+                    continue
+                for _ in range(reps):
+                    v = sampler(k, rng)
+                    lt, n = momenta(v)
+                    C = free_ks(v)
+                    seen.add(half_plane(v))
+                    for w in permutations(range(k)):
+                        self.assertEqual(C.get(w, 0), gluon_general(tuple(a + 1 for a in reversed(w)), lt), (v, w))
+        self.assertEqual(seen, {True, False})
+
+    def test_T13_deformed_free_diagram_equals_gluon_flow(self):
+        """Proof mechanism of T13: the deformed free diagram (ordered tropical count) equals the reversed gluon flow
+        function F(S; theta(x)) at random points x of l_S, and equals C_L far along +P."""
+        rng = random.Random(33)
+        for k in (3, 4):
+            for sampler in (sample_one_incoming, sample_general, sample_surrounding):
+                for _ in range(3):
+                    v = sampler(k, rng)
+                    offs = [F(rng.randint(-10 ** 6, 10 ** 6), 991) for _ in range(k)]
+                    full = (1 << k) - 1
+                    for S in range(3, full + 1):
+                        if bin(S).count('1') < 2:
+                            continue
+                        legs = [a for a in range(k) if S >> a & 1]
+                        mS = (sum(v[a][0] for a in legs), sum(v[a][1] for a in legs)); cS = sum(offs[a] for a in legs)
+                        x0 = (F(-cS, 1) / mS[1], F(0)) if mS[1] != 0 else (F(0), F(cS, 1) / mS[0])
+                        s = F(rng.randint(-10 ** 4, 10 ** 4), 13)
+                        y = (x0[0] + s * mS[0], x0[1] + s * mS[1])
+                        th = {a: br(v[a], y) + offs[a] for a in legs}
+                        self.assertEqual(ordered_trop(v, offs, S, y), reverse_word(gluon_flow(legs, v, th)), (v, S, y))
+                        if S == full:
+                            far = (x0[0] + 10 ** 7 * mS[0], x0[1] + 10 ** 7 * mS[1])
+                            self.assertEqual(ordered_trop(v, offs, S, far), free_ks(v))
+
+    def test_T14_double_copy_all_kinematics(self):
+        """Naturality (T_a -> e_{l_a} in the Poisson algebra) maps C_L to the graviton amplitude: the DDM double
+        copy M = sum_sigma A(x, sigma, n) prod [P_j l_sigma_j] holds in every configuration type."""
+        rng = random.Random(34)
+        for k in (3, 4, 5):
+            for sampler in (sample_one_incoming, sample_general, sample_surrounding):
+                for _ in range(3):
+                    v = sampler(k, rng)
+                    self.assertEqual(dc_image(free_ks(v), v), amplitude_resummed(v), v)
+
+    def test_T15_refined_double_copy_all_kinematics(self):
+        """With [e_u, e_v] = [det(u, v)]_t e_{u+v} (quantum torus), the image of C_L is the refined amplitude of T10
+        (Block-Goettsche refined tropical count), including surrounding configurations."""
+        rng = random.Random(35)
+        for k in (3, 4):
+            for sampler in (sample_one_incoming, sample_general, sample_surrounding):
+                for _ in range(2):
+                    v = sampler(k, rng)
+                    C = free_ks(v)
+                    for t in (F(2), F(5, 3)):
+                        self.assertEqual(dc_image(C, v, lambda d: qnum(d, t)), refined_amplitude(v, t), (v, t))
 
 
 if __name__ == "__main__":
